@@ -1,0 +1,2 @@
+epoch,train_loss,val_loss,val_accuracy,seconds
+1,2.2702335715293884,2.3040661811828613,0.125,36.0

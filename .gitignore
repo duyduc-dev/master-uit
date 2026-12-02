@@ -1,0 +1,23 @@
+.DS_Store
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+# model weights / checkpoints
+*.pt
+*.pth
+*.mlmodel
+*.ckpt
+*.safetensors
+# datasets
+*.parquet
+*.tgz
+*.tar.gz
+computer_vision/demo_project/training/data/
+computer_vision/demo_project/training/runs/
+# nested git repos
+computer_vision/demo_project/RepViT/
+machine_learning/final_project/VL_Debiasing/
+data_mining/demo/excelformer/
