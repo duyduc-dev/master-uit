@@ -1,0 +1,15 @@
+[project]
+name = "repvit-training"
+version = "0.1.0"
+description = "Train RepViT and MobileNetV3 on CIFAR-10 bird, cat and dog (Mac or GPU server)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "repvit",
+    "torch",
+    "torchvision",
+    "numpy",
+    "scikit-learn",
+]
+
+[tool.uv.sources]
+repvit = { path = "../RepViT" }

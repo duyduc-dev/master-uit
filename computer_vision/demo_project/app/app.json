@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "RepViT Studio",
+    "slug": "repvit-studio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "vn.cs2203.repvitstudio"
+    },
+    "android": {
+      "package": "vn.cs2203.repvitstudio",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "plugins": [
+      "react-native-fast-tflite",
+      "expo-asset",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Ứng dụng cần xem ảnh để nhận dạng ngay trên máy.",
+          "cameraPermission": "Ứng dụng dùng camera để chụp ảnh và nhận dạng ngay trên máy.",
+          "microphonePermission": false
+        }
+      ],
+      ["expo-build-properties", { "ios": { "enableSceneSupport": true } }]
+    ]
+  }
+}

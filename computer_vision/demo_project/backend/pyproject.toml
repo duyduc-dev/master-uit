@@ -1,0 +1,23 @@
+[project]
+name = "repvit-demo-backend"
+version = "0.1.0"
+description = "Dog, cat and bird demo API using RepViT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "repvit",
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "pillow",
+    "torch",
+    "torchvision",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.uv.sources]
+repvit = { path = "../RepViT" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
