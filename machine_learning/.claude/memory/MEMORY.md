@@ -1,0 +1,9 @@
+- [CLIP debiasing paper abstract](clip-debiasing-paper-abstract.md) — tóm tắt, đóng góp và kết quả đã kiểm tra của paper 2411.12785 cho final_project
+- [CLIP debiasing paper introduction](clip-debiasing-paper-introduction.md) — ghi chú chi tiết từng đoạn phần 1 Introduction (trang 1-2), kèm nhận xét đã kiểm tra
+- [CLIP debiasing paper related work](clip-debiasing-paper-related-work.md) — ghi chú chi tiết phần 2 Related Work: đo lường, loại bỏ, tổng quát, phân tích CLIP-clip
+- [CLIP debiasing paper section 3 bias probe](clip-debiasing-paper-section3-bias-probe.md) — ghi chú chi tiết Mục 3: thiết kế thực nghiệm, Hình 2-3, kết luận, nhận xét phản biện
+- [CLIP debiasing paper section 4 method](clip-debiasing-paper-section4-method.md) — ghi chú chi tiết Mục 4 Method: Eq.1-11, module BA, hàng đợi, L_ba, L_cd, Hình 4, phản biện
+- [CLIP debiasing paper section 5 experimental settings](clip-debiasing-paper-section5-experimental-settings.md) — dữ liệu, metric MaxSkew/NDKL, công thức ABLE (đã kiểm chứng), baseline
+- [CLIP debiasing paper section 6 results](clip-debiasing-paper-section6-results.md) — Bảng 1-6, Hình 5, ablation, universal; số liệu đã kiểm chứng và đối chiếu từng tuyên bố
+- [CLIP debiasing paper section 7 conclusion and references](clip-debiasing-paper-section7-conclusion-references.md) — kết luận, bản đồ tài liệu tham khảo, những gì không có trong 10 trang
+- [Demo HTML của nhóm](clip-debiasing-demo-html-reference.md) — số thật chạy code tác giả và chỗ code khác bài

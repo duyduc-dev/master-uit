@@ -45,7 +45,10 @@ Chào thầy cô và các bạn. Nhóm em trình bày bài báo về khử đị
 Bài gồm năm phần, trong đó nhóm em tập trung vào phương pháp.
 
 ### Slide 3 (0:15)
-CLIP học từ hàng trăm triệu cặp ảnh và chú thích trên web, nên học luôn định kiến xã hội. Bài báo xét giới tính, tuổi và chủng tộc, ví dụ gắn "sự nghiệp" với nam, "gia đình" với nữ.
+
+- CLIP học định kiến xã hội từ dữ liệu web.
+- Định kiến làm lệch kết quả tìm ảnh ngay cả với truy vấn trung lập.
+- Cách khử hiện có có thể làm giảm khả năng ghép đúng ảnh với chữ.
 
 ### Slide 4 (0:35)
 *(Chỉ ô Đầu vào.)*
