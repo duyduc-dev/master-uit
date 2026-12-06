@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExcelFormer 3.3–3.6: giải thích trực quan</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1d2433;--mut:#5f6b7f;--line:#dfe3ea;--a:#2563eb;--b:#d9480f;--g:#2f9e44;--y:#f59f00;--p:#7048e8;--warn:#fff4e0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 -apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:28px 20px 8px;max-width:1000px;margin:auto}
+h1{margin:0 0 4px;font-size:26px} h2{margin:0 0 6px;font-size:21px} h3{margin:18px 0 6px;font-size:16px}
+.sub{color:var(--mut)}
+nav{position:sticky;top:0;background:#fffe;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+nav div{max-width:1000px;margin:auto;padding:8px 20px;display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:5px 12px;border-radius:99px;text-decoration:none;color:var(--ink);background:#eef1f6;font-size:13px}
+nav a:hover{background:#dbe4ff}
+main{max-width:1000px;margin:auto;padding:0 20px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;color:#fff;vertical-align:middle;margin-left:6px}
+.p1{background:var(--a)}.p2{background:var(--b)}.p3{background:var(--g)}.p0{background:var(--p)}
+.note{background:var(--warn);border-left:4px solid var(--y);padding:8px 12px;border-radius:6px;margin:12px 0;font-size:14px}
+.why{background:#eef4ff;border-left:4px solid var(--a);padding:8px 12px;border-radius:6px;margin:12px 0;font-size:14px}
+code,.f{font-family:ui-monospace,Menlo,monospace;background:#f1f3f7;padding:1px 6px;border-radius:4px;font-size:13.5px}
+.f{display:block;padding:8px 12px;margin:8px 0;overflow:auto}
+.row{display:flex;gap:18px;flex-wrap:wrap}.row>*{flex:1 1 300px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f1f3f7}
+.cells{display:flex;gap:4px;align-items:center;margin:4px 0;flex-wrap:wrap}
+.cells .lbl{width:78px;font-size:12.5px;color:var(--mut)}
+.cell{min-width:64px;padding:7px 4px;text-align:center;border-radius:6px;border:2px solid transparent;font-size:14px;color:#fff;user-select:none}
+.cell.A{background:var(--a)}.cell.B{background:var(--b)}
+.cell.click{cursor:pointer}.cell.click:hover{outline:2px solid #0004}
+.out{font-weight:600}
+.big{font-size:22px;font-weight:700}
+input[type=range]{width:100%}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{background:#eef1f6} button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;border-bottom:2px solid #9aa4b5;padding:0 4px;margin:6px 0}
+.bar{flex:1;background:var(--a);border-radius:4px 4px 0 0;position:relative;min-height:2px;transition:height .3s}
+.bar span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11.5px}
+.step{display:none}.step.show{display:block}
+.stepnav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.stepnav button{min-width:34px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:13px}
+.node{padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:#fff}
+.node.hl{border-color:var(--p);background:#f3eefe;font-weight:600}
+.node.pp{border-color:var(--b)}
+.arrow{color:var(--mut)}
+svg text{font-family:inherit}
+.ok{color:var(--g);font-weight:600}.no{color:#c92a2a;font-weight:600}
+.exp{background:#ecfaf0;border-left:4px solid var(--g);padding:10px 14px;border-radius:6px;margin:12px 0;font-size:14.5px}.exp b.t{display:block;margin-bottom:4px;color:#1b6b2d}.exp ol{margin:4px 0 4px 18px;padding:0}.exp li{margin:3px 0}.eq{background:#fbfbfe;border:1px solid #cfd6e6;border-radius:10px;padding:12px 14px;margin:10px 0}
+.eq .m{font:italic 19px/1.9 "Times New Roman",Cambria,serif;overflow-x:auto;white-space:nowrap}
+.eq .m i{font-style:italic}.eq .m sub,.eq .m sup{font-size:.65em}
+.eq .m .fr{display:inline-block;vertical-align:middle;text-align:center}
+.eq .m .fr>span{display:block;padding:0 4px}.eq .m .fr>span:first-child{border-bottom:1.5px solid #1d2433}
+.eq table{font-size:13.5px;margin:6px 0}.eq td:first-child{width:90px;font:italic 16px "Times New Roman",serif;text-align:center;background:#f6f7fb}
+.eq .sub2{margin-top:6px;padding-top:6px;border-top:1px dashed #cfd6e6;font-size:14px}
+.eq .sub2 .m{font-size:17px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<h1>ExcelFormer – phần 3.3 đến 3.6</h1>
+<div class="sub">Hid-Mix / Feat-Mix · GLU · tiền xử lý, đầu dự đoán, huấn luyện · so sánh. Các ô có hình đều bấm được.</div>
+</header>
+<nav><div>
+<a href="#flow">Quy trình</a><a href="#s33">3.3 Trộn dữ liệu</a><a href="#s34">3.4 GLU</a><a href="#s35">3.5 Phần còn lại</a><a href="#s36">3.6 Khác biệt</a><a href="#diff">Code ≠ bài báo</a>
+</div></nav>
+<main>
+
+<!-- ============ FLOW ============ -->
+<section id="flow">
+<h2>0. Một bước huấn luyện, từng bước</h2>
+<div class="sub">Bấm số để xem. Mục đích: thấy 3.3 – 3.6 nằm ở đâu và mỗi bước giải vấn đề nào.</div>
+<div class="exp"><b class="t">Hiểu nôm na</b>
+Hình dung ExcelFormer là một học sinh luyện thi, và ta có ít đề (ít dữ liệu).<ol>
+<li><b>Chuẩn bị đề</b> (bước 1–2): đổi mọi thứ thành số gọn gàng.</li>
+<li><b>Tự chế thêm đề</b> (bước 3): ghép nửa đề này với nửa đề kia.</li>
+<li><b>Làm bài</b> (bước 4–6): mô hình đọc từng cột, cho các cột trao đổi với nhau, rồi chốt một đáp án.</li>
+<li><b>Chấm và sửa</b> (bước 7–8): so đáp án với nhãn, chỉnh trọng số, lặp lại.</li></ol>
+Bấm từng số bên dưới. Phần 3.3 là bước 3, 3.4 là bước 4 và 5, 3.5 là bước 2, 6, 7, 8.</div>
+<div class="flow" id="flowbar"></div>
+<div class="stepnav" id="stepnav"></div>
+<div id="steps">
+
+<div class="step">
+<h3>Bước 1. Bảng thô</h3>
+<div class="exp"><b class="t">Mô tả</b>Dữ liệu gốc: mỗi dòng là một học sinh, có cột số, cột chữ và nhãn. Chưa làm gì cả. Ví dụ chạy xuyên suốt 8 bước dùng bảng 6 học sinh dưới đây; ta theo dõi hai bạn <b>A</b> và <b>B</b>.</div>
+<table><tr><th></th><th>Toán</th><th>SBD</th><th>Lý</th><th>Văn</th><th>Trường</th><th>Đậu? (y)</th></tr>
+<tr><td><b>A</b></td><td>3,2</td><td>100</td><td>4,0</td><td>5,5</td><td>Hà Nội</td><td>0</td></tr>
+<tr><td><b>B</b></td><td>7,5</td><td>203</td><td>6,0</td><td>8,0</td><td>TP.HCM</td><td>1</td></tr>
+<tr><td>C</td><td>4,0</td><td>102</td><td>5,0</td><td>6,0</td><td>Hà Nội</td><td>0</td></tr>
+<tr><td>D</td><td>6,5</td><td>201</td><td>7,0</td><td>7,0</td><td>Hà Nội</td><td>1</td></tr>
+<tr><td>E</td><td>4,5</td><td>104</td><td>3,0</td><td>6,5</td><td>TP.HCM</td><td>0</td></tr>
+<tr><td>F</td><td>8,5</td><td>205</td><td>8,0</td><td>7,5</td><td>Đà Nẵng</td><td>1</td></tr></table>
+<div class="sub">Dữ liệu giả định để minh họa. <b>Vào:</b> bảng này. <b>Ra:</b> chưa có.</div>
+</div>
+
+<div class="step">
+<h3>Bước 2. Tiền xử lý <span class="tag p0">3.5</span></h3>
+<div class="exp"><b class="t">Mô tả</b>Đổi mọi ô thành số trên cùng một thang. Cột số: xếp hạng rồi đổi sang phân bố chuẩn (quantile). Cột chữ: thay bằng số từ nhãn (CatBoost Encoder). Làm trên cả tập train rồi áp cho từng dòng.</div>
+<b>Cột số, ví dụ cột Toán</b> (6 giá trị: 3,2 &lt; 4,0 &lt; 4,5 &lt; 6,5 &lt; 7,5 &lt; 8,5)
+<ol>
+<li>A có Toán 3,2 → hạng 1 → q = (1 − 0,5)/6 = 0,083 → x′ = <b>−1,38</b>.</li>
+<li>B có Toán 7,5 → hạng 5 → q = 4,5/6 = 0,75 → x′ = <b>0,67</b>.</li></ol>
+<b>Kết quả cho A và B (cả bốn cột số)</b>
+<table><tr><th></th><th>Toán′</th><th>SBD′</th><th>Lý′</th><th>Văn′</th></tr>
+<tr><td><b>A</b></td><td>−1,38</td><td>−1,38</td><td>−0,67</td><td>−1,38</td></tr>
+<tr><td><b>B</b></td><td>0,67</td><td>0,67</td><td>0,21</td><td>1,38</td></tr></table>
+<b>Cột chữ "Trường"</b> (nếu có): prior p = 3/6 = 0,5, a = 1
+<ul style="margin:4px 0 4px 18px;padding:0"><li>Hà Nội: 3 dòng, Σy = 1 → (1 + 0,5)/(3 + 1) = <b>0,375</b> (A ở đây)</li><li>TP.HCM: 2 dòng, Σy = 1 → (1 + 0,5)/(2 + 1) = <b>0,50</b> (B ở đây)</li><li>Đà Nẵng: 1 dòng, Σy = 1 → (1 + 0,5)/(1 + 1) = <b>0,75</b></li></ul>
+<div class="note">Để gọn, các bước sau chỉ theo dõi 4 cột số.</div>
+<div class="sub"><b>Vào:</b> bảng thô. <b>Ra:</b> bảng số đã chuẩn hóa. <b>Giải:</b> thang đo lệch và cột chữ.</div>
+</div>
+
+<div class="step">
+<h3>Bước 3. Trộn mẫu (Feat-Mix) <span class="tag p2">3.3 · P2</span></h3>
+<div class="exp"><b class="t">Mô tả</b>Trong mỗi batch, bốc hai học sinh, trộn thành một học sinh mới, và tính nhãn mới. Chỉ làm khi huấn luyện. Feat-Mix trộn trên bảng đã chuẩn hóa (Hid-Mix thì trộn sau embedding; tác giả chọn một trong hai cho mỗi tập).</div>
+<ol>
+<li><b>Bốc cặp:</b> A (y = 0) và B (y = 1).</li>
+<li><b>Độ quan trọng</b> (mutual information, tổng 1): Toán 0,60 · SBD 0,05 · Lý 0,20 · Văn 0,15.</li>
+<li><b>Chọn cột lấy từ A:</b> Toán và SBD (m = 1, 1, 0, 0).</li>
+<li><b>Hàng mới:</b> [Toán′ A, SBD′ A, Lý′ B, Văn′ B] = [−1,38; −1,38; <b>0,21</b>; <b>1,38</b>].</li>
+<li><b>Nhãn:</b> Λ = 0,60 + 0,05 = 0,65 → ỹ = 0,65·0 + 0,35·1 = <b>0,35</b>.</li></ol>
+<div class="sub"><b>Vào:</b> hai hàng A và B. <b>Ra:</b> một hàng mới + nhãn 0,35. <b>Giải:</b> ít dữ liệu. Lúc dự đoán thật bước này bị bỏ qua.</div>
+</div>
+
+<div class="step">
+<h3>Bước 4. Embedding bằng GLU <span class="tag p3">3.4 · P3</span></h3>
+<div class="exp"><b class="t">Mô tả</b>Mỗi ô (một số) được biến thành một vector d chiều để mô hình có "chỗ" biểu diễn. Biến đổi này là một khối GLU: tanh(cổng) × giá trị. Thật d = 256; ở đây d = 2, trọng số chọn tay, và dùng chung cho cả bốn cột để gọn (thật mỗi cột có trọng số riêng).</div>
+<div class="f">chiều 1: tanh(1,0·x + 0) × (0,8·x + 0,1) &nbsp;&nbsp;&nbsp; chiều 2: tanh(−0,5·x + 0,3) × (1,0·x − 0,2)</div>
+<b>Ví dụ x = −1,38 (Toán′):</b>
+<ul style="margin:4px 0 4px 18px;padding:0"><li>chiều 1: tanh(−1,38) = −0,88; (0,8·(−1,38) + 0,1) = −1,00 → tích = <b>0,88</b></li><li>chiều 2: tanh(0,99) = 0,76; (−1,38 − 0,2) = −1,58 → tích = <b>−1,20</b></li></ul>
+<table><tr><th>Cột</th><th>Số vào</th><th>Vector d = 2</th></tr>
+<tr><td>Toán</td><td>−1,38</td><td>[0,88; −1,20]</td></tr>
+<tr><td>SBD</td><td>−1,38</td><td>[0,88; −1,20] (cùng số, cùng trọng số)</td></tr>
+<tr><td>Lý</td><td>0,21</td><td>[0,06; 0,00]</td></tr>
+<tr><td>Văn</td><td>1,38</td><td>[1,06; −0,44]</td></tr></table>
+<div class="sub"><b>Vào:</b> hàng 4 số. <b>Ra:</b> bảng 4 cột × d. <b>Giải:</b> tránh đường dự đoán quá mượt.</div>
+</div>
+
+<div class="step">
+<h3>Bước 5. Khối (SPA → GLU) × 3 <span class="tag p1">SPA/IAI · P1</span> <span class="tag p3">GLU</span></h3>
+<div class="exp"><b class="t">Mô tả</b>Lặp 3 lần: (a) <b>SPA</b>: các cột trao đổi thông tin, nhưng chỉ theo chiều "quan trọng → kém quan trọng"; (b) <b>GLU</b> biến đổi tiếp từng cột. <b>IAI</b> là cách khởi tạo trọng số để lúc đầu các cột gần như chưa trao đổi.</div>
+<b>(a) Mặt nạ SPA.</b> Xếp cột theo độ quan trọng: Toán (0,60) &gt; Lý (0,20) &gt; Văn (0,15) &gt; SBD (0,05). Hàng = cột nhận, cột = cột gửi. ✓ = được nghe, ✗ = bị chặn.
+<table><tr><th>Nhận ↓ / Gửi →</th><th>Toán</th><th>Lý</th><th>Văn</th><th>SBD</th></tr>
+<tr><td>Toán</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr>
+<tr><td>Lý</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr>
+<tr><td>Văn</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr>
+<tr><td>SBD</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr></table>
+<b>Trọng số chú ý</b> (softmax trên điểm; điểm giả định): hàng SBD với điểm [2, 1, 0, 0] → [<b>0,61</b>; 0,22; 0,08; 0,08]. SBD nghe chủ yếu Toán. Hàng Toán chỉ nghe chính nó (1,00), nên cột nhiễu SBD không làm Toán nhiễu theo.
+<br><b>(b) IAI:</b> Var(w) = γ · Var<sub>trước</sub>(w), γ = 10⁻⁴ → độ lệch chuẩn nhỏ đi 100 lần (√10⁻⁴ = 0,01). Lúc đầu mọi đầu ra của SPA gần như bằng 0, mô hình coi các cột độc lập; khi dữ liệu cần tương tác, trọng số tự lớn dần.
+<div class="sub"><b>Vào:</b> bảng 4 × d. <b>Ra:</b> bảng 4 × d đã trộn thông tin có hướng. <b>Giải:</b> cột vô ích lấn át cột có ích.</div>
+</div>
+
+<div class="step">
+<h3>Bước 6. Đầu dự đoán <span class="tag p0">3.5</span></h3>
+<div class="exp"><b class="t">Mô tả</b>Nén bảng 4 × d thành một đáp án. Code của tác giả: gộp 4 cột thành 1 vector d chiều, qua LayerNorm và PReLU, rồi gộp d số thành C đầu ra (C = 1 ở bài toán nhị phân).</div>
+Giả sử ở đầu huấn luyện đầu ra (logit) là <b>2,20</b>. Đổi thành xác suất bằng sigmoid:
+<div class="f">p̂ = 1 / (1 + e<sup>−2,20</sup>) = 0,90</div>
+Mô hình mới khởi đầu nên đoán sai: nó tin 90% là "đậu", còn nhãn đúng của hàng trộn là 0,35.
+<div class="sub"><b>Vào:</b> bảng 4 × d. <b>Ra:</b> một xác suất p̂ = 0,90.</div>
+</div>
+
+<div class="step">
+<h3>Bước 7. Hàm mất mát <span class="tag p0">3.5</span></h3>
+<div class="exp"><b class="t">Mô tả</b>So dự đoán với nhãn <b>đã trộn</b> (0,35, không phải 0 hay 1), cho ra một "điểm phạt". Phân loại dùng cross-entropy, hồi quy dùng MSE.</div>
+<div class="f">L = −[0,35·ln 0,90 + 0,65·ln 0,10] = 0,037 + 1,497 = <b>1,53</b></div>
+Hướng sửa: đạo hàm của L theo logit là p̂ − ỹ = 0,90 − 0,35 = <b>+0,55</b>. Dấu dương nghĩa là "logit đang quá cao, cần giảm". Nếu đoán đúng 0,35 thì L = 0,65 và đạo hàm bằng 0.
+<div class="sub"><b>Vào:</b> p̂ = 0,90 và nhãn 0,35. <b>Ra:</b> điểm phạt 1,53 và hướng sửa.</div>
+</div>
+
+<div class="step">
+<h3>Bước 8. Cập nhật và lặp lại</h3>
+<div class="exp"><b class="t">Mô tả</b>Dùng đạo hàm để chỉnh mọi trọng số (embedding, SPA, GLU, đầu dự đoán) theo hướng làm điểm phạt giảm, rồi quay về bước 3 với cặp mẫu mới.</div>
+<ul style="margin:4px 0 4px 18px;padding:0">
+<li><b>Quy tắc cập nhật (đơn giản):</b> w ← w − lr × đạo hàm. Với lr = 10⁻⁴ mỗi bước chỉ nhích rất nhỏ; AdamW còn chuẩn hóa bước theo lịch sử đạo hàm.</li>
+<li><b>Sau nhiều bước:</b> p̂ cho các hàng trộn tiến về nhãn của chúng (ví dụ 0,90 → 0,60 → 0,40 → 0,35).</li>
+<li><b>Một epoch</b> = đi qua hết tập train một lượt (mỗi lượt cặp trộn khác nhau).</li>
+<li><b>Dừng sớm:</b> theo dõi điểm trên tập kiểm định; nếu không cải thiện sau 32 epoch (bài báo; code mặc định 200) thì dừng và lấy mô hình tốt nhất.</li></ul>
+<div class="sub"><b>Vào:</b> đạo hàm. <b>Ra:</b> trọng số mới. Lúc dự đoán thật: bỏ bước 3 (không trộn), chạy bước 2 → 4 → 5 → 6 trên dữ liệu mới.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 3.3 ============ -->
+<section id="s33">
+<h2>3.3 Hid-Mix và Feat-Mix <span class="tag p2">giải P2</span></h2>
+<div class="why"><b>Vấn đề:</b> mẫu ít → DNN có quá nhiều quy tắc khớp dữ liệu. <b>Ý tưởng:</b> sinh thêm mẫu bằng cách <i>tráo</i> một phần của hai mẫu thật, nhãn trộn tương ứng.</div>
+
+<div class="exp"><b class="t">Giải thích dễ hiểu: vì sao phải trộn?</b>
+Giả sử chỉ có 2 học sinh: An (Toán 3, rớt) và Bình (Toán 7, đậu). Mô hình có thể học thuộc "2 người này". Nếu ta tạo thêm học sinh "nửa An, nửa Bình" thì mô hình phải học <i>cách các cột kết hợp nên kết quả</i>, không học thuộc từng người. Mỗi lần huấn luyện bốc cặp khác nhau nên ra rất nhiều học sinh mới.<br>
+<b>Hai câu hỏi cần trả lời mỗi lần trộn:</b> (1) trộn <i>cái gì</i> của hai mẫu? (2) mẫu mới nên mang <i>nhãn</i> gì? Hid-Mix và Feat-Mix khác nhau ở (1); cách trả lời (2) cũng khác nhau.</div>
+<h3>A. Hid-Mix: tráo chiều embedding</h3>
+<div class="exp"><b class="t">Từng bước (d = 4 cho dễ nhìn, thật là 256)</b><ol>
+<li>Sau embedding, mỗi học sinh là một dãy d số: A = [0,2; 0,8; 0,5; 0,1], B = [0,9; 0,3; 0,7; 0,6].</li>
+<li>Chọn λ = 0,75: giữ 75% vị trí của A, tức 3 trong 4 vị trí.</li>
+<li>Vị trí còn lại (1 vị trí) lấy số của B. Kết quả: [0,2; 0,8; 0,5; <b>0,6</b>].</li>
+<li>Nhãn: A rớt (0), B đậu (1) → 0,75·0 + 0,25·1 = <b>0,25</b>. Nghĩa là "mẫu này 75% giống người rớt, 25% giống người đậu".</li></ol>
+Nếu vẫn dán nhãn 0 hoặc 1 thì mô hình bị dạy sai, vì mẫu là hỗn hợp.<br>
+Chữ "hid" = hidden: trộn xảy ra <i>sau</i> embedding, trên các số ẩn, không phải trên cột gốc.</div>
+<div class="eq"><b>Công thức 6 (Hid-Mix)</b>
+<div class="m"><i>h̃</i> = <i>m</i> ⊙ <i>h</i><sub>A</sub> + (1 − <i>m</i>) ⊙ <i>h</i><sub>B</sub></div>
+<div class="m"><i>ỹ</i> = <i>λ</i> · <i>y</i><sub>A</sub> + (1 − <i>λ</i>) · <i>y</i><sub>B</sub> &nbsp;&nbsp; với <i>λ</i> ~ Beta(<i>α</i>, <i>α</i>)</div>
+<table>
+<tr><td>h<sub>A</sub>, h<sub>B</sub></td><td>Vector embedding (d số) của mẫu A và mẫu B</td></tr>
+<tr><td>m</td><td>Mặt nạ: dãy d số 0 hoặc 1. Vị trí 1 = lấy từ A, vị trí 0 = lấy từ B</td></tr>
+<tr><td>⊙</td><td>Nhân <u>từng vị trí</u> với nhau (không phải nhân ma trận)</td></tr>
+<tr><td>h̃</td><td>Vector sau khi trộn</td></tr>
+<tr><td>λ</td><td>Tỉ lệ lấy từ A, trong [0, 1]. Rút ngẫu nhiên từ phân phối Beta(α, α); số vị trí 1 của m ≈ λ·d</td></tr>
+<tr><td>y<sub>A</sub>, y<sub>B</sub>, ỹ</td><td>Nhãn của A, của B, nhãn mới</td></tr></table>
+<div class="sub2"><b>Thay số</b> (d = 4): <i>h</i><sub>A</sub> = [0,2; 0,8; 0,5; 0,1], <i>h</i><sub>B</sub> = [0,9; 0,3; 0,7; 0,6], <i>m</i> = [1, 1, 1, 0]
+<div class="m"><i>m</i> ⊙ <i>h</i><sub>A</sub> = [0,2; 0,8; 0,5; 0] &nbsp;&nbsp; (1 − <i>m</i>) ⊙ <i>h</i><sub>B</sub> = [0; 0; 0; 0,6]</div>
+<div class="m"><i>h̃</i> = [0,2; 0,8; 0,5; 0,6] &nbsp;&nbsp; <i>λ</i> = 3/4 → <i>ỹ</i> = 0,75·0 + 0,25·1 = <b>0,25</b></div></div></div>
+<div class="sub">Bấm vào từng chiều để chọn lấy từ A (xanh) hay từ B (cam). λ = số chiều lấy từ A / d.</div>
+<div class="cells"><span class="lbl">Mẫu A (y=0)</span><span id="hA"></span></div>
+<div class="cells"><span class="lbl">Mẫu B (y=1)</span><span id="hB"></span></div>
+<div class="cells"><span class="lbl out">Kết quả</span><span id="hM"></span></div>
+<p>λ = <b id="hLam"></b> → nhãn trộn = λ·0 + (1−λ)·1 = <span class="big" id="hY"></span></p>
+<div class="sub">Ví dụ trong slide: giữ 3 chiều của A, lấy chiều cuối của B → λ = 0,75, nhãn 0,25.</div>
+<button onclick="hReset()">Về ví dụ slide</button> <button onclick="hRand()">Chọn ngẫu nhiên (Bernoulli như code)</button>
+
+<h3>B. Feat-Mix: tráo cột, nhãn theo độ quan trọng</h3>
+<div class="exp"><b class="t">Từng bước</b><ol>
+<li><b>Đo độ quan trọng từng cột</b> (mutual information: cột nào cho biết nhiều nhất về nhãn). Ở đây Toán 0,60, SBD 0,05, Lý 0,20, Văn 0,15 (tổng 1).</li>
+<li><b>Chọn cột lấy từ A</b>: ví dụ Toán và SBD. Các cột còn lại lấy từ B. Hàng mới: Toán 3,2 (A), SBD 100 (A), Lý 6,0 (B), Văn 8,0 (B).</li>
+<li><b>Λ = tổng độ quan trọng các cột lấy từ A</b> = 0,60 + 0,05 = 0,65.</li>
+<li><b>Nhãn</b> = Λ·y_A + (1−Λ)·y_B = 0,65·0 + 0,35·1 = <b>0,35</b>, nghiêng về "rớt" vì phần quyết định (Toán) đến từ A.</li></ol>
+Khác Hid-Mix: Feat-Mix tráo <i>cột thật</i>, trước embedding, và nhãn tính theo <i>độ quan trọng</i>, không theo số lượng.</div>
+<div class="eq"><b>Công thức 7 và 8 (Feat-Mix)</b>
+<div class="m"><i>x̃</i> = <i>m</i> ⊙ <i>x</i><sub>A</sub> + (1 − <i>m</i>) ⊙ <i>x</i><sub>B</sub></div>
+<div class="m"><i>Λ</i> = &sum;<sub><i>j</i>: <i>m</i><sub>j</sub>=1</sub> <i>w</i><sub>j</sub> &nbsp;&nbsp;&nbsp; <i>ỹ</i> = <i>Λ</i> · <i>y</i><sub>A</sub> + (1 − <i>Λ</i>) · <i>y</i><sub>B</sub></div>
+<table>
+<tr><td>x<sub>A</sub>, x<sub>B</sub></td><td>Hàng dữ liệu (f cột) của mẫu A và B, sau tiền xử lý</td></tr>
+<tr><td>m</td><td>Mặt nạ f số 0/1 theo cột. 1 = lấy cột đó từ A</td></tr>
+<tr><td>w<sub>j</sub></td><td>Độ quan trọng của cột j (mutual information chuẩn hóa, Σ w<sub>j</sub> = 1)</td></tr>
+<tr><td>Λ</td><td>Tổng độ quan trọng của các cột lấy từ A; nằm trong [0, 1]</td></tr>
+<tr><td>ỹ</td><td>Nhãn mới: Λ phần là nhãn A, phần còn lại là nhãn B</td></tr></table>
+<div class="sub2"><b>Thay số</b>: cột = (Toán, SBD, Lý, Văn), <i>w</i> = (0,60; 0,05; 0,20; 0,15), <i>m</i> = (1, 1, 0, 0)
+<div class="m"><i>Λ</i> = 0,60 + 0,05 = 0,65 &nbsp;&nbsp; <i>ỹ</i> = 0,65·0 + 0,35·1 = <b>0,35</b></div></div></div>
+<div class="sub">Độ quan trọng (mutual information, đã chuẩn hóa tổng = 1). Bấm vào cột để đổi nguồn.</div>
+<div class="cells"><span class="lbl"></span><span id="fH"></span></div>
+<div class="cells"><span class="lbl">Mẫu A (y=0)</span><span id="fA"></span></div>
+<div class="cells"><span class="lbl">Mẫu B (y=1)</span><span id="fB"></span></div>
+<div class="cells"><span class="lbl out">Kết quả</span><span id="fM"></span></div>
+<p>Λ = <b id="fLam"></b> → nhãn Feat-Mix = <span class="big" id="fY"></span></p>
+<p>Cùng phép tráo đó với <b>CutMix</b> (chỉ đếm số cột): <b id="fCut"></b> · với <b>Mixup</b> (trung bình giá trị, λ=0,5): <b>0,5</b>.</p>
+<div class="why"><b>Vì sao Feat-Mix hợp lý hơn CutMix:</b> lấy cột Toán (0,60) từ A mà chỉ tính "1/4 cột" thì nhãn sai. Mẫu mang 60% thông tin quyết định của A nên nhãn phải nghiêng về A.</div>
+<button onclick="fReset()">Về ví dụ slide (Toán + SBD từ A)</button>
+
+<h3>C. So sánh bốn cách</h3>
+<div class="exp"><b class="t">Cách đọc bảng</b>Hàng "Nhãn theo" là điểm khác chính. CutMix đếm cột (lấy 2 trong 4 → 0,5) nên coi SBD (vô ích) ngang Toán (quyết định). Feat-Mix cân theo độ quan trọng nên ra 0,35. Hạng trung bình: số nhỏ là tốt; không trộn gì xấu nhất (3,68).</div>
+<table>
+<tr><th></th><th>Mixup</th><th>CutMix</th><th>Hid-Mix</th><th>Feat-Mix</th></tr>
+<tr><td>Trộn gì</td><td>Trung bình giá trị</td><td>Tráo cột</td><td>Tráo chiều embedding</td><td>Tráo cột</td></tr>
+<tr><td>Nhãn theo</td><td>λ</td><td>Số cột</td><td>λ</td><td>Độ quan trọng Λ</td></tr>
+<tr><td>Hạng TB (Bảng 5)</td><td>3,46</td><td>2,88</td><td>2,36</td><td>2,38</td></tr>
+</table>
+<div class="note">Không dùng cả hai cùng lúc: tác giả chọn một cho mỗi tập dữ liệu. Hạng thấp hơn là tốt hơn; không trộn gì là 3,68.<br>
+Công thức bài báo chọn đúng ⌊λ·n⌋ phần tử; code chọn ngẫu nhiên từng phần tử (Bernoulli), nên số phần tử chỉ xấp xỉ.<br>
+Hình 4(b) của bài báo chia cho 3, không khớp Công thức 8 (nhãn dùng tổng Λ).</div>
+</section>
+
+<!-- ============ 3.4 ============ -->
+<section id="s34">
+<h2>3.4 GLU thay FFN <span class="tag p3">giải P3</span></h2>
+<div class="why"><b>P3:</b> DNN có xu hướng cho đường dự đoán <i>quá mượt</i>, khó bắt các bước nhảy mà cây bắt dễ (ví dụ "Toán ≥ 5 thì đậu").</div>
+<div class="exp"><b class="t">Giải thích dễ hiểu: "quá mượt" là gì?</b>
+Quy tắc thật: Toán ≥ 5 thì đậu. Đồ thị đúng là một <b>bậc thang</b>: Toán 4,9 → rớt, 5,1 → đậu. DNN hay vẽ một <b>đường dốc thoải</b>: Toán 4 → 0,3; Toán 5 → 0,5; Toán 6 → 0,7. Đoán gần đúng nhưng không dứt khoát, nhất là khi ít dữ liệu. Cây quyết định thì tự nhiên cắt "≥ 5" nên không gặp vấn đề này.<br>
+<b>Ý tưởng GLU:</b> nhân thêm một "công tắc". Công tắc tanh gần 0 thì tắt, gần ±1 thì bật. Nhân giá trị với công tắc cho phép hàm đổi dáng đột ngột quanh một ngưỡng, giống bậc thang hơn.</div>
+<div class="row"><div>
+<h3>FFN (khối cũ)</h3>
+<div class="eq"><div class="m">FFN(<i>z</i>) = <i>W</i><sub>1</sub> · ReLU(<i>W</i><sub>2</sub> <i>z</i>)</div>
+<table><tr><td>z</td><td>Vector đầu vào của khối</td></tr>
+<tr><td>W<sub>2</sub> z</td><td>Phép biến đổi tuyến tính (nhân ma trận trọng số)</td></tr>
+<tr><td>ReLU(t)</td><td>max(0, t): số âm thành 0, số dương giữ nguyên</td></tr></table>
+<div class="sub2">Ví dụ số: t = −2 → ReLU = 0; t = 3 → ReLU = 3. Chỉ có một nơi duy nhất để "bẻ cong" hàm.</div></div>
+<p>Một đường đi, chỉ có ReLU làm phi tuyến.</p></div>
+<div>
+<h3>GLU (ExcelFormer)</h3>
+<div class="eq"><div class="m">GLU(<i>z</i>) = tanh(<i>W</i><sub>1</sub> <i>z</i>) ⊙ (<i>W</i><sub>2</sub> <i>z</i>)</div>
+<table><tr><td>W<sub>1</sub> z</td><td>Nhánh "cổng"</td></tr>
+<tr><td>tanh(t)</td><td>Ép về khoảng (−1, 1): t lớn → ≈ 1, t = 0 → 0, t rất âm → ≈ −1</td></tr>
+<tr><td>W<sub>2</sub> z</td><td>Nhánh "giá trị", tuyến tính</td></tr>
+<tr><td>⊙</td><td>Nhân từng phần tử giữa cổng và giá trị</td></tr></table>
+<div class="sub2">Ví dụ số: cổng = tanh(2) = 0,96, giá trị = 1,5 → GLU = 0,96 × 1,5 = 1,44. Cổng = 0 → GLU = 0 dù giá trị lớn đến đâu.</div></div>
+<p>Hai nhánh nhân từng phần tử: nhánh tanh là "cổng" (−1…1) bật/tắt nhánh còn lại.</p></div></div>
+<h3>Thử với 1 số đầu vào z</h3>
+<div class="exp"><b class="t">Cách xem</b><ol><li>Kéo thanh z. Đường cam là FFN, đường xanh là GLU.</li><li>Nhìn gần z = 0: cổng ≈ 0 nên GLU ≈ 0 (tắt). Kéo ra xa, cổng bật nhanh và GLU dốc lên hoặc xuống.</li><li>Số bên phải cho thấy từng phép nhân. Ví dụ z = 1: cổng tanh(2) = 0,96; nhánh tuyến tính 1,5; GLU = 1,45.</li></ol></div>
+<div class="sub">Trọng số cố định, chọn để minh họa (không phải trọng số đã học). Kéo z.</div>
+<input type="range" id="gz" min="-3" max="3" step="0.05" value="1">
+<div class="row">
+<div><svg id="gsvg" viewBox="0 0 440 230" width="100%"></svg></div>
+<div id="gnum"></div></div>
+<div class="note">Hình chỉ minh họa cơ chế cổng. Bài báo <b>không chứng minh</b> GLU hết quá mượt; bằng chứng là thực nghiệm: Bảng 4, hạng trung bình gốc 4,31 → +GLU 3,71. GLU cũng được dùng ở lớp embedding.</div>
+<div class="sub">Hạng trung bình (Bảng 4, thấp hơn là tốt hơn):</div>
+<div class="bars" id="abl"></div>
+</section>
+
+<!-- ============ 3.5 ============ -->
+<section id="s35">
+<h2>3.5 Tiền xử lý, đầu dự đoán, huấn luyện</h2>
+
+<div class="exp"><b class="t">Giải thích dễ hiểu: vì sao cần tiền xử lý?</b>DNN chỉ nhận số và rất nhạy với độ lớn số. Hai việc cần làm: (A) làm cho cột số có thang đo gọn, (B) đổi cột chữ thành số.</div>
+<h3>A. Cột số: quantile transformation</h3>
+<div class="exp"><b class="t">Từng bước (thu nhập: 12, 15, 18, 20, 25, 400)</b><ol>
+<li>Xếp theo thứ tự và đánh hạng: 12 hạng 1, …, 400 hạng 6.</li>
+<li>Đổi hạng thành tỉ lệ: q = (hạng − 0,5)/6. Giá trị 400 có q = 0,92.</li>
+<li>Tra bảng phân bố chuẩn: q = 0,92 → +1,38; giá trị 12 → −1,38.</li>
+<li>Kết quả: −1,38; −0,67; −0,21; 0,21; 0,67; 1,38. Các số cách đều nhau.</li></ol>
+Trước khi đổi, 5 số đầu chỉ chiếm ~6% chiều cao biểu đồ vì 400 quá lớn, mô hình thấy chúng gần như bằng nhau. Sau khi đổi chúng tách rõ. Đổi sang "Phân bố đều" để thấy hiệu ứng nhỏ hơn khi không có ngoại lệ.</div>
+<div class="sub">Thu nhập (triệu đồng) lệch nặng vì một giá trị 400. Bấm để đổi.</div>
+<div style="margin:6px 0"><button id="qb1" class="on" onclick="qSet(1)">Có ngoại lệ</button> <button id="qb2" onclick="qSet(2)">Phân bố đều</button></div>
+<div class="row"><div><div class="sub">Trước</div><div class="bars" id="qb"></div></div>
+<div><div class="sub">Sau (theo thứ hạng → phân bố chuẩn)</div><div class="bars" id="qa"></div></div></div>
+<div class="eq"><div class="m"><i>q</i> = <span class="fr"><span>hạng − 0,5</span><span><i>n</i></span></span> &nbsp;&nbsp;→&nbsp;&nbsp; <i>x</i>′ = Φ<sup>−1</sup>(<i>q</i>)</div>
+<table><tr><td>hạng</td><td>Vị trí của giá trị khi xếp tăng dần (1 … n)</td></tr>
+<tr><td>n</td><td>Số dòng</td></tr>
+<tr><td>q</td><td>Tỉ lệ vị trí, nằm trong (0, 1)</td></tr>
+<tr><td>Φ<sup>−1</sup></td><td>Hàm ngược của phân bố chuẩn: cho q, trả về số mà "q phần dữ liệu chuẩn nằm dưới nó"</td></tr></table>
+<div class="sub2">Ví dụ: n = 6, giá trị 400 hạng 6 → q = 5,5/6 = 0,917 → x′ = <b>1,38</b>. Giá trị 12 hạng 1 → q = 0,083 → x′ = <b>−1,38</b>.</div></div>
+<p>Nhờ dùng thứ hạng, giá trị 400 chỉ là "lớn nhất", không kéo cả thang đo. Code của tác giả còn cộng một ít nhiễu nhỏ trước khi fit.</p>
+
+<h3>B. Cột chữ: CatBoost Encoder</h3>
+<div class="exp"><b class="t">Giải thích dễ hiểu</b>Thay mỗi tên thành phố bằng <b>tỉ lệ đậu của thành phố đó</b>. Hà Nội có 3 học sinh, 2 đậu → gần 0,67; nhưng làm mượt về mức trung bình chung (0,5) để nhóm ít người không bị cực đoan: (2 + 0,5)/(3 + 1) = <b>0,625</b>. Đà Nẵng chỉ có 1 người đậu → không phải 1,0 mà 0,75.<br>Vì sao không đánh số 1, 2, 3 cho thành phố? Vì thứ tự đó vô nghĩa, mô hình sẽ tưởng thành phố 3 "lớn hơn" thành phố 1.</div>
+<table id="cbt"></table>
+<div class="eq"><div class="m"><i>e</i> = <span class="fr"><span>&sum; <i>y</i><sub>nhóm</sub> + <i>a</i> · <i>p</i></span><span><i>n</i><sub>nhóm</sub> + <i>a</i></span></span></div>
+<table><tr><td>e</td><td>Số thay cho tên nhóm (ví dụ "Hà Nội")</td></tr>
+<tr><td>Σ y<sub>nhóm</sub></td><td>Tổng nhãn của các dòng thuộc nhóm</td></tr>
+<tr><td>n<sub>nhóm</sub></td><td>Số dòng thuộc nhóm</td></tr>
+<tr><td>p</td><td>Prior: trung bình nhãn của cả tập</td></tr>
+<tr><td>a</td><td>Hệ số làm mượt (mặc định thư viện = 1): nhóm càng ít dòng càng bị kéo về p</td></tr></table>
+<div class="sub2">Ví dụ: Hà Nội có Σy = 2, n = 3, p = 0,5, a = 1 → e = (2 + 0,5)/(3 + 1) = <b>0,625</b>.</div></div>
+<div class="note"><b>Khác ghi chú cũ:</b> ý tưởng gốc của CatBoost là "mỗi dòng chỉ nhìn các dòng phía trên". Code của tác giả gọi <code>fit(...).transform(X)</code> không truyền nhãn, nên dòng huấn luyện dùng thống kê của cả tập train, kể cả nhãn của chính nó (nguy cơ rò rỉ nhãn). Bảng trên mô phỏng cách làm này. Bài báo không mô tả chi tiết.</div>
+
+<h3>C. Đầu dự đoán</h3>
+<div class="exp"><b class="t">Giải thích dễ hiểu</b>Sau các khối, mỗi học sinh còn là một bảng f cột × d số (ví dụ 4 × 256). Cần chốt thành <b>một đáp án</b> (xác suất đậu). Đầu dự đoán là bước nén bảng đó: gộp các cột, rồi gộp d chiều. Thứ tự gộp ở bài báo và code khác nhau, nhưng mục đích như nhau.</div>
+<div class="row"><div class="node">Bài báo: f cột × d → gộp f→C → gộp d→1</div><div class="node pp">Code: f→1 → LayerNorm, PReLU → d→C</div></div>
+<p>Hồi quy: bài báo có sigmoid, code không có (đầu ra thô).</p>
+
+<h3>D. Hàm mất mát và tham số mặc định</h3>
+<div class="exp"><b class="t">Giải thích dễ hiểu: mất mát = điểm phạt khi đoán sai</b>Mẫu trộn có nhãn 0,35.<ul style="margin:4px 0 4px 18px;padding:0"><li>Mô hình đoán 0,90 → cross-entropy ≈ <b>1,53</b> (phạt nặng).</li><li>Mô hình đoán 0,35 → ≈ <b>0,65</b> (phạt thấp nhất có thể với nhãn này).</li></ul>
+Huấn luyện là chỉnh trọng số để điểm phạt trung bình giảm. Hồi quy dùng MSE: phạt bình phương hiệu giữa số đoán và số thật.<br>
+Tham số mặc định: L = 3 khối, d = 256 chiều, 32 đầu attention, dropout 0,3 (ngẫu nhiên tắt 30% nơ-ron để chống học thuộc), AdamW là thuật toán cập nhật, lr 10⁻⁴ là bước nhảy mỗi lần cập nhật.</div>
+<div class="eq"><b>Hàm mất mát</b>
+<div class="m">Cross-entropy: &nbsp; <i>L</i> = −[ <i>ỹ</i> · ln <i>p̂</i> + (1 − <i>ỹ</i>) · ln(1 − <i>p̂</i>) ]</div>
+<div class="m">MSE: &nbsp; <i>L</i> = ( <i>ŷ</i> − <i>ỹ</i> )<sup>2</sup></div>
+<table><tr><td>ỹ</td><td>Nhãn (đã trộn, số thực trong [0,1] với phân loại)</td></tr>
+<tr><td>p̂</td><td>Xác suất mô hình dự đoán cho lớp 1</td></tr>
+<tr><td>ŷ</td><td>Giá trị dự đoán (hồi quy)</td></tr></table>
+<div class="sub2">ỹ = 0,35, p̂ = 0,90: L = −[0,35·ln 0,9 + 0,65·ln 0,1] = 0,037 + 1,497 = <b>1,53</b>. Với p̂ = 0,35: L = <b>0,65</b>.</div></div>
+<table>
+<tr><th>Tác vụ</th><th>Mất mát</th><th>Ghi chú</th></tr>
+<tr><td>Phân loại</td><td>Cross-entropy</td><td>Nhãn trộn là số thực trong [0,1]</td></tr>
+<tr><td>Hồi quy</td><td>MSE</td><td>Nhãn đã chuẩn hóa</td></tr></table>
+<table><tr><th>L (khối)</th><th>d (chiều)</th><th>Số đầu attention</th><th>Dropout</th><th>Tối ưu</th><th>γ (IAI)</th></tr>
+<tr><td>3</td><td>256</td><td>32</td><td>0,3</td><td>AdamW, lr 10⁻⁴</td><td>10⁻⁴ (phương sai)</td></tr></table>
+</section>
+
+<!-- ============ 3.6 ============ -->
+<section id="s36">
+<h2>3.6 Điểm khác biệt so với phương pháp khác</h2>
+<div class="exp"><b class="t">Cách đọc</b>Mỗi hàng là một phương pháp có sẵn; cột cuối nói ExcelFormer thêm hoặc đổi gì. Tóm lại ExcelFormer không phát minh từ đầu: nó lấy Transformer cho bảng (như FT-Transformer), thêm ba sửa đổi (SPA/IAI, GLU), và mượn ý tưởng trộn mẫu của Mixup/CutMix nhưng sửa cách tính nhãn.</div>
+<table>
+<tr><th>Phương pháp</th><th>Cách làm</th><th>ExcelFormer khác ở</th></tr>
+<tr><td>XGBoost, CatBoost</td><td>Cây tăng cường</td><td>Là mạng nơ-ron; dùng được tham số mặc định mà vẫn cạnh tranh</td></tr>
+<tr><td>FT-Transformer</td><td>Attention đầy đủ, FFN</td><td>SPA (chặn chiều), IAI, GLU</td></tr>
+<tr><td>Mixup</td><td>Trung bình hai mẫu</td><td>Tráo cột/chiều, không trung bình giá trị</td></tr>
+<tr><td>CutMix</td><td>Tráo cột, nhãn theo số cột</td><td>Nhãn theo độ quan trọng</td></tr>
+<tr><td>TabPFN</td><td>Huấn luyện trước, chỉ phân loại</td><td>Cả hồi quy và bảng lớn</td></tr>
+</table>
+<h3>Mỗi vấn đề ↔ mỗi giải pháp</h3>
+<div class="exp"><b class="t">Cách đọc</b>Cột 3 là hạng trung bình khi thêm riêng từng thành phần vào mô hình gốc (4,31). Thêm một thành phần thì hạng giảm; SPA + IAI cùng nhau giảm mạnh nhất (2,45). Đây là bằng chứng thực nghiệm rằng mỗi giải pháp có tác dụng.</div>
+<table>
+<tr><th>Vấn đề</th><th>Giải pháp</th><th>Bảng 4 (hạng gốc 4,31)</th></tr>
+<tr><td>P1: cột nhiễu lấn át</td><td>SPA + IAI</td><td>+IAI 3,87 · +SPA 3,73 · cả hai 2,45</td></tr>
+<tr><td>P2: cần nhiều dữ liệu</td><td>Hid-Mix / Feat-Mix</td><td>Bảng 5: không trộn 3,68 → 2,36 / 2,38</td></tr>
+<tr><td>P3: quá mượt</td><td>GLU</td><td>+GLU 3,71</td></tr>
+</table>
+<div class="note">Kết quả lớn: bảng lớn, tham số mặc định với Hid-Mix hạng 4,76 vẫn thua XGBoost đã tinh chỉnh (4,29). Bảng nhỏ, Mix Tuned 3,20 so với XGBoost 4,34.</div>
+</section>
+
+<section id="diff">
+<h2>Code của tác giả khác bài báo</h2>
+<table>
+<tr><th>Điểm</th><th>Bài báo</th><th>Code</th></tr>
+<tr><td>CatBoost Encoder</td><td>Không nói chi tiết</td><td>Thống kê toàn tập train, gồm cả nhãn dòng đó</td></tr>
+<tr><td>Đầu dự đoán</td><td>f→C rồi d→1</td><td>f→1 rồi d→C, thêm LayerNorm</td></tr>
+<tr><td>Hồi quy</td><td>Sigmoid</td><td>Không</td></tr>
+<tr><td>IAI</td><td>Tham số SPA</td><td>Wq, Wk, Wv và GLU; W_out không thu nhỏ</td></tr>
+<tr><td>Hid-Mix/Feat-Mix</td><td>Đúng ⌊λ·n⌋ phần tử</td><td>Chọn ngẫu nhiên từng phần tử</td></tr>
+<tr><td>Dừng sớm</td><td>32</td><td>Mặc định 200; tinh chỉnh 32</td></tr>
+</table>
+<div class="sub">Nguồn: đọc code trong demo/excelformer (commit 17f7052); chưa chạy thực nghiệm.</div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(x,n=2)=>x.toFixed(n).replace('.',',');
+
+/* ---------- flow ---------- */
+const flowNodes=['Bảng thô','Tiền xử lý','Trộn mẫu','Embedding GLU','(SPA→GLU)×3','Đầu dự đoán','Mất mát','Cập nhật'];
+let cur=0;
+function flowUpdate(){
+  $('flowbar').innerHTML=flowNodes.map((n,i)=>`<span class="node ${i==cur?'hl':''}">${n}</span>`).join('<span class="arrow">→</span>');
+  document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('show',i==cur));
+  document.querySelectorAll('#stepnav button').forEach((b,i)=>b.classList.toggle('on',i==cur));
+}
+$('stepnav').innerHTML=flowNodes.map((_,i)=>`<button onclick="cur=${i};flowUpdate()">${i+1}</button>`).join('');
+flowUpdate();
+
+/* ---------- Hid-Mix ---------- */
+const hA=[0.2,0.8,0.5,0.1], hB=[0.9,0.3,0.7,0.6];
+let hMask=[1,1,1,0];
+function cell(v,cls,extra=''){return `<span class="cell ${cls} ${extra}">${typeof v=='number'?fmt(v):v}</span>`}
+function hDraw(){
+  $('hA').innerHTML=hA.map(v=>cell(v,'A')).join('');
+  $('hB').innerHTML=hB.map(v=>cell(v,'B')).join('');
+  $('hM').innerHTML=hMask.map((m,i)=>`<span onclick="hMask[${i}]^=1;hDraw()">${cell(m?hA[i]:hB[i],m?'A':'B','click')}</span>`).join('');
+  const lam=hMask.reduce((a,b)=>a+b,0)/hMask.length;
+  $('hLam').textContent=fmt(lam); $('hY').textContent=fmt(1-lam);
+}
+function hReset(){hMask=[1,1,1,0];hDraw()}
+function hRand(){hMask=hMask.map(()=>Math.random()<0.5?1:0);hDraw()}
+hDraw();
+
+/* ---------- Feat-Mix ---------- */
+const cols=['Toán','SBD','Lý','Văn'], imp=[0.60,0.05,0.20,0.15];
+const fA=[3.2,100,4.0,5.5], fB=[7.5,203,6.0,8.0];
+let fMask=[1,1,0,0];
+function fDraw(){
+  $('fH').innerHTML=cols.map((c,i)=>`<span class="cell" style="background:#eef1f6;color:#1d2433">${c}<br><small>MI ${fmt(imp[i])}</small></span>`).join('');
+  $('fA').innerHTML=fA.map(v=>cell(v,'A')).join('');
+  $('fB').innerHTML=fB.map(v=>cell(v,'B')).join('');
+  $('fM').innerHTML=fMask.map((m,i)=>`<span onclick="fMask[${i}]^=1;fDraw()">${cell(m?fA[i]:fB[i],m?'A':'B','click')}</span>`).join('');
+  const L=fMask.reduce((s,m,i)=>s+m*imp[i],0);
+  $('fLam').textContent=fmt(L); $('fY').textContent=fmt(1-L);
+  $('fCut').textContent=fmt(1-fMask.reduce((a,b)=>a+b,0)/4);
+}
+function fReset(){fMask=[1,1,0,0];fDraw()}
+fDraw();
+
+/* ---------- GLU ---------- */
+const W={a:1.6,b:0.0,c:1.0,d:0.0}; // tanh(a z + b) * (c z + d)
+function glu(z){return Math.tanh(2*z)*(1.0*z+0.5)}
+function ffn(z){return 1.2*Math.max(0,1.5*z-0.5)-0.4}
+function gDraw(){
+  const z=+$('gz').value, X=x=>220+x*65, Y=y=>115-y*30;
+  let p1='',p2='';
+  for(let x=-3;x<=3.001;x+=0.05){p1+=(p1?'L':'M')+X(x)+' '+Y(ffn(x));p2+=(p2?'L':'M')+X(x)+' '+Y(glu(x))}
+  $('gsvg').innerHTML=`<line x1="10" y1="115" x2="430" y2="115" stroke="#9aa4b5"/><line x1="220" y1="5" x2="220" y2="225" stroke="#9aa4b5"/>
+  <path d="${p1}" fill="none" stroke="#d9480f" stroke-width="2"/><path d="${p2}" fill="none" stroke="#2f9e44" stroke-width="2.5"/>
+  <line x1="${X(z)}" y1="5" x2="${X(z)}" y2="225" stroke="#7048e8" stroke-dasharray="4"/>
+  <circle cx="${X(z)}" cy="${Y(ffn(z))}" r="5" fill="#d9480f"/><circle cx="${X(z)}" cy="${Y(glu(z))}" r="5" fill="#2f9e44"/>
+  <text x="14" y="18" fill="#d9480f" font-size="12">FFN (ReLU)</text><text x="14" y="34" fill="#2f9e44" font-size="12">GLU</text>`;
+  const g=Math.tanh(2*z), v=z+0.5;
+  $('gnum').innerHTML=`<p>z = <b>${fmt(z)}</b></p>
+  <p>Cổng tanh(2z) = <b>${fmt(g)}</b><br>Nhánh tuyến tính (z + 0,5) = <b>${fmt(v)}</b></p>
+  <p>GLU = ${fmt(g)} × ${fmt(v)} = <b class="ok">${fmt(g*v)}</b></p>
+  <p>FFN = 1,2·ReLU(1,5z − 0,5) − 0,4 = <b style="color:#d9480f">${fmt(ffn(z))}</b></p>
+  <div class="sub">Cổng gần ±1 khi |z| lớn (bật hẳn), gần 0 khi z ≈ 0 (tắt): hàm đổi dạng đột ngột quanh một ngưỡng.</div>`;
+}
+$('gz').oninput=gDraw; gDraw();
+function bars(id,data,max){
+  $(id).innerHTML=data.map(([n,v])=>`<div class="bar" style="height:${v/max*100}%"><span>${fmt(v)}</span></div>`).join('');
+  $(id).insertAdjacentHTML('afterend',`<div style="display:flex;gap:8px;font-size:12px;color:#5f6b7f;text-align:center">${data.map(([n])=>`<div style="flex:1">${n}</div>`).join('')}</div>`);
+}
+bars('abl',[['Gốc',4.31],['+IAI',3.87],['+SPA',3.73],['+GLU',3.71],['SPA+IAI',2.45]],5);
+
+/* ---------- Quantile ---------- */
+const qData={1:[12,15,18,20,25,400],2:[10,20,30,40,50,60]};
+function qSet(k){
+  $('qb1').classList.toggle('on',k==1);$('qb2').classList.toggle('on',k==2);
+  const d=qData[k], n=d.length, order=[...d].map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]);
+  const q=d.map((_,i)=>{const r=order.findIndex(o=>o[1]==i);return normQ((r+0.5)/n)});
+  const mx=Math.max(...d);
+  $('qb').innerHTML=d.map(v=>`<div class="bar" style="height:${v/mx*100}%"><span>${v}</span></div>`).join('');
+  const m=Math.max(...q.map(Math.abs));
+  $('qa').innerHTML=q.map(v=>`<div class="bar" style="height:${Math.max(3,(v+m)/(2*m)*100)}%;background:#2f9e44"><span>${fmt(v)}</span></div>`).join('');
+}
+function normQ(p){ // inverse normal CDF, A&S 26.2.23
+  const lo=p<0.5, pp=lo?p:1-p, t=Math.sqrt(-2*Math.log(pp));
+  const x=t-(2.515517+0.802853*t+0.010328*t*t)/(1+1.432788*t+0.189269*t*t+0.001308*t*t*t);
+  return lo?-x:x;
+}
+qSet(1);
+
+/* ---------- CatBoost encoder ---------- */
+(function(){
+  const rows=[['Hà Nội',1],['Hà Nội',0],['Hà Nội',1],['TP.HCM',0],['TP.HCM',0],['Đà Nẵng',1]];
+  const prior=rows.reduce((s,r)=>s+r[1],0)/rows.length, a=1, g={};
+  rows.forEach(([c,y])=>{(g[c]=g[c]||{s:0,n:0});g[c].s+=y;g[c].n++});
+  let h='<tr><th>Thành phố</th><th>Σy</th><th>Số dòng</th><th>Công thức</th><th>Số</th></tr>';
+  for(const c in g){const v=(g[c].s+prior*a)/(g[c].n+a);h+=`<tr><td>${c}</td><td>${g[c].s}</td><td>${g[c].n}</td><td>(${g[c].s} + ${fmt(prior)}·1)/(${g[c].n} + 1)</td><td><b>${fmt(v,3)}</b></td></tr>`}
+  $('cbt').innerHTML=h+`<tr><td colspan="5" class="sub">prior = trung bình y toàn tập = ${fmt(prior)} (dữ liệu giả định, 6 dòng)</td></tr>`;
+})();
+</script>
+</body>
+</html>

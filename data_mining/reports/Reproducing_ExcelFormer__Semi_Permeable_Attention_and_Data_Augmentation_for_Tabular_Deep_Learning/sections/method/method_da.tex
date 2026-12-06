@@ -1,0 +1,23 @@
+\subsection{Data Augmentation}
+\label{sec:da}
+DNNs need more samples than GBDTs (problem P2), and Mixup or CutMix give unreliable labels on irregular tabular targets. ExcelFormer proposes two variants, used only in training and chosen one per dataset.
+
+\emph{Hid-Mix} exchanges embedding dimensions of two samples after the embedding layer:
+\begin{equation}
+z^{(0)}_m = S_H\odot z^{(0)}_1 + (\mathbf 1_H - S_H)\odot z^{(0)}_2,\quad
+y_m = \lambda_H\,y_1 + (1-\lambda_H)\,y_2,
+\label{eq:hid}
+\end{equation}
+where $S_H$ repeats a binary vector with $\lfloor\lambda_Hd\rfloor$ ones over all $f$ rows and $\lambda_H\sim\mathrm{Beta}(\alpha_H,\alpha_H)$.
+
+\emph{Feat-Mix} swaps whole input features and weights the label by feature importance:
+\begin{equation}
+x_m = s_F\odot x_1 + (\mathbf 1_F - s_F)\odot x_2,\quad
+y_m = \Lambda\,y_1 + (1-\Lambda)\,y_2,
+\label{eq:feat}
+\end{equation}
+\begin{equation}
+\Lambda=\frac{\sum_{i:\,s_F^{(i)}=1} I(\mathbf f_i)}{\sum_{i=1}^{f} I(\mathbf f_i)},
+\label{eq:lambda}
+\end{equation}
+where $s_F$ selects $\lfloor\lambda_Ff\rfloor$ features and $I(\cdot)$ is the mutual information of Eq.~(\ref{eq:mask}). For importances $(0.60,0.05,0.20,0.15)$, taking the first two features gives $\Lambda=0.65$, whereas CutMix would give $0.50$.
