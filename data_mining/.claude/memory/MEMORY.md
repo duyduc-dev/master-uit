@@ -15,3 +15,4 @@
 - [Official code findings](official-code-findings.md) — demo/excelformer: code versus paper, demo blockers
 - [Benchmark data](benchmark-data.md) — format, preprocessing and verified duplicates
 - [Outline by rubric](rubric-outline-file.md) — summary layout file arranged by grading items
+- [ExcelFormer viz site](excelformer-viz-site.md) — VitePress explainer for GLU, augmentation, head in paper/excelformer_viz

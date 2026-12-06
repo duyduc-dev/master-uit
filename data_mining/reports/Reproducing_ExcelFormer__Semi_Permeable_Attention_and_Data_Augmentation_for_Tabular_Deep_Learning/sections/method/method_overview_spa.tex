@@ -1,0 +1,74 @@
+% Sections 3.1 (Overview) and 3.2 (SPA + IAI)
+% Included from main.tex with \input{method_overview_spa}
+\subsection{Overview}
+\label{sec:overview}
+
+Figure~\ref{fig:arch} shows the architecture of ExcelFormer.
+Given a table with $f$ features, the model processes it in four steps.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/excelformer_arch.png}
+\caption{Architecture of ExcelFormer (taken from paper)}
+\label{fig:arch}
+\end{figure*}
+
+\begin{enumerate}
+\item \textbf{Pre-processing.} Following Gorishniy et al., numerical
+  features are normalized with a quantile transformation, and categorical
+  features are converted to numerical values with a CatBoost encoder.
+\item \textbf{Embedding layer.} Each feature is projected to a
+  $d$-dimensional vector (a token), so a sample becomes a matrix
+  $\mathbf{z}^{(0)}\in\mathbb{R}^{f\times d}$.
+\item \textbf{Alternating SPA and GLU blocks.} The tokens pass alternately
+  through a semi-permeable attention (SPA) module and a gated linear unit
+  (GLU) module, and this pair is repeated $L=3$ times. SPA lets the
+  features exchange information with one another, whereas GLU processes
+  each token separately. Each module uses layer normalization and a residual connection.
+\item \textbf{Prediction head.} The prediction head maps the final matrix
+  $\mathbf{z}^{(L)}\in\mathbb{R}^{f\times d}$ to the prediction $p$.
+\end{enumerate}
+
+\subsection{Semi-Permeable Attention and Interaction Attenuated
+Initialization}
+\label{sec:spa-iai}
+
+In tabular data, each column has its own meaning and some columns are uninformative. GBDTs handle this well because they split on one column at a time, whereas DNNs mix all columns together and therefore need many more samples to learn to ignore the uninformative ones (rotational invariance).  Ex-
+celFormer therefore proposes SPA and IAI to partially
+break this invariance.
+
+\textit{Semi-permeable attention (SPA).} SPA is the standard self-attention
+with an additive mask $M$:
+\begin{equation}
+\mathbf{z}' = \mathrm{softmax}\!\left(
+\frac{(\mathbf{z}W_q)(\mathbf{z}W_k)^{\top}\oplus M}{\sqrt{d}}\right)
+(\mathbf{z}W_v),
+\label{eq:spa}
+\end{equation}
+where $\mathbf{z},\mathbf{z}'\in\mathbb{R}^{f\times d}$ are the input and
+output embeddings, $W_q,W_k,W_v\in\mathbb{R}^{d\times d}$ are learnable
+matrices, and $\oplus$ denotes element-wise addition. The mask
+$M\in\mathbb{R}^{f\times f}$ is fixed (not learned) and is defined as
+\begin{equation}
+M[i,j]=\begin{cases}
+-\infty & I(\mathbf{f}_i) > I(\mathbf{f}_j)\\
+0 & I(\mathbf{f}_i)\le I(\mathbf{f}_j),
+\end{cases}
+\label{eq:mask}
+\end{equation}
+where $I(\cdot)$ is the importance of a feature, measured by its mutual information with the target. If feature $i$ is more important than feature $j$, then $M[i,j]=-\infty$, so after the softmax feature $i$ receives nothing from feature $j$. The reverse direction is allowed. Information therefore flows only from more important to less important features: the most important feature attends only to itself, whereas the least important one attends to all features.
+
+\textit{Interaction attenuated initialization (IAI).} IAI makes the model
+start close to a rotationally invariant one. Instead of using the He or
+Xavier initialization directly, we scale its variance by a small factor
+$\gamma$ while keeping the expectation at zero:
+\begin{equation}
+\mathrm{Var}(w)=\gamma\,\mathrm{Var}_{\mathrm{prev}}(w),
+\label{eq:iai}
+\end{equation}
+where $\mathrm{Var}_{\mathrm{prev}}(w)$ is the variance given by the He or
+Xavier initialization, and $\gamma=10^{-4}$. Equation~(\ref{eq:iai}) is
+applied to all parameters of the SPA module. At the beginning of training,
+the features therefore influence each other only slightly, and the
+interactions that are useful for the task grow progressively as training
+proceeds.

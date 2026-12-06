@@ -1,0 +1,262 @@
+% Reproducing ExcelFormer -- full report (existing sections + Sections 3.3-3.5 by Dang Duy Duc)
+% Compile with pdfLaTeX (e.g. on Overleaf). Figures are in ./figures
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=0.8in,columnsep=0.3in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\bb}[1]{\textbf{#1}}
+\newcommand{\uu}[1]{\underline{#1}}
+\newcommand{\pmv}[2]{#1 {\scriptsize$\pm$ #2}}
+\newcommand{\todo}[1]{\textit{\textcolor{red}{[#1]}}}
+\graphicspath{{figures/}}
+
+\title{Reproducing ExcelFormer: Semi-Permeable Attention and Data Augmentation for Tabular Deep Learning}
+\author{Le Trong Dao -- 26848032, Le Ba Dac -- 26848023,\\ Ho Si Duc -- 250101010, Dang Duy Duc -- 26848039\\
+\small University of Information Technology, VNU-HCM, Vietnam\\[4pt]
+\small Reproduction study of: J. Chen, J. Yan, Q. Chen, D. Z. Chen, J. Wu, J. Sun.\\
+\small KDD '24 $\cdot$ arXiv:2301.02819}
+\date{}
+
+\begin{document}
+\maketitle
+
+% ------------------------------------------------------------------
+\section*{Abstract}
+\todo{To be written by Le Trong Dao (empty in the current version of the report 1212).}
+
+\section{Introduction}
+\todo{To be written by Le Trong Dao.}
+
+\section{Problem Setup}
+\todo{To be written by Le Trong Dao.}
+
+% ------------------------------------------------------------------
+\section{Method}
+\subsection{Overview}
+Figure~\ref{fig:arch} shows the architecture of ExcelFormer~\cite{chen2024excelformer}. Given a table with $f$ features, the model processes it in four steps.
+\begin{enumerate}
+  \item \textbf{Pre-processing.} Following Gorishniy et al., numerical features are normalized with a quantile transformation, and categorical features are converted to numerical values with a CatBoost encoder.
+  \item \textbf{Embedding layer.} Each feature is projected to a $d$-dimensional vector (a token), so a sample becomes a matrix $\mathbf z^{(0)}\in\mathbb R^{f\times d}$.
+  \item \textbf{Alternating SPA and GLU blocks.} The tokens pass alternately through a semi-permeable attention (SPA) module and a gated linear unit (GLU) module, and this pair is repeated $L=3$ times. SPA lets the features exchange information with one another, whereas GLU processes each token separately. Each module is preceded by a layer normalization and has a shortcut connection that adds its input to its output.
+  \item \textbf{Prediction head.} The prediction head maps the final matrix $\mathbf z^{(L)}$ to the prediction $p$.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{architecture.png}
+  \caption{Architecture of ExcelFormer (Figure~2 of the original paper).}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{Semi-Permeable Attention and Interaction Attenuated Initialization}
+\emph{Motivation.} Tabular data often contains columns that carry little information about the target. A model that is rotationally invariant cannot exploit the individual meaning of each column, so it needs more training samples to learn to ignore such columns; in the worst case, the required sample size grows at least linearly with the number of uninformative features. ExcelFormer addresses this with two components: semi-permeable attention (SPA) and interaction attenuated initialization (IAI).
+
+\emph{Semi-permeable attention (SPA).} SPA is the standard self-attention with an additive mask $M$:
+\begin{equation}
+\mathbf z' = \mathrm{softmax}\!\left(\frac{(\mathbf zW_q)(\mathbf zW_k)^{\top}\oplus M}{\sqrt d}\right)(\mathbf zW_v),
+\end{equation}
+where $\mathbf z,\mathbf z'\in\mathbb R^{f\times d}$ are the input and output embeddings, $W_q,W_k,W_v\in\mathbb R^{d\times d}$ are learnable matrices, and $\oplus$ denotes element-wise addition. The mask $M\in\mathbb R^{f\times f}$ is fixed (not learned) and is defined as
+\begin{equation}
+M[i,j]=\begin{cases}-\infty & I(\mathbf f_i)>I(\mathbf f_j)\\ 0 & I(\mathbf f_i)\le I(\mathbf f_j),\end{cases}
+\end{equation}
+where $I(\cdot)$ measures the importance of a feature; here it is the mutual information between the feature and the target. If feature $i$ is more important than feature $j$, then entry $(i,j)$ equals $-\infty$ and becomes $0$ after the softmax, so feature $i$ does not receive information from feature $j$. The reverse direction is allowed. Hence, information flows only from more important features to less important ones, which limits the influence of uninformative features while keeping an interaction path between every pair of features. For example, the most important feature attends only to itself, whereas the least important feature attends to all features.
+
+\emph{Interaction attenuated initialization (IAI).} IAI makes the model start close to a rotationally invariant one. Instead of using the He or Xavier initialization directly, we scale its variance by a small factor $\gamma$ while keeping the expectation at zero:
+\begin{equation}
+\mathrm{Var}(w)=\gamma\,\mathrm{Var}_{\mathrm{prev}}(w),\qquad \mathbb E[w]=0,
+\end{equation}
+where $\mathrm{Var}_{\mathrm{prev}}(w)$ is the variance given by the He or Xavier initialization, and $\gamma=10^{-4}$. Equation~(3) is applied to all parameters of the SPA module. At the beginning of training, the features therefore influence each other only slightly, and the interactions that are useful for the task grow progressively as training proceeds.
+
+% ==================================================================
+% ---- Sections 3.3 - 3.5 (Dang Duy Duc) ---------------------------
+\subsection{Gated Linear Unit (GLU)}
+Tabular targets are often irregular functions of the features, and trees fit them by splitting with many thresholds. The two-layer FFN of a standard Transformer has limited fitting capability and yields over-smooth predictions (problem P3). ExcelFormer replaces it with a gated linear unit,
+\begin{equation}
+z' = \tanh\big(\mathrm{Linear}_1(z)\big)\odot \mathrm{Linear}_2(z),
+\end{equation}
+where $\odot$ is the element-wise product. The $\tanh$ branch is a gate in $(-1,1)$ that switches each output on or off, so the unit can change its behaviour sharply around a threshold (Fig.~\ref{fig:glu}); the paper uses $\tanh$ instead of the sigmoid of the original GLU. GLU has two linear layers like the FFN, so the cost is similar. GLU also embeds each feature $f_i$ into a token $\mathbf z_i\in\mathbb R^d$, replacing the usual linear embedding:
+\begin{equation}
+\mathbf z_i=\tanh\big(f_iW_{i,1}+b_{i,1}\big)\odot\big(f_iW_{i,2}+b_{i,2}\big),
+\end{equation}
+with separate learnable $W_{i,1},W_{i,2}\in\mathbb R^{1\times d}$ and $b_{i,1},b_{i,2}\in\mathbb R^{d}$ for every feature. In the released code, Eq.~(4) is one linear layer $d\to2d$ split into $(a,b)$ and combined as $a\odot\tanh(b)$, and the attenuated initialization of Eq.~(3) is also applied to it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{glu.png}
+  \caption{Eq.~(4) with hand-chosen weights: the GLU curve changes shape around $z=0$, whereas the ReLU-based FFN is flat and then bends once.}
+  \label{fig:glu}
+\end{figure}
+
+\subsection{Data Augmentation}
+DNNs need more samples than GBDTs and degrade on small tables (problem P2). Mixup interpolates two samples and their labels, but the irregular target function makes the interpolated label unreliable; CutMix swaps features but labels by their count, so uninformative features distort it. ExcelFormer proposes two variants, used only in training.
+
+\emph{Hid-Mix} acts on embeddings after the embedding layer. For two samples with embeddings $z^{(0)}_1,z^{(0)}_2\in\mathbb R^{f\times d}$ and labels $y_1,y_2$, it exchanges embedding dimensions:
+\begin{equation}
+z^{(0)}_m = S_H\odot z^{(0)}_1 + (\mathbf 1_H - S_H)\odot z^{(0)}_2,\quad
+y_m = \lambda_H\,y_1 + (1-\lambda_H)\,y_2,
+\end{equation}
+where $S_H\in\{0,1\}^{f\times d}$ repeats one binary vector $s_h$ with $\lfloor\lambda_Hd\rfloor$ ones over all $f$ rows and $\lambda_H\sim\mathrm{Beta}(\alpha_H,\alpha_H)$. For example, with $d=4$ and $\lambda_H=0.75$, three dimensions come from sample 1, one from sample 2, and $y_m=0.75y_1+0.25y_2$.
+
+\emph{Feat-Mix} swaps whole input features and weights the labels by feature importance:
+\begin{equation}
+x_m = s_F\odot x_1 + (\mathbf 1_F - s_F)\odot x_2,\quad
+y_m = \Lambda\,y_1 + (1-\Lambda)\,y_2,
+\end{equation}
+\begin{equation}
+\Lambda=\frac{\sum_{i:\,s_F^{(i)}=1} I(\mathbf f_i)}{\sum_{i=1}^{f} I(\mathbf f_i)},
+\end{equation}
+where $s_F\in\{0,1\}^f$ has $\lfloor\lambda_Ff\rfloor$ ones, $\lambda_F\sim\mathrm{Beta}(\alpha_F,\alpha_F)$, and $I(\cdot)$ is the mutual information of Eq.~(2). $\Lambda$ is the share of importance taken from $x_1$; without it ($\Lambda=\lambda_F$) the scheme reduces to CutMix. Feat-Mix also uses fewer feature interactions, which matches the purpose of IAI (Section~3.2). Figure~\ref{fig:feat} gives an example. The two schemes can be applied in sequence, but the authors find a single one per dataset works better; the loss is computed against the mixed label.
+
+In the released code the masks are not exactly $\lfloor\lambda d\rfloor$ or $\lfloor\lambda f\rfloor$ ones: a rate is drawn from $\mathrm{Beta}(0.5,0.5)$ and each dimension or feature is selected independently. The mutual information is computed once on the training split and normalized to sum to one. The partner sample is a random permutation inside the mini-batch. Figure~4(b) of the original paper divides by 3 where Eq.~(8) uses the sum, so we follow Eq.~(8).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{feat_mix.png}
+  \caption{Feat-Mix with importances $(0.60,0.05,0.20,0.15)$. Taking Math and ID from sample 1 gives $\Lambda=0.65$ and $y_m=0.35$; CutMix would give $0.50$.}
+  \label{fig:feat}
+\end{figure}
+
+\subsection{Prediction Head}
+After the last block, $z^{(L)}\in\mathbb R^{f\times d}$ holds one token per feature. The head fuses the $f$ tokens and maps them to $C$ outputs:
+\begin{equation}
+p=\phi\Big(\mathrm{Linear}_d\big(\text{P-ReLU}(\mathrm{Linear}_f(z^{(L)}))\big)\Big),
+\end{equation}
+where $\mathrm{Linear}_f$ mixes the features ($W_f\in\mathbb R^{f\times C}$), $\mathrm{Linear}_d$ reduces the embedding dimension, and P-ReLU has a learned negative slope. $C$ is the number of classes with softmax $\phi$ for multi-class tasks, and $C=1$ with sigmoid $\phi$ for binary classification and regression.
+
+The released code reduces the dimensions in the opposite order. A linear layer over the feature axis ($f\to1$, one weight $a_j$ per feature shared by all dimensions) gives $u_k=\sum_{j=1}^{f}a_jz^{(L)}_{jk}+b$, followed by layer normalization, P-ReLU and a linear layer $d\to C$. It returns raw logits: binary cross-entropy with logits, cross-entropy, or mean squared error is applied directly, so regression outputs have no sigmoid, unlike Eq.~(9). Figure~\ref{fig:headnum} traces this computation on a toy table.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{head_numeric.png}
+  \caption{Prediction head of the released code on a toy table ($f=4$, $d=2$, hand-chosen weights): $u=[0.75,-0.81]\to[1.00,-1.00]\to[1.00,-0.25]\to$ logit $1.00\to p=0.73$.}
+  \label{fig:headnum}
+\end{figure}
+% ---- end of Sections 3.3 - 3.5 -----------------------------------
+% ==================================================================
+
+\section{Experiments}
+\subsection{Datasets and Setup}
+The paper evaluates ExcelFormer on 96 small and 21 large tabular datasets. Owing to limited computational resources, our experiments use a subset: 48 small datasets (24 binary classification, 24 regression) for Experiment~1, six large datasets (\textit{eye}, \textit{california}, \textit{house}, \textit{Brazilian\_houses}, \textit{credit}, \textit{sulfur}) for Experiment~2, and five large datasets (\textit{eye}, \textit{california}, \textit{house}, \textit{jannis}, \textit{higgs-small}) for Experiments~3 and~4. The data and the train/validation/test splits (64\%/16\%/20\%) are taken from the authors' release on Hugging Face. Each small dataset is evaluated over 5 independent runs and each large dataset over 3 independent runs. We report AUC for binary classification, accuracy for multiclass classification, and nRMSE for regression. Models are ranked by their mean test score across runs, and results are reported as average rank $\pm$ sample standard deviation (lower is better). Since the number of datasets differs from the paper, we compare the \textbf{rank ordering} (Spearman's $\rho$) rather than absolute rank values.
+
+ExcelFormer follows the configuration of the paper and the official source code (3 layers, $d=256$, 32 attention heads, AdamW, learning rate $10^{-4}$). The suffix (d) denotes default hyperparameters, and (t) denotes hyperparameters tuned with Optuna over 50 trials (the paper uses 500 trials for GBDTs). The early-stopping patience is 200 in Experiments~1 and~2 (the default in the authors' script) and 32 in Experiments~3 and~4. Neural networks are trained on GPUs (Google Colab, Kaggle), and GBDTs are run on CPUs.
+
+\subsection{Model Performance and Discussion}
+\textbf{Small datasets.} The paper reports that ExcelFormer ranks first in all three settings (Table~\ref{tab:small}). Our experiments reproduce this result for Feat-Mix (d), which ranks above CatBoost (t). The difference is statistically significant against FTT (t) (wins on 32/48 datasets, $p=0.035$) and XGBoost (t) ($p=0.047$), but not against CatBoost (t) ($p=0.51$; two-sided Wilcoxon signed-rank test). In contrast, Hid-Mix (d) ranks only second, behind CatBoost (t), and No DA (t) ranks fourth; hence, the results for these two settings are not reproduced. The overall rank ordering correlates strongly with that of the paper ($\rho=0.84$--$0.91$).
+
+\textbf{Large datasets.} With default hyperparameters (Table~\ref{tab:large}), the paper shows that the Hid-Mix (d) and Feat-Mix (d) variants of ExcelFormer outperform FTT (d) and CatBoost (d). In our experiments, CatBoost (d) leads this group, outperforming both ExcelFormer variants; Hid-Mix (d) still outperforms FTT (d), whereas Feat-Mix (d) ranks below FTT (d). With tuned hyperparameters, the paper reports that Fully Tuned and Mix Tuned lead the ranking, ahead of XGBoost (t). Our experiments do not reproduce this result: CatBoost (t) ranks first, followed by FTT (t), Fully Tuned, and Mix Tuned; Fully Tuned ranks first only on \textit{eye}. Nevertheless, the trend that tuned (t) settings outperform default (d) settings within the ExcelFormer family is preserved. With only six datasets, the rank standard deviations are large (0.8--3.0) and Spearman's $\rho$ with the paper is only 0.24; the rankings should therefore be interpreted as trends rather than as general conclusions.
+
+\subsection{Ablation Study}\label{sec:ablation}
+\textbf{Architecture.} SPA yields the largest improvement on small datasets (wins over the baseline on 31/48 datasets, $p=0.053$, just above the 0.05 threshold), while SPA + IAI achieves the best rank on large datasets, consistent with the trend reported in the paper. In contrast, the benefit of GLU is not reproduced: +GLU ranks last in both groups. The full model ranks second on small datasets and third on large datasets, whereas the paper ranks it first.
+
+\textbf{Data augmentation.} Feat-Mix and Hid-Mix rank highest on small datasets for both backbones, consistent with the paper; on large datasets, Hid-Mix performs best for both backbones. A notable discrepancy concerns Mixup on FTT: the paper reports that Mixup underperforms training without augmentation, whereas in our experiments Mixup performs better.
+
+\subsection{Summary and Limitations}
+Our experiments reproduce three trends reported in the paper: ExcelFormer with Feat-Mix (d) and Hid-Mix (d) ranks at the top on small datasets compared with GBDT and DNN models, despite not being tuned; SPA and SPA + IAI improve performance; and Feat-Mix and Hid-Mix outperform Mixup and CutMix. Three results are not reproduced: the benefit of GLU, the leading position of ExcelFormer No DA (t), and the advantage of ExcelFormer on large datasets, where CatBoost ranks first with both default and tuned hyperparameters. \emph{Limitations:} our experiments use only 48 of the 96 small datasets and 5--6 large datasets with 3 independent runs, tune with 50 trials instead of 500, and exhibit large rank standard deviations; the conclusions should therefore be regarded as indicative trends.
+
+% ---------------- Tables ----------------
+\begin{table*}[t]
+\centering\small
+\caption{Average rank $\pm$ std on small datasets (ours: 48 datasets; paper: 96 datasets). Bold: best; underlined: second best in each column.}
+\label{tab:small}
+\begin{tabular}{l cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{No DA (t)} & \multicolumn{2}{c}{Feat-Mix (d)} & \multicolumn{2}{c}{Hid-Mix (d)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model & Ours & Paper & Ours & Paper & Ours & Paper\\
+\midrule
+XGBoost (t) & \pmv{4.71}{2.89} & \uu{\pmv{4.20}{2.76}} & \pmv{4.78}{2.84} & \uu{\pmv{4.21}{2.70}} & \pmv{4.75}{2.92} & \uu{\pmv{4.29}{2.73}}\\
+CatBoost (t) & \bb{\pmv{3.84}{2.90}} & \pmv{4.61}{2.73} & \uu{\pmv{4.01}{2.84}} & \pmv{4.57}{2.69} & \bb{\pmv{3.91}{2.95}} & \pmv{4.63}{2.68}\\
+FTT (t) & \uu{\pmv{4.38}{2.14}} & \pmv{4.32}{2.36} & \pmv{4.56}{2.26} & \pmv{4.35}{2.35} & \pmv{4.50}{2.17} & \pmv{4.41}{2.25}\\
+MLP (t) & \pmv{5.17}{2.64} & \pmv{5.23}{2.31} & \pmv{5.30}{2.57} & \pmv{5.27}{2.34} & \pmv{5.20}{2.61} & \pmv{5.26}{2.32}\\
+DCN v2 (t) & \pmv{5.62}{3.05} & \pmv{6.01}{2.78} & \pmv{5.67}{3.07} & \pmv{5.96}{2.75} & \pmv{5.71}{3.05} & \pmv{5.99}{2.27}\\
+AutoInt (t) & \pmv{5.47}{2.32} & \pmv{5.70}{2.61} & \pmv{5.67}{2.17} & \pmv{5.78}{2.51} & \pmv{5.53}{2.35} & \pmv{5.77}{2.56}\\
+SAINT (t) & \pmv{6.16}{2.71} & \pmv{5.48}{2.59} & \pmv{6.30}{2.68} & \pmv{5.48}{2.55} & \pmv{6.26}{2.73} & \pmv{5.56}{2.56}\\
+TransTab (d) & \pmv{7.17}{2.68} & \pmv{6.78}{2.52} & \pmv{7.24}{2.66} & \pmv{6.80}{2.59} & \pmv{7.20}{2.71} & \pmv{6.82}{2.57}\\
+XTab (d) & \pmv{7.76}{2.41} & \pmv{8.56}{2.20} & \pmv{7.88}{2.34} & \pmv{8.68}{2.19} & \pmv{7.83}{2.42} & \pmv{8.67}{2.19}\\
+ExcelFormer & \pmv{4.73}{2.56} & \bb{\pmv{4.11}{2.68}} & \bb{\pmv{3.59}{2.27}} & \bb{\pmv{3.91}{2.60}} & \uu{\pmv{4.11}{2.08}} & \bb{\pmv{3.62}{2.59}}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering\small
+\caption{Average rank $\pm$ std on large datasets (ours: 6 datasets; paper: 21 datasets), following Table~2 of the paper. Bold: best; underlined: second best within each group.}
+\label{tab:large}
+\begin{tabular}{@{}l l c c@{}}
+\toprule
+Setting & Model & Ours & Paper\\
+\midrule
+\multirow{5}{*}{\shortstack[l]{default\\hyperparam.}}
+ & XGBoost & \pmv{9.50}{0.84} & \pmv{8.52}{1.86}\\
+ & CatBoost & \bb{\pmv{3.50}{2.59}} & \pmv{7.52}{2.44}\\
+ & FTT & \pmv{6.17}{1.60} & \pmv{6.71}{1.74}\\
+ & Excel w/ Feat-Mix & \pmv{7.67}{1.51} & \pmv{6.62}{2.44}\\
+ & Excel w/ Hid-Mix & \uu{\pmv{5.67}{2.58}} & \bb{\pmv{4.76}{1.95}}\\
+\midrule
+\multirow{5}{*}{\shortstack[l]{hyperparam.\\fine-tuned}}
+ & XGBoost & \pmv{6.17}{2.64} & \pmv{4.29}{2.59}\\
+ & CatBoost & \bb{\pmv{1.67}{0.82}} & \pmv{6.24}{2.39}\\
+ & FT-T & \uu{\pmv{4.67}{3.01}} & \pmv{5.19}{2.60}\\
+ & Excel (Mix Tuned) & \pmv{5.25}{2.32} & \uu{\pmv{2.38}{1.53}}\\
+ & Excel (Fully Tuned) & \pmv{4.75}{2.82} & \bb{\pmv{2.05}{1.40}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Architecture ablation, average rank $\pm$ std of the six variants. Bold: best; underlined: second best in each column.}
+\label{tab:arch}
+\begin{tabular}{@{}ccc ccc@{}}
+\toprule
+SPA & IAI & GLU & \shortstack{Ours:\\48 small} & \shortstack{Ours:\\5 large} & Paper\\
+\midrule
+-- & -- & -- & \pmv{3.55}{1.76} & \pmv{4.20}{1.30} & \pmv{4.31}{0.94}\\
+-- & \checkmark & -- & \pmv{3.56}{1.46} & \pmv{3.60}{0.55} & \pmv{3.87}{1.58}\\
+\checkmark & -- & -- & \bb{\pmv{2.92}{1.48}} & \uu{\pmv{2.40}{1.34}} & \pmv{3.73}{2.04}\\
+-- & -- & \checkmark & \pmv{4.06}{1.93} & \pmv{5.80}{0.45} & \pmv{3.71}{1.52}\\
+\checkmark & \checkmark & -- & \pmv{3.46}{1.66} & \bb{\pmv{1.60}{0.55}} & \uu{\pmv{2.45}{1.60}}\\
+\checkmark & \checkmark & \checkmark & \uu{\pmv{3.45}{1.80}} & \pmv{3.40}{2.07} & \bb{\pmv{2.31}{1.46}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering\small
+\caption{Data augmentation ablation, average rank $\pm$ std of the five methods on each backbone. Bold: best; underlined: second best in each column.}
+\label{tab:aug}
+\begin{tabular}{l ccc ccc}
+\toprule
+ & \multicolumn{3}{c}{FT-Transformer} & \multicolumn{3}{c}{ExcelFormer}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Augmentation & 48 small & 5 large & Paper & 48 small & 5 large & Paper\\
+\midrule
+None & \pmv{3.35}{1.45} & \pmv{3.40}{1.14} & \pmv{3.28}{1.66} & \pmv{3.25}{1.59} & \uu{\pmv{3.00}{1.41}} & \pmv{3.68}{1.43}\\
+Mixup & \pmv{2.91}{1.41} & \uu{\pmv{3.00}{1.87}} & \pmv{3.80}{1.39} & \pmv{3.00}{1.40} & \uu{\pmv{3.00}{1.87}} & \pmv{3.46}{1.63}\\
+CutMix & \pmv{3.00}{1.48} & \pmv{3.20}{1.30} & \pmv{2.91}{1.37} & \pmv{3.11}{1.40} & \pmv{3.60}{1.14} & \pmv{2.88}{1.21}\\
+Feat-Mix & \bb{\pmv{2.86}{1.21}} & \uu{\pmv{3.00}{1.87}} & \uu{\pmv{2.50}{1.03}} & \bb{\pmv{2.71}{1.39}} & \pmv{3.40}{1.52} & \uu{\pmv{2.38}{1.25}}\\
+Hid-Mix & \uu{\pmv{2.88}{1.49}} & \bb{\pmv{2.40}{1.34}} & \bb{\pmv{2.24}{1.00}} & \uu{\pmv{2.93}{1.25}} & \bb{\pmv{2.00}{1.22}} & \bb{\pmv{2.36}{1.03}}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Author Contributions}
+All authors contributed equally to this work and jointly discussed, reviewed and revised the whole manuscript. Each author additionally led the following parts, and each prepared the corresponding portions of the report and written content.
+\begin{itemize}
+  \item \textbf{Le Trong Dao} (26848032): Abstract, Introduction and Problem Setup.
+  \item \textbf{Le Ba Dac} (26848023): overview of the method, pre-processing, and SPA and IAI for problem P1.
+  \item \textbf{Ho Si Duc} (250101010): experiments, code and re-running the original authors' experiments, discussion and conclusion.
+  \item \textbf{Dang Duy Duc} (26848039): details of the GLU module for problem P3, data augmentation for problem P2, and the prediction head.
+\end{itemize}
+
+\begin{thebibliography}{1}
+\bibitem{chen2024excelformer} J.~Chen, J.~Yan, Q.~Chen, D.~Z. Chen, J.~Wu, and J.~Sun. ExcelFormer: Can a DNN be a sure bet for tabular prediction? In \emph{Proceedings of the ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '24)}. ACM, 2024. arXiv:2301.02819v4.
+\end{thebibliography}
+\end{document}

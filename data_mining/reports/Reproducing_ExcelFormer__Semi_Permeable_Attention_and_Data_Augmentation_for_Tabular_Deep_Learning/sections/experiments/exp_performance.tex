@@ -1,0 +1,100 @@
+% Included from main.tex with \input{exp_performance}
+\subsection{Model Performance and Discussion}
+\label{sec:perf}
+
+\begin{table*}[t]
+\centering
+\caption{Average rank $\pm$ std on small datasets (ours: 48 datasets;
+paper: 96 datasets). Bold: best; underlined: second best in each column.}
+\label{tab:small}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{0.7\textwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{No DA (t)} & \multicolumn{2}{c}{Feat-Mix (d)}
+ & \multicolumn{2}{c}{Hid-Mix (d)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model & Ours & Paper & Ours & Paper & Ours & Paper\\
+\midrule
+XGBoost (t)  & 4.71 $\pm$ 2.89 & \underline{4.20 $\pm$ 2.76}
+             & 4.78 $\pm$ 2.84 & \underline{4.21 $\pm$ 2.70}
+             & 4.75 $\pm$ 2.92 & \underline{4.29 $\pm$ 2.73}\\
+CatBoost (t) & \textbf{3.84 $\pm$ 2.90} & 4.61 $\pm$ 2.73
+             & \underline{4.01 $\pm$ 2.84} & 4.57 $\pm$ 2.69
+             & \textbf{3.91 $\pm$ 2.95} & 4.63 $\pm$ 2.68\\
+FTT (t)      & \underline{4.38 $\pm$ 2.14} & 4.32 $\pm$ 2.36
+             & 4.56 $\pm$ 2.26 & 4.35 $\pm$ 2.35
+             & 4.50 $\pm$ 2.17 & 4.41 $\pm$ 2.25\\
+MLP (t)      & 5.17 $\pm$ 2.64 & 5.23 $\pm$ 2.31
+             & 5.30 $\pm$ 2.57 & 5.27 $\pm$ 2.34
+             & 5.20 $\pm$ 2.61 & 5.26 $\pm$ 2.32\\
+DCN v2 (t)   & 5.62 $\pm$ 3.05 & 6.01 $\pm$ 2.78
+             & 5.67 $\pm$ 3.07 & 5.96 $\pm$ 2.75
+             & 5.71 $\pm$ 3.05 & 5.99 $\pm$ 2.27\\
+AutoInt (t)  & 5.47 $\pm$ 2.32 & 5.70 $\pm$ 2.61
+             & 5.67 $\pm$ 2.17 & 5.78 $\pm$ 2.51
+             & 5.53 $\pm$ 2.35 & 5.77 $\pm$ 2.56\\
+SAINT (t)    & 6.16 $\pm$ 2.71 & 5.48 $\pm$ 2.59
+             & 6.30 $\pm$ 2.68 & 5.48 $\pm$ 2.55
+             & 6.26 $\pm$ 2.73 & 5.56 $\pm$ 2.56\\
+TransTab (d) & 7.17 $\pm$ 2.68 & 6.78 $\pm$ 2.52
+             & 7.24 $\pm$ 2.66 & 6.80 $\pm$ 2.59
+             & 7.20 $\pm$ 2.71 & 6.82 $\pm$ 2.57\\
+XTab (d)     & 7.76 $\pm$ 2.41 & 8.56 $\pm$ 2.20
+             & 7.88 $\pm$ 2.34 & 8.68 $\pm$ 2.19
+             & 7.83 $\pm$ 2.42 & 8.67 $\pm$ 2.19\\
+ExcelFormer  & 4.73 $\pm$ 2.56 & \textbf{4.11 $\pm$ 2.68}
+             & \textbf{3.59 $\pm$ 2.27} & \textbf{3.91 $\pm$ 2.60}
+             & \underline{4.11 $\pm$ 2.08} & \textbf{3.62 $\pm$ 2.59}\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\textbf{Small datasets.} As shown in Table~\ref{tab:small}, the paper reports that ExcelFormer ranks first in
+  all three settings. Our experiments reproduce this result for Feat-Mix
+  (d), which ranks above CatBoost (t). The difference is statistically
+  significant against FTT (t) (wins on 32/48 datasets, $p=0.035$) and
+  XGBoost (t) ($p=0.047$), but not against CatBoost (t) ($p=0.51$;
+  two-sided Wilcoxon signed-rank test). In contrast, Hid-Mix (d) ranks only
+  second, behind CatBoost (t), and No DA (t) ranks fourth; hence, the
+  results for these two settings are not reproduced. The overall rank
+  ordering correlates strongly with that of the paper
+  ($\rho=0.84$--$0.91$).
+
+\begin{table}[!t]
+\centering
+\caption{Average rank $\pm$ std on large datasets (ours: 6 datasets;
+paper: 21 datasets), following Table~2 of the paper. Bold: best;
+underlined: second best within each group.}
+\label{tab:large}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{0.8\columnwidth}{!}{\begin{tabular}{llcc}
+\toprule
+Setting & Model & Ours & Paper\\
+\midrule
+\multirow{5}{*}{\shortstack[l]{default\\hyperparam.}}
+ & XGBoost           & 9.50 $\pm$ 0.84 & 8.52 $\pm$ 1.86\\
+ & CatBoost          & \textbf{3.50 $\pm$ 2.59} & 7.52 $\pm$ 2.44\\
+ & FTT               & 6.17 $\pm$ 1.60 & 6.71 $\pm$ 1.74\\
+ & Excel w/ Feat-Mix & 7.67 $\pm$ 1.51 & \underline{6.62 $\pm$ 2.44}\\
+ & Excel w/ Hid-Mix  & \underline{5.67 $\pm$ 2.58} & \textbf{4.76 $\pm$ 1.95}\\
+\midrule
+\multirow{5}{*}{\shortstack[l]{hyperparam.\\fine-tuned}}
+ & XGBoost           & 6.17 $\pm$ 2.64 & 4.29 $\pm$ 2.59\\
+ & CatBoost          & \textbf{1.67 $\pm$ 0.82} & 6.24 $\pm$ 2.39\\
+ & FT-T              & \underline{4.67 $\pm$ 3.01} & 5.19 $\pm$ 2.60\\
+ & Excel (Mix Tuned) & 5.25 $\pm$ 2.32 & \underline{2.38 $\pm$ 1.53}\\
+ & Excel (Fully Tuned) & 4.75 $\pm$ 2.82 & \textbf{2.05 $\pm$ 1.40}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Large datasets.} Table~\ref{tab:large} compares the models on large datasets. The paper reports ExcelFormer leading under both
+default and tuned settings. In our experiments, CatBoost ranks first in
+both: with defaults, Hid-Mix (d) still beats FTT (d) while Feat-Mix (d)
+does not; with tuning, Fully Tuned and Mix Tuned trail CatBoost (t) and
+FTT (t). Tuned ExcelFormer still outperforms its default variants. With
+only six datasets, rank deviations are large (0.8--3.0) and $\rho=0.24$,
+so these results indicate trends only.
+

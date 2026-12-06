@@ -1,0 +1,17 @@
+% Included from main.tex with \input{exp_summary}
+\subsection{Experimental Summary}
+\label{sec:summary}
+
+Overall, our experiments reproduce three main trends of the paper. First,
+ExcelFormer with Feat-Mix (d) and Hid-Mix (d) ranks at the top on small
+datasets against GBDT and DNN models without any tuning. Second, SPA and
+SPA + IAI improve performance. Third, Feat-Mix and Hid-Mix are more
+effective than Mixup and CutMix. In contrast, three results are not
+reproduced: the benefit of GLU, the leading position of ExcelFormer No DA
+(t), and the advantage of ExcelFormer on large datasets, where CatBoost
+ranks first with both default and tuned hyperparameters.
+
+These observations should be read within the limits of our experiments:
+due to hardware constraints, we evaluate only a subset of the authors'
+experimental setup. The results are therefore best interpreted as trends
+rather than general conclusions.

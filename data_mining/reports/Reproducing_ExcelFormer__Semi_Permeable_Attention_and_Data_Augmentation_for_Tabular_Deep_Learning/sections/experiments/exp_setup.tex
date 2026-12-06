@@ -1,0 +1,23 @@
+% Included from main.tex with \input{exp_setup}
+\subsection{Datasets and Setup}
+\label{sec:setup}
+
+The paper evaluates ExcelFormer on 96 small and 21 large tabular datasets.
+Owing to limited computational resources, we use a subset: 48 small
+datasets (24 binary classification, 24 regression) for Experiment~1, six
+large datasets (10{,}081 to 22{,}784 samples each) for Experiment~2, and
+five large datasets for Experiments~3 and~4. Data and
+train/validation/test splits (64\%/16\%/20\%) follow the authors' release
+on Hugging Face. Each small dataset is evaluated over 5 independent runs
+and each large dataset over 3. We report AUC (binary), accuracy
+(multiclass), and nRMSE (regression); models are ranked by mean test score
+and summarized as average rank $\pm$ sample standard deviation (lower is
+better). As the number of datasets differs from the paper, we compare the
+\textbf{rank ordering} (Spearman's $\rho$) rather than absolute ranks.
+
+ExcelFormer follows the paper and the official code (3 layers, $d=256$,
+32 attention heads, AdamW, learning rate $10^{-4}$). (d) denotes default
+hyperparameters and (t) hyperparameters tuned with Optuna over 50 trials
+(the paper uses 500 for GBDTs). Early-stopping patience is 200 in
+Experiments~1 and~2 and 32 in Experiments~3 and~4. Neural networks run on
+GPUs (Google Colab, Kaggle) and GBDTs on CPUs.

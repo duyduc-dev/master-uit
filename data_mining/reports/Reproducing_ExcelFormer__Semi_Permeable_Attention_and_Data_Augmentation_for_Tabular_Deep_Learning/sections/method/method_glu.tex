@@ -1,0 +1,13 @@
+\subsection{Gated Linear Unit (GLU)}
+\label{sec:glu}
+The two-layer FFN of a standard Transformer fits irregular tabular targets poorly and yields over-smooth predictions (problem P3). ExcelFormer replaces it with a gated linear unit,
+\begin{equation}
+z' = \tanh\big(\mathrm{Linear}_1(z)\big)\odot \mathrm{Linear}_2(z),
+\label{eq:glu}
+\end{equation}
+where $\odot$ is the element-wise product. The $\tanh$ branch is a gate in $(-1,1)$ that switches each output on or off, so the unit can change its behaviour sharply around a threshold, as a tree split does, at the same cost as the FFN. GLU is also used to embed each feature $f_i$ into a token $\mathbf z_i\in\mathbb R^d$:
+\begin{equation}
+\mathbf z_i=\tanh\big(f_iW_{i,1}+b_{i,1}\big)\odot\big(f_iW_{i,2}+b_{i,2}\big),
+\label{eq:emb}
+\end{equation}
+with separate learnable $W_{i,1},W_{i,2},b_{i,1},b_{i,2}$ for every feature.

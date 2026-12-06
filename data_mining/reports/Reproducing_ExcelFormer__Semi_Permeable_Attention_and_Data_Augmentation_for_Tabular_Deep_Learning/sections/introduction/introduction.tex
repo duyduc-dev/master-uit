@@ -1,0 +1,27 @@
+% Included from main.tex with \input{introduction}
+\section{Introduction}
+\label{sec:intro}
+
+\textbf{Background.} Tabular data is common in healthcare, marketing and
+finance. Unlike images and text, tables share no common structure: each
+defines its own numerical or categorical columns, some of which are
+uninformative or noisy. Gradient boosted decision trees (GBDTs) such as
+XGBoost and CatBoost are strong on small datasets, while DNNs such as MLP
+and FT-Transformer compete mainly on large ones. Users must therefore choose
+a model per dataset and tune it at high cost.
+
+\textbf{Limitations of DNNs.} The paper identifies three: (P1) rotational
+invariance: DNNs mix all features and cannot exploit the meaning of
+individual columns, so the samples needed grow with the number of
+uninformative features; (P2) large data demand due to a large hypothesis
+space; and (P3) overly smooth solutions that fit irregular decision
+boundaries poorly.
+
+\textbf{Contributions.} ExcelFormer answers each with one component: SPA and
+IAI let information flow only from more to less important features and start
+training with weak feature interactions (P1); Feat-Mix and Hid-Mix mix
+training samples at the feature and embedding level (P2); and GLU replaces
+the Transformer feed-forward network (P3). On 96 small and 21 large
+datasets, the untuned model is reported to beat tuned GBDTs and DNNs.
+Section~\ref{sec:method} describes the architecture and
+Section~\ref{sec:exp} our reproduction.

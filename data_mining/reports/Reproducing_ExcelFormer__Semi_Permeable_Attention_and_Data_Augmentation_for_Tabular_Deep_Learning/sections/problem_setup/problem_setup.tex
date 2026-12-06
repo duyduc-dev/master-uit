@@ -1,0 +1,21 @@
+% Included from main.tex with \input{problem_setup}
+\section{Problem Setup}
+\label{sec:problem}
+
+\textbf{Notation.} Let $D=\{(\mathbf{x}_i,y_i)\}_{i=1}^{N}$ be a dataset of
+$N$ labeled samples, where $\mathbf{x}$ has $f$ numerical or categorical
+features. The goal is to learn a model $F$ that predicts the label of a new
+sample:
+\begin{equation}
+p=F(\mathbf{x}).
+\label{eq:problem}
+\end{equation}
+The task is binary classification (AUC), multiclass classification
+(accuracy) or regression (nRMSE). Each feature is embedded into a
+$d$-dimensional token, giving $\mathbf{z}^{(0)}\in\mathbb{R}^{f\times d}$,
+and its importance $I(\mathbf{f}_j)$ is the mutual information with the
+target.
+
+\textbf{Objective.} Find one $F$ that performs well across tables of
+different sizes, feature counts and task types with default hyperparameters.
+Models are compared by average rank over datasets (lower is better).
