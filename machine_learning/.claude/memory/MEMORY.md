@@ -7,3 +7,4 @@
 - [CLIP debiasing paper section 6 results](clip-debiasing-paper-section6-results.md) — Bảng 1-6, Hình 5, ablation, universal; số liệu đã kiểm chứng và đối chiếu từng tuyên bố
 - [CLIP debiasing paper section 7 conclusion and references](clip-debiasing-paper-section7-conclusion-references.md) — kết luận, bản đồ tài liệu tham khảo, những gì không có trong 10 trang
 - [Demo HTML của nhóm](clip-debiasing-demo-html-reference.md) — số thật chạy code tác giả và chỗ code khác bài
+- [Deck slide ppt/](clip-debiasing-slide-deck-ppt.md) — deck 23 slide, bản v2 thêm 2 slide minh họa L_cd, sở thích giải thích của người dùng
