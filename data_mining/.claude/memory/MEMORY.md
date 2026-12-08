@@ -17,3 +17,4 @@
 - [Outline by rubric](rubric-outline-file.md) — summary layout file arranged by grading items
 - [ExcelFormer viz site](excelformer-viz-site.md) — VitePress explainer for GLU, augmentation, head in paper/excelformer_viz
 - [Repro viz and slides](repro-viz-and-slides.md) — explainer.html and VitePress slides from the reproduction PDF
+- [Current slide deck](current-slide-deck.md) — pptx/ExcelFormer_BaoCao.pdf; slides 18-19 Feat-Mix, 20-21 Hid-Mix
