@@ -52,3 +52,14 @@ Do not compare early epochs with the authors' log: their warm-up steps once per 
 - The paper's Figure 2 has 8 design steps after the MobileNetV3-L baseline (not 9). Neither the steps nor distillation are implemented here.
 - Imagenette, CIFAR-10 and ImageNet-1K evaluation are not a reproduction of the paper's training.
 - Imagenette rounds restart the learning rate each 100 epochs: report as rounds, not one 300-epoch run.
+
+## Authors' ImageNet-1K model on the same CIFAR-10 bird/cat/dog test set (no fine-tuning), 2026-12-12
+
+Same 3,000 test images, authors' RepViT-M0.9 (1000 classes, fused), score of each group = sum of ImageNet class probabilities (`GROUPS` in `backend/classifier.py`), answer = highest of the three groups (no 50% rule). Script was in the Claude scratchpad (`zs.py`).
+
+| Input preprocessing | Accuracy | Macro F1 | Confusion (rows bird, cat, dog) |
+|---|---|---|---|
+| 32x32 -> 224 bilinear (as in training) | 67.70% | 64.58% | [[800,2,198],[24,239,737],[2,6,992]] |
+| Authors' 256 / centre crop 224 | 69.50% | 67.53% | [[792,5,203],[13,304,683],[3,8,989]] |
+
+Versus the fine-tuned RepViT 96.27%. Most errors: cats called dogs (683-737 of 1,000). Limits: the grouping is ours (cat = 5 domestic-cat classes), one run, not a paper number.

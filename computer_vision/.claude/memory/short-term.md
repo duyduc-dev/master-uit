@@ -24,7 +24,8 @@ Final project: solo, **deadline 2026-11-28 (Saturday), afternoon**. Topic: dog/c
 - 11-28 11:56: user deleted the numeric-example slide in v7 (now 22 slides). Script v7 resynced: clearer text for slides 10 and 12 (eight steps), example moved to Q&A, about 19 min planned. Check the pptx's slide count before editing the script again.
 - User also connects from a Windows PC (Tailscale in WSL, VS Code Remote-SSH) and an iPhone.
 - 11-28 14:23-14:27: user missed formulas: **latest `others/v9/`** = user's v8 saved 14:24 (name/ID filled, completion line and footnotes on 15-16 removed) + formulas on slides 11 and 15; script v9 synced.
-- 11-28 15:40: **new feedback, noted in `long-term/project-feedback.md`**; not applied yet (v9 open in PowerPoint, last saved 14:25; next version would be v10).
+- 12-12: feedback applied. **Latest deck and script: `12_dec_2026/` (v10, 26 slides, about 20.5 min)**, checked in LibreOffice only. Completion % on slide 1 still missing.
+- 12-12 later: **latest is v11** in `12_dec_2026/` (29 slides, about 23.5 min): experiment slides now put the paper beside the project, after `ExcelFormer_BaoCao_example.pdf`. No ablation run on CIFAR-10 (offered: no-SE, no-branch, about 19 min each).
 
 ## Open items
 
@@ -42,3 +43,5 @@ Final project: solo, **deadline 2026-11-28 (Saturday), afternoon**. Topic: dog/c
 
 - 2026-11-26/27: CIFAR-10 runs, slides, ImageNet-1K evaluation, long training jobs and monitor set up.
 - 2026-11-26: Created `CLAUDE.md` and local memory, read the slides, found papers, built `demo_project/`.
+- 12-12 later: user deleted the scripts v10 and v11 (by Claude, on request) and does not want a script for now; only the pptx files remain in `12_dec_2026/`. Authors' model on the CIFAR-10 test set (67.7-69.5% vs 96.27% fine-tuned) is in `long-term/experiments.md`; not yet on a slide (asked the user).
+- 12-12: **latest deck `12_dec_2026/BaoCao_RepViT_v12.pptx`** (v11 + new slide 21: authors' weights vs fine-tune on the CIFAR-10 test set; 30 slides; checked in LibreOffice only; no script, user deleted them).
