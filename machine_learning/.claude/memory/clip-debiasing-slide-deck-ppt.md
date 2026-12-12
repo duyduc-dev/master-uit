@@ -22,7 +22,9 @@ Sau đó người dùng bảo thay hết "trung lập" ở slide 5-17: `ppt/CLIP
 
 Lỗi ô vuông ở slide 14 ("α ▯ [0, 1]"): font Cambria đậm không có ký tự ∈ trong PowerPoint trên máy người dùng (LibreOffice không tái hiện được vì tự thay font). `ppt/CLIP_Debiasing_Presentation_v7.pptx` (mới nhất) đổi riêng các ký tự ∈ ∉ ⟨ ⟩ ‖ 𝒬 𝒱 𝒯 sang font "Cambria Math" ở slide 8, 14, 15. Khi thêm ký hiệu toán vào slide, đặt font Cambria Math cho riêng ký tự đó.
 
-2026-12-06: bản nộp nằm ở `submitation/CLIP_Debiasing_Presentation.pptx` (28 slide, slide 21 và 23 ẩn). Tạo `submitation/CLIP_Debiasing_Presentation_renumbered.pptx`: thêm số trang cho slide 7, 22, 24; đánh số TĨNH liên tục cho các slide hiển thị (26 trang, không nhảy qua slide ẩn). Số tĩnh không tự cập nhật khi chèn/đổi thứ tự slide, phải chạy lại. Tham chiếu cũ "slide 12" (slide 5) và "slide 12–14" (ghi chú slide 2) vẫn trỏ sai.
+2026-12-06: bản nộp nằm ở `submission/MACHINE_LEARNING/` (kiểm tra 2026-12-13: có hai pptx `CLIP_Debiasing_Presentation.pptx` và `_v2.pptx`, thư mục cũ tên `submitation/` không còn). Đã tạo bản `_renumbered.pptx` (không còn trong `submission/`): thêm số trang cho slide 7, 22, 24; đánh số TĨNH liên tục cho các slide hiển thị (26 trang, không nhảy qua slide ẩn). Số tĩnh không tự cập nhật khi chèn/đổi thứ tự slide, phải chạy lại. Tham chiếu cũ "slide 12" (slide 5) và "slide 12–14" (ghi chú slide 2) vẫn trỏ sai.
+
+2026-12-13: kiểm tra bản nộp `_v2`: slide 25 ghi "10/16 cấu hình có ABLE cao nhất" không khớp: số bài báo là 8 thắng + 1 hòa, số chạy lại trên slide 21-22 là 6/16. Xem [[clip-debiasing-reproduction-results]].
 
 **Why:** người dùng thấy L_ba có hình minh họa còn L_cd thì không, và nói nhiều lần là chưa hiểu bước này.
 
