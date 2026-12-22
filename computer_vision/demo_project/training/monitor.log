@@ -1,0 +1,1783 @@
+11-27 01:30  Imagenette [running] imagenette/repvit_m0_9 epoch 61/100 acc 89.0%
+11-27 01:30  ImageNet-1K [running] download 32/294
+11-27 01:30  memory normal 33% free, swap 7.9 GB | disk 329 GB | power
+11-27 01:32  Imagenette [running] imagenette/repvit_m0_9 epoch 63/100 acc 88.3%
+11-27 01:32  ImageNet-1K [running] download 38/294
+11-27 01:32  memory normal 32% free, swap 7.7 GB | disk 326 GB | power
+11-27 01:34  Imagenette [running] imagenette/repvit_m0_9 epoch 64/100 acc 89.0%
+11-27 01:34  ImageNet-1K [running] download 42/294
+11-27 01:34  ALERT memory is warning, 28% free: close Chrome, VS Code and other apps
+11-27 01:34  memory WARNING 28% free, swap 7.5 GB | disk 324 GB | power
+11-27 01:36  Imagenette [running] imagenette/repvit_m0_9 epoch 66/100 acc 89.4%
+11-27 01:36  ImageNet-1K [running] download 48/294
+11-27 01:36  memory WARNING 26% free, swap 7.5 GB | disk 321 GB | power
+11-27 01:38  Imagenette [running] imagenette/repvit_m0_9 epoch 67/100 acc 89.4%
+11-27 01:38  ImageNet-1K [running] download 53/294
+11-27 01:38  memory WARNING 29% free, swap 7.5 GB | disk 318 GB | power
+11-27 01:40  Imagenette [running] imagenette/repvit_m0_9 epoch 68/100 acc 88.9%
+11-27 01:40  ImageNet-1K [running] download 59/294
+11-27 01:40  memory WARNING 34% free, swap 7.4 GB | disk 315 GB | power
+11-27 01:42  Imagenette [running] imagenette/repvit_m0_9 epoch 70/100 acc 89.7%
+11-27 01:42  ImageNet-1K [running] download 65/294
+11-27 01:42  memory WARNING 31% free, swap 7.4 GB | disk 312 GB | power
+11-27 01:44  Imagenette [running] imagenette/repvit_m0_9 epoch 71/100 acc 89.7%
+11-27 01:44  ImageNet-1K [running] download 71/294
+11-27 01:44  memory WARNING 30% free, swap 7.5 GB | disk 309 GB | power
+11-27 01:46  Imagenette [running] imagenette/repvit_m0_9 epoch 73/100 acc 90.1%
+11-27 01:46  ImageNet-1K [running] download 77/294
+11-27 01:46  memory WARNING 30% free, swap 7.6 GB | disk 306 GB | power
+11-27 01:48  Imagenette [running] imagenette/repvit_m0_9 epoch 74/100 acc 89.7%
+11-27 01:48  ImageNet-1K [running] download 81/294
+11-27 01:48  memory normal 30% free, swap 8.3 GB | disk 304 GB | power
+11-27 01:50  Imagenette [running] imagenette/repvit_m0_9 epoch 76/100 acc 90.2%
+11-27 01:50  ImageNet-1K [running] download 87/294
+11-27 01:50  memory normal 33% free, swap 8.2 GB | disk 301 GB | power
+11-27 01:52  Imagenette [running] imagenette/repvit_m0_9 epoch 77/100 acc 90.3%
+11-27 01:52  ImageNet-1K [running] download 93/294
+11-27 01:52  memory normal 42% free, swap 3.9 GB | disk 302 GB | power
+11-27 01:54  Imagenette [running] imagenette/repvit_m0_9 epoch 79/100 acc 90.5%
+11-27 01:54  ImageNet-1K [running] download 99/294
+11-27 01:54  memory normal 39% free, swap 3.9 GB | disk 299 GB | power
+11-27 01:56  Imagenette [running] imagenette/repvit_m0_9 epoch 80/100 acc 90.4%
+11-27 01:56  ImageNet-1K [running] download 105/294
+11-27 01:56  memory normal 38% free, swap 3.9 GB | disk 296 GB | power
+11-27 01:58  Imagenette [running] imagenette/repvit_m0_9 epoch 82/100 acc 90.5%
+11-27 01:58  ImageNet-1K [running] download 111/294
+11-27 01:58  memory normal 39% free, swap 3.9 GB | disk 293 GB | power
+11-27 02:00  Imagenette [running] imagenette/repvit_m0_9 epoch 83/100 acc 90.6%
+11-27 02:00  ImageNet-1K [running] download 117/294
+11-27 02:00  memory normal 37% free, swap 3.9 GB | disk 290 GB | power
+11-27 02:02  Imagenette [running] imagenette/repvit_m0_9 epoch 85/100 acc 90.7%
+11-27 02:02  ImageNet-1K [running] download 122/294
+11-27 02:02  memory normal 38% free, swap 3.9 GB | disk 287 GB | power
+11-27 02:04  Imagenette [running] imagenette/repvit_m0_9 epoch 86/100 acc 90.7%
+11-27 02:04  ImageNet-1K [running] download 128/294
+11-27 02:04  memory normal 35% free, swap 3.9 GB | disk 284 GB | power
+11-27 02:06  Imagenette [running] imagenette/repvit_m0_9 epoch 88/100 acc 90.7%
+11-27 02:06  ImageNet-1K [running] download 132/294
+11-27 02:06  memory normal 29% free, swap 3.9 GB | disk 282 GB | power
+11-27 02:08  Imagenette [running] imagenette/repvit_m0_9 epoch 89/100 acc 90.5%
+11-27 02:08  ImageNet-1K [running] download 138/294
+11-27 02:08  memory normal 38% free, swap 3.9 GB | disk 279 GB | power
+11-27 02:10  Imagenette [running] imagenette/repvit_m0_9 epoch 90/100 acc 90.6%
+11-27 02:10  ImageNet-1K [running] download 144/294
+11-27 02:10  memory normal 45% free, swap 3.9 GB | disk 275 GB | power
+11-27 02:12  Imagenette [running] imagenette/repvit_m0_9 epoch 92/100 acc 90.7%
+11-27 02:12  ImageNet-1K [running] download 150/294
+11-27 02:12  memory normal 36% free, swap 3.8 GB | disk 272 GB | power
+11-27 02:14  Imagenette [running] imagenette/repvit_m0_9 epoch 93/100 acc 90.9%
+11-27 02:14  ImageNet-1K [running] download 155/294
+11-27 02:14  memory normal 38% free, swap 3.8 GB | disk 270 GB | power
+11-27 02:16  Imagenette [running] imagenette/repvit_m0_9 epoch 95/100 acc 90.9%
+11-27 02:16  ImageNet-1K [running] download 161/294
+11-27 02:16  memory normal 34% free, swap 3.7 GB | disk 267 GB | power
+11-27 02:18  Imagenette [running] imagenette/repvit_m0_9 epoch 96/100 acc 90.8%
+11-27 02:18  ImageNet-1K [running] download 167/294
+11-27 02:18  memory normal 36% free, swap 3.7 GB | disk 264 GB | power
+11-27 02:20  Imagenette [running] imagenette/repvit_m0_9 epoch 98/100 acc 90.8%
+11-27 02:20  ImageNet-1K [running] download 173/294
+11-27 02:20  memory normal 35% free, swap 3.7 GB | disk 261 GB | power
+11-27 02:22  Imagenette [running] imagenette/repvit_m0_9 epoch 99/100 acc 90.9%
+11-27 02:22  ImageNet-1K [running] download 179/294
+11-27 02:22  memory normal 33% free, swap 3.7 GB | disk 258 GB | power
+11-27 02:24  Imagenette [running] imagenette/repvit_m0_9 epoch 100/100 acc 90.9%
+11-27 02:24  ImageNet-1K [running] download 185/294
+11-27 02:24  memory normal 42% free, swap 2.0 GB | disk 257 GB | power
+11-27 02:26  Imagenette [running] imagenette/mobilenet_v3_large epoch 2/100 acc 10.1%
+11-27 02:26  ImageNet-1K [running] download 191/294
+11-27 02:26  ALERT memory is warning, 33% free: close Chrome, VS Code and other apps
+11-27 02:26  memory WARNING 33% free, swap 2.6 GB | disk 254 GB | power
+11-27 02:28  Imagenette [running] imagenette/mobilenet_v3_large epoch 4/100 acc 36.5%
+11-27 02:28  ImageNet-1K [running] download 195/294
+11-27 02:28  memory WARNING 20% free, swap 2.7 GB | disk 252 GB | power
+11-27 02:30  Imagenette [running] imagenette/mobilenet_v3_large epoch 7/100 acc 47.9%
+11-27 02:30  ImageNet-1K [running] download 201/294
+11-27 02:30  memory normal 34% free, swap 2.8 GB | disk 248 GB | power
+11-27 02:32  Imagenette [running] imagenette/mobilenet_v3_large epoch 9/100 acc 57.2%
+11-27 02:32  ImageNet-1K [running] download 205/294
+11-27 02:32  memory normal 37% free, swap 3.1 GB | disk 245 GB | power
+11-27 02:34  Imagenette [running] imagenette/mobilenet_v3_large epoch 11/100 acc 68.7%
+11-27 02:34  ImageNet-1K [running] download 211/294
+11-27 02:34  memory normal 35% free, swap 3.1 GB | disk 242 GB | power
+11-27 02:36  Imagenette [running] imagenette/mobilenet_v3_large epoch 13/100 acc 63.4%
+11-27 02:36  ImageNet-1K [running] download 217/294
+11-27 02:36  memory normal 35% free, swap 3.1 GB | disk 239 GB | power
+11-27 02:38  Imagenette [running] imagenette/mobilenet_v3_large epoch 15/100 acc 74.1%
+11-27 02:38  ImageNet-1K [running] download 222/294
+11-27 02:38  memory WARNING 31% free, swap 3.0 GB | disk 236 GB | power
+11-27 02:40  Imagenette [running] imagenette/mobilenet_v3_large epoch 17/100 acc 73.3%
+11-27 02:40  ImageNet-1K [running] download 224/294
+11-27 02:40  memory WARNING 27% free, swap 3.2 GB | disk 236 GB | power
+11-27 02:42  Imagenette [running] imagenette/mobilenet_v3_large epoch 20/100 acc 78.0%
+11-27 02:42  ImageNet-1K [running] download 229/294
+11-27 02:42  memory normal 31% free, swap 3.2 GB | disk 233 GB | power
+11-27 02:44  Imagenette [running] imagenette/mobilenet_v3_large epoch 22/100 acc 78.3%
+11-27 02:44  ImageNet-1K [running] download 235/294
+11-27 02:44  memory normal 36% free, swap 3.8 GB | disk 228 GB | power
+11-27 02:46  Imagenette [running] imagenette/mobilenet_v3_large epoch 24/100 acc 77.5%
+11-27 02:46  ImageNet-1K [running] download 241/294
+11-27 02:46  memory normal 41% free, swap 3.7 GB | disk 225 GB | power
+11-27 02:48  Imagenette [running] imagenette/mobilenet_v3_large epoch 26/100 acc 79.8%
+11-27 02:48  ImageNet-1K [running] download 247/294
+11-27 02:48  memory normal 42% free, swap 3.7 GB | disk 222 GB | power
+11-27 02:50  Imagenette [running] imagenette/mobilenet_v3_large epoch 28/100 acc 76.0%
+11-27 02:50  ImageNet-1K [running] download 253/294
+11-27 02:50  memory normal 43% free, swap 3.7 GB | disk 219 GB | power
+11-27 02:52  Imagenette [running] imagenette/mobilenet_v3_large epoch 30/100 acc 82.0%
+11-27 02:52  ImageNet-1K [running] download 259/294
+11-27 02:52  memory normal 41% free, swap 3.7 GB | disk 216 GB | power
+11-27 02:54  Imagenette [running] imagenette/mobilenet_v3_large epoch 33/100 acc 82.9%
+11-27 02:54  ImageNet-1K [running] download 266/294
+11-27 02:54  memory normal 36% free, swap 3.6 GB | disk 213 GB | power
+11-27 02:56  Imagenette [running] imagenette/mobilenet_v3_large epoch 35/100 acc 84.3%
+11-27 02:56  ImageNet-1K [running] download 271/294
+11-27 02:56  memory normal 36% free, swap 3.6 GB | disk 210 GB | power
+11-27 02:58  Imagenette [running] imagenette/mobilenet_v3_large epoch 37/100 acc 81.5%
+11-27 02:58  ImageNet-1K [running] download 276/294
+11-27 02:58  ALERT memory is warning, 26% free: close Chrome, VS Code and other apps
+11-27 02:58  memory WARNING 26% free, swap 3.6 GB | disk 207 GB | power
+11-27 03:00  Imagenette [running] imagenette/mobilenet_v3_large epoch 39/100 acc 84.8%
+11-27 03:00  ImageNet-1K [running] download 282/294
+11-27 03:00  memory normal 36% free, swap 3.6 GB | disk 204 GB | power
+11-27 03:02  Imagenette [running] imagenette/mobilenet_v3_large epoch 41/100 acc 86.6%
+11-27 03:02  ImageNet-1K [running] download 287/294
+11-27 03:02  memory normal 37% free, swap 3.6 GB | disk 202 GB | power
+11-27 03:04  Imagenette [running] imagenette/mobilenet_v3_large epoch 43/100 acc 88.1%
+11-27 03:04  ImageNet-1K [running] download 293/294
+11-27 03:04  memory normal 38% free, swap 3.6 GB | disk 199 GB | power
+11-27 03:06  Imagenette [running] imagenette/mobilenet_v3_large epoch 46/100 acc 85.4%
+11-27 03:06  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:06  memory normal 40% free, swap 3.5 GB | disk 198 GB | power
+11-27 03:08  Imagenette [running] imagenette/mobilenet_v3_large epoch 48/100 acc 87.2%
+11-27 03:08  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:08  memory normal 40% free, swap 3.4 GB | disk 198 GB | power
+11-27 03:10  Imagenette [running] imagenette/mobilenet_v3_large epoch 50/100 acc 87.0%
+11-27 03:10  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:10  memory normal 41% free, swap 3.1 GB | disk 199 GB | power
+11-27 03:12  Imagenette [running] imagenette/mobilenet_v3_large epoch 52/100 acc 88.0%
+11-27 03:12  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:12  memory normal 41% free, swap 2.9 GB | disk 199 GB | power
+11-27 03:14  Imagenette [running] imagenette/mobilenet_v3_large epoch 55/100 acc 89.6%
+11-27 03:14  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:14  memory normal 42% free, swap 2.9 GB | disk 199 GB | power
+11-27 03:16  Imagenette [running] imagenette/mobilenet_v3_large epoch 57/100 acc 89.8%
+11-27 03:16  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:16  memory normal 42% free, swap 2.9 GB | disk 199 GB | power
+11-27 03:18  Imagenette [running] imagenette/mobilenet_v3_large epoch 59/100 acc 88.7%
+11-27 03:18  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:18  memory normal 42% free, swap 2.9 GB | disk 199 GB | power
+11-27 03:20  Imagenette [running] imagenette/mobilenet_v3_large epoch 62/100 acc 89.2%
+11-27 03:20  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:20  memory normal 40% free, swap 2.9 GB | disk 199 GB | power
+11-27 03:22  Imagenette [running] imagenette/mobilenet_v3_large epoch 64/100 acc 89.4%
+11-27 03:22  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:22  memory normal 39% free, swap 2.9 GB | disk 199 GB | power
+11-27 03:24  Imagenette [running] imagenette/mobilenet_v3_large epoch 66/100 acc 90.8%
+11-27 03:24  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:24  memory normal 39% free, swap 2.9 GB | disk 199 GB | power
+11-27 03:26  Imagenette [running] imagenette/mobilenet_v3_large epoch 68/100 acc 88.5%
+11-27 03:26  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:26  memory normal 39% free, swap 2.9 GB | disk 199 GB | power
+11-27 03:28  Imagenette [running] imagenette/mobilenet_v3_large epoch 71/100 acc 90.9%
+11-27 03:28  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:28  memory normal 36% free, swap 2.9 GB | disk 199 GB | power
+11-27 03:30  Imagenette [running] imagenette/mobilenet_v3_large epoch 73/100 acc 91.0%
+11-27 03:30  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:30  memory normal 35% free, swap 2.8 GB | disk 199 GB | power
+11-27 03:32  Imagenette [running] imagenette/mobilenet_v3_large epoch 75/100 acc 90.4%
+11-27 03:32  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:32  memory normal 34% free, swap 2.5 GB | disk 199 GB | power
+11-27 03:34  Imagenette [running] imagenette/mobilenet_v3_large epoch 77/100 acc 90.9%
+11-27 03:34  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:34  memory normal 35% free, swap 2.5 GB | disk 199 GB | power
+11-27 03:36  Imagenette [running] imagenette/mobilenet_v3_large epoch 80/100 acc 91.5%
+11-27 03:36  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:36  memory normal 26% free, swap 2.5 GB | disk 200 GB | power
+11-27 03:38  Imagenette [running] imagenette/mobilenet_v3_large epoch 82/100 acc 91.6%
+11-27 03:38  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:38  memory normal 26% free, swap 2.4 GB | disk 200 GB | power
+11-27 03:40  Imagenette [running] imagenette/mobilenet_v3_large epoch 84/100 acc 91.3%
+11-27 03:40  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:40  memory normal 34% free, swap 2.4 GB | disk 200 GB | power
+11-27 03:42  Imagenette [running] imagenette/mobilenet_v3_large epoch 86/100 acc 91.6%
+11-27 03:42  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:42  memory normal 38% free, swap 2.4 GB | disk 200 GB | power
+11-27 03:44  Imagenette [running] imagenette/mobilenet_v3_large epoch 89/100 acc 91.9%
+11-27 03:44  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:44  memory normal 38% free, swap 2.4 GB | disk 200 GB | power
+11-27 03:46  Imagenette [running] imagenette/mobilenet_v3_large epoch 91/100 acc 92.1%
+11-27 03:46  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:46  memory normal 38% free, swap 2.4 GB | disk 200 GB | power
+11-27 03:48  Imagenette [running] imagenette/mobilenet_v3_large epoch 93/100 acc 91.6%
+11-27 03:48  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:48  memory normal 38% free, swap 2.4 GB | disk 200 GB | power
+11-27 03:50  Imagenette [running] imagenette/mobilenet_v3_large epoch 96/100 acc 92.0%
+11-27 03:50  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:50  memory normal 38% free, swap 2.4 GB | disk 200 GB | power
+11-27 03:52  Imagenette [running] imagenette/mobilenet_v3_large epoch 98/100 acc 91.8%
+11-27 03:52  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:52  memory normal 38% free, swap 2.4 GB | disk 200 GB | power
+11-27 03:54  Imagenette [running] imagenette/mobilenet_v3_large epoch 100/100 acc 92.1%
+11-27 03:54  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:54  memory normal 71% free, swap 2.1 GB | disk 201 GB | power
+11-27 03:56  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 1/100 acc 90.5%
+11-27 03:56  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:56  ALERT memory is warning, 31% free: close Chrome, VS Code and other apps
+11-27 03:56  memory WARNING 31% free, swap 2.4 GB | disk 201 GB | power
+11-27 03:58  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 2/100 acc 90.3%
+11-27 03:58  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 03:58  memory normal 31% free, swap 2.3 GB | disk 201 GB | power
+11-27 04:00  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 4/100 acc 88.3%
+11-27 04:00  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:00  memory WARNING 30% free, swap 2.3 GB | disk 201 GB | power
+11-27 04:02  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 5/100 acc 88.1%
+11-27 04:02  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:02  memory normal 30% free, swap 2.3 GB | disk 201 GB | power
+11-27 04:04  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 7/100 acc 88.1%
+11-27 04:04  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:04  memory WARNING 27% free, swap 2.3 GB | disk 201 GB | power
+11-27 04:06  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 8/100 acc 86.2%
+11-27 04:06  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:06  memory WARNING 26% free, swap 2.4 GB | disk 201 GB | power
+11-27 04:08  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 10/100 acc 87.5%
+11-27 04:08  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:08  memory normal 30% free, swap 2.2 GB | disk 201 GB | power
+11-27 04:10  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 11/100 acc 88.1%
+11-27 04:10  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:10  memory normal 30% free, swap 2.2 GB | disk 201 GB | power
+11-27 04:12  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 13/100 acc 87.1%
+11-27 04:12  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:12  memory WARNING 29% free, swap 2.2 GB | disk 201 GB | power
+11-27 04:14  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 14/100 acc 88.0%
+11-27 04:14  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:14  memory normal 48% free, swap 7.5 GB | disk 194 GB | power
+11-27 04:16  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 15/100 acc 88.7%
+11-27 04:16  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:16  memory normal 57% free, swap 5.8 GB | disk 196 GB | power
+11-27 04:18  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 17/100 acc 87.7%
+11-27 04:18  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:18  memory normal 50% free, swap 5.7 GB | disk 196 GB | power
+11-27 04:20  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 18/100 acc 87.6%
+11-27 04:20  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:20  memory normal 57% free, swap 5.7 GB | disk 196 GB | power
+11-27 04:22  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 20/100 acc 89.1%
+11-27 04:22  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:22  memory normal 38% free, swap 5.5 GB | disk 196 GB | power
+11-27 04:24  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 21/100 acc 89.0%
+11-27 04:24  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:24  memory normal 39% free, swap 5.4 GB | disk 196 GB | power
+11-27 04:26  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 23/100 acc 88.6%
+11-27 04:26  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:26  memory normal 46% free, swap 5.4 GB | disk 196 GB | power
+11-27 04:28  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 24/100 acc 89.1%
+11-27 04:28  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:28  memory normal 37% free, swap 5.2 GB | disk 197 GB | power
+11-27 04:30  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 26/100 acc 88.4%
+11-27 04:30  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:30  memory normal 33% free, swap 5.2 GB | disk 197 GB | power
+11-27 04:32  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 27/100 acc 89.5%
+11-27 04:32  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:32  memory normal 41% free, swap 5.2 GB | disk 197 GB | power
+11-27 04:34  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 29/100 acc 89.6%
+11-27 04:34  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:34  memory normal 32% free, swap 5.2 GB | disk 197 GB | power
+11-27 04:36  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 30/100 acc 89.7%
+11-27 04:36  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:36  memory normal 27% free, swap 5.2 GB | disk 197 GB | power
+11-27 04:38  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 31/100 acc 89.8%
+11-27 04:38  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:38  ALERT memory is warning, 25% free: close Chrome, VS Code and other apps
+11-27 04:38  memory WARNING 25% free, swap 5.1 GB | disk 197 GB | power
+11-27 04:40  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 33/100 acc 90.6%
+11-27 04:40  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:40  memory WARNING 27% free, swap 5.1 GB | disk 197 GB | power
+11-27 04:42  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 34/100 acc 88.9%
+11-27 04:42  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:42  memory normal 34% free, swap 5.1 GB | disk 197 GB | power
+11-27 04:44  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 36/100 acc 88.8%
+11-27 04:44  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:44  memory normal 32% free, swap 5.1 GB | disk 197 GB | power
+11-27 04:46  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 37/100 acc 90.6%
+11-27 04:46  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:46  memory normal 34% free, swap 5.1 GB | disk 197 GB | power
+11-27 04:48  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 39/100 acc 90.6%
+11-27 04:48  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:48  memory normal 34% free, swap 5.1 GB | disk 197 GB | power
+11-27 04:50  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 40/100 acc 90.3%
+11-27 04:50  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:50  memory normal 32% free, swap 5.1 GB | disk 197 GB | power
+11-27 04:52  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 42/100 acc 91.0%
+11-27 04:52  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:52  memory normal 34% free, swap 5.1 GB | disk 197 GB | power
+11-27 04:54  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 43/100 acc 90.7%
+11-27 04:54  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:54  memory normal 34% free, swap 5.1 GB | disk 197 GB | power
+11-27 04:56  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 45/100 acc 90.6%
+11-27 04:56  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:56  memory normal 34% free, swap 5.1 GB | disk 197 GB | power
+11-27 04:58  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 46/100 acc 91.4%
+11-27 04:58  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 04:58  memory normal 32% free, swap 5.1 GB | disk 197 GB | power
+11-27 05:00  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 48/100 acc 90.5%
+11-27 05:00  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:00  memory normal 35% free, swap 5.1 GB | disk 197 GB | power
+11-27 05:02  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 49/100 acc 90.5%
+11-27 05:02  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:02  memory WARNING 29% free, swap 4.7 GB | disk 197 GB | power
+11-27 05:04  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 51/100 acc 91.4%
+11-27 05:04  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:04  memory WARNING 27% free, swap 4.6 GB | disk 197 GB | power
+11-27 05:06  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 52/100 acc 90.9%
+11-27 05:06  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:06  memory WARNING 29% free, swap 4.4 GB | disk 197 GB | power
+11-27 05:08  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 54/100 acc 91.8%
+11-27 05:08  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:08  ALERT memory is warning, 27% free: close Chrome, VS Code and other apps
+11-27 05:08  memory WARNING 27% free, swap 4.4 GB | disk 197 GB | power
+11-27 05:10  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 55/100 acc 91.5%
+11-27 05:10  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:10  memory WARNING 28% free, swap 4.4 GB | disk 197 GB | power
+11-27 05:12  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 57/100 acc 92.2%
+11-27 05:12  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:12  memory WARNING 28% free, swap 4.4 GB | disk 197 GB | power
+11-27 05:14  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 58/100 acc 91.3%
+11-27 05:14  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:14  memory WARNING 25% free, swap 4.4 GB | disk 197 GB | power
+11-27 05:16  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 60/100 acc 92.4%
+11-27 05:16  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:16  memory normal 40% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:18  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 61/100 acc 92.0%
+11-27 05:18  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:18  memory normal 42% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:20  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 63/100 acc 91.9%
+11-27 05:20  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:20  memory normal 43% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:22  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 64/100 acc 92.3%
+11-27 05:22  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:22  memory normal 43% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:24  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 66/100 acc 92.7%
+11-27 05:24  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:24  memory normal 43% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:26  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 67/100 acc 92.5%
+11-27 05:26  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:26  memory normal 40% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:28  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 69/100 acc 91.8%
+11-27 05:28  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:28  memory normal 40% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:30  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 70/100 acc 92.5%
+11-27 05:30  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:30  memory normal 39% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:32  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 71/100 acc 92.1%
+11-27 05:32  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:32  memory normal 46% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:34  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 73/100 acc 92.8%
+11-27 05:34  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:34  memory normal 42% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:36  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 74/100 acc 92.9%
+11-27 05:36  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:36  memory normal 48% free, swap 1.9 GB | disk 200 GB | power
+11-27 05:38  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 76/100 acc 92.7%
+11-27 05:38  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:38  memory normal 41% free, swap 1.7 GB | disk 200 GB | power
+11-27 05:40  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 77/100 acc 92.8%
+11-27 05:40  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:40  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 05:42  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 79/100 acc 93.0%
+11-27 05:42  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:42  memory normal 40% free, swap 1.6 GB | disk 200 GB | power
+11-27 05:44  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 80/100 acc 92.9%
+11-27 05:44  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:44  memory normal 40% free, swap 1.6 GB | disk 200 GB | power
+11-27 05:46  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 82/100 acc 93.1%
+11-27 05:46  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:46  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 05:48  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 83/100 acc 93.0%
+11-27 05:48  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:48  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 05:50  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 85/100 acc 93.1%
+11-27 05:50  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:50  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 05:52  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 86/100 acc 93.1%
+11-27 05:52  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:52  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 05:54  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 88/100 acc 93.1%
+11-27 05:54  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:54  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 05:56  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 89/100 acc 92.9%
+11-27 05:56  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:56  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 05:58  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 91/100 acc 93.2%
+11-27 05:58  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 05:58  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 06:00  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 92/100 acc 93.3%
+11-27 06:00  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:00  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 06:02  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 94/100 acc 93.2%
+11-27 06:02  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:02  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 06:04  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 95/100 acc 93.2%
+11-27 06:04  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:04  memory normal 41% free, swap 1.6 GB | disk 200 GB | power
+11-27 06:06  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 96/100 acc 93.1%
+11-27 06:06  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:06  memory normal 48% free, swap 1.6 GB | disk 200 GB | power
+11-27 06:08  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 98/100 acc 93.2%
+11-27 06:08  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:08  memory normal 42% free, swap 1.6 GB | disk 200 GB | power
+11-27 06:10  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 99/100 acc 93.4%
+11-27 06:10  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:10  memory normal 42% free, swap 1.6 GB | disk 200 GB | power
+11-27 06:12  Imagenette [running] imagenette_round2/repvit_m0_9 epoch 100/100 acc 93.4%
+11-27 06:12  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:12  memory normal 77% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:14  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 2/100 acc 90.5%
+11-27 06:14  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:14  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:16  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 5/100 acc 84.4%
+11-27 06:16  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:16  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:18  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 7/100 acc 86.5%
+11-27 06:18  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:18  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:20  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 9/100 acc 88.9%
+11-27 06:20  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:20  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:22  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 11/100 acc 85.6%
+11-27 06:22  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:22  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:24  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 14/100 acc 88.4%
+11-27 06:24  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:24  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:26  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 16/100 acc 89.6%
+11-27 06:26  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:26  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:28  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 18/100 acc 87.1%
+11-27 06:28  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:28  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:30  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 20/100 acc 89.0%
+11-27 06:30  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:30  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:32  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 23/100 acc 89.4%
+11-27 06:32  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:32  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:34  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 25/100 acc 88.3%
+11-27 06:34  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:34  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:36  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 27/100 acc 88.5%
+11-27 06:36  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:36  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:38  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 29/100 acc 90.1%
+11-27 06:38  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:38  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:40  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 31/100 acc 87.7%
+11-27 06:40  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:40  memory normal 46% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:42  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 34/100 acc 89.1%
+11-27 06:42  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:42  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:44  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 36/100 acc 89.2%
+11-27 06:44  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:44  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:46  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 38/100 acc 89.5%
+11-27 06:46  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:46  memory normal 43% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:48  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 40/100 acc 86.9%
+11-27 06:48  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:48  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:50  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 43/100 acc 90.9%
+11-27 06:50  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:50  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:52  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 45/100 acc 89.9%
+11-27 06:52  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:52  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:54  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 47/100 acc 91.4%
+11-27 06:54  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:54  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:56  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 50/100 acc 91.3%
+11-27 06:56  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:56  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 06:58  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 52/100 acc 91.6%
+11-27 06:58  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 06:58  memory normal 46% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:00  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 54/100 acc 91.5%
+11-27 07:00  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:00  memory normal 46% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:02  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 57/100 acc 92.1%
+11-27 07:02  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:02  memory normal 46% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:04  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 59/100 acc 91.8%
+11-27 07:04  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:04  memory normal 46% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:06  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 61/100 acc 91.9%
+11-27 07:06  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:06  memory normal 43% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:08  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 63/100 acc 92.3%
+11-27 07:08  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:08  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:10  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 66/100 acc 93.0%
+11-27 07:10  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:10  memory normal 43% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:12  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 68/100 acc 91.6%
+11-27 07:12  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:12  memory normal 43% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:14  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 70/100 acc 92.6%
+11-27 07:14  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:14  memory normal 43% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:16  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 72/100 acc 92.5%
+11-27 07:16  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:16  memory normal 43% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:18  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 75/100 acc 92.8%
+11-27 07:18  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:18  memory normal 43% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:20  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 77/100 acc 93.0%
+11-27 07:20  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:20  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:22  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 79/100 acc 93.3%
+11-27 07:22  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:22  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:24  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 81/100 acc 93.0%
+11-27 07:24  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:24  memory normal 45% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:26  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 83/100 acc 92.8%
+11-27 07:26  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:26  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:28  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 86/100 acc 93.1%
+11-27 07:28  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:28  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:30  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 88/100 acc 93.2%
+11-27 07:30  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:30  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:32  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 90/100 acc 93.1%
+11-27 07:32  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:32  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:34  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 92/100 acc 93.4%
+11-27 07:34  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:34  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:36  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 95/100 acc 93.2%
+11-27 07:36  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:36  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:38  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 97/100 acc 93.6%
+11-27 07:38  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:38  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:40  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 99/100 acc 93.3%
+11-27 07:40  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:40  memory normal 44% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:42  Imagenette [running] imagenette_round2/mobilenet_v3_large epoch 100/100 acc 93.3%
+11-27 07:42  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:42  memory normal 47% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:44  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 2/100 acc 92.9%
+11-27 07:44  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:44  memory normal 37% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:46  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 3/100 acc 91.9%
+11-27 07:46  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:46  memory normal 37% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:48  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 5/100 acc 91.0%
+11-27 07:48  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:48  memory normal 37% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:50  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 6/100 acc 90.2%
+11-27 07:50  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:50  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:52  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 8/100 acc 90.1%
+11-27 07:52  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:52  memory normal 36% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:54  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 9/100 acc 90.9%
+11-27 07:54  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:54  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:56  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 11/100 acc 91.5%
+11-27 07:56  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:56  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 07:58  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 12/100 acc 90.7%
+11-27 07:58  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 07:58  memory normal 36% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:00  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 14/100 acc 90.5%
+11-27 08:00  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:00  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:02  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 15/100 acc 90.4%
+11-27 08:02  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:02  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:04  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 17/100 acc 89.9%
+11-27 08:04  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:04  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:06  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 18/100 acc 90.8%
+11-27 08:06  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:06  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:08  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 20/100 acc 90.7%
+11-27 08:08  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:08  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:10  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 21/100 acc 91.1%
+11-27 08:10  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:10  memory normal 36% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:12  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 23/100 acc 91.0%
+11-27 08:12  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:12  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:14  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 24/100 acc 90.5%
+11-27 08:14  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:14  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:16  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 26/100 acc 91.1%
+11-27 08:16  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:16  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:18  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 27/100 acc 90.6%
+11-27 08:18  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:18  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:20  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 29/100 acc 91.0%
+11-27 08:20  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:20  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:22  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 30/100 acc 91.4%
+11-27 08:22  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:22  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:24  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 32/100 acc 91.9%
+11-27 08:24  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:24  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:26  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 33/100 acc 91.8%
+11-27 08:26  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:26  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:28  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 35/100 acc 91.3%
+11-27 08:28  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:28  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:30  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 36/100 acc 91.9%
+11-27 08:30  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:30  memory normal 41% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:32  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 38/100 acc 91.6%
+11-27 08:32  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:32  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:34  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 39/100 acc 92.3%
+11-27 08:34  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:34  memory normal 41% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:36  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 41/100 acc 91.5%
+11-27 08:36  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:36  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:38  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 42/100 acc 92.1%
+11-27 08:38  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:38  memory normal 41% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:40  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 44/100 acc 92.0%
+11-27 08:40  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:40  memory normal 34% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:42  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 45/100 acc 91.9%
+11-27 08:42  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:42  memory normal 40% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:44  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 47/100 acc 92.6%
+11-27 08:44  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:44  memory normal 34% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:46  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 48/100 acc 91.5%
+11-27 08:46  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:46  memory normal 34% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:48  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 50/100 acc 92.4%
+11-27 08:48  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:48  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:50  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 51/100 acc 92.2%
+11-27 08:50  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:50  memory normal 36% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:52  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 53/100 acc 92.5%
+11-27 08:52  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:52  memory normal 36% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:54  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 54/100 acc 92.4%
+11-27 08:54  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:54  memory normal 36% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:56  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 56/100 acc 92.8%
+11-27 08:56  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:56  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 08:58  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 57/100 acc 93.1%
+11-27 08:58  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 08:58  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:00  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 59/100 acc 93.2%
+11-27 09:00  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:00  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:02  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 60/100 acc 93.0%
+11-27 09:02  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:02  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:04  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 62/100 acc 92.6%
+11-27 09:04  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:04  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:06  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 63/100 acc 92.8%
+11-27 09:06  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:06  memory normal 36% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:08  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 64/100 acc 92.9%
+11-27 09:08  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:08  memory normal 42% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:10  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 66/100 acc 93.6%
+11-27 09:10  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:10  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:12  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 67/100 acc 93.3%
+11-27 09:12  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:12  memory normal 42% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:14  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 69/100 acc 93.0%
+11-27 09:14  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:14  memory normal 34% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:16  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 70/100 acc 93.3%
+11-27 09:16  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:16  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:18  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 72/100 acc 93.5%
+11-27 09:18  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:18  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:20  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 73/100 acc 93.5%
+11-27 09:20  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:20  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:22  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 75/100 acc 93.4%
+11-27 09:22  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:22  memory normal 36% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:24  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 76/100 acc 93.6%
+11-27 09:24  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:24  memory normal 35% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:26  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 78/100 acc 93.4%
+11-27 09:26  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:26  memory normal 32% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:28  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 79/100 acc 93.8%
+11-27 09:28  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:28  memory normal 33% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:30  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 81/100 acc 94.0%
+11-27 09:30  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:30  memory normal 37% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:32  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 82/100 acc 93.8%
+11-27 09:32  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:32  memory normal 38% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:34  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 84/100 acc 94.0%
+11-27 09:34  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:34  memory normal 38% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:36  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 85/100 acc 94.1%
+11-27 09:36  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:36  memory normal 38% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:38  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 87/100 acc 93.9%
+11-27 09:38  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:38  memory normal 38% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:40  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 88/100 acc 94.2%
+11-27 09:40  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:40  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:42  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 90/100 acc 94.0%
+11-27 09:42  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:42  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:44  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 91/100 acc 94.0%
+11-27 09:44  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:44  memory normal 46% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:46  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 93/100 acc 94.3%
+11-27 09:46  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:46  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:48  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 95/100 acc 94.2%
+11-27 09:48  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:48  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:50  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 96/100 acc 94.1%
+11-27 09:50  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:50  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:52  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 98/100 acc 94.0%
+11-27 09:52  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:52  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:54  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 99/100 acc 94.1%
+11-27 09:54  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:54  memory normal 39% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:56  Imagenette [running] imagenette_round3/repvit_m0_9 epoch 100/100 acc 94.3%
+11-27 09:56  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:56  memory normal 57% free, swap 0.5 GB | disk 201 GB | power
+11-27 09:58  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 2/100 acc 91.8%
+11-27 09:58  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 09:58  memory normal 54% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:00  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 5/100 acc 88.1%
+11-27 10:00  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:00  memory normal 54% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:02  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 7/100 acc 89.6%
+11-27 10:02  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:02  memory normal 53% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:04  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 9/100 acc 91.1%
+11-27 10:04  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:04  memory normal 53% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:06  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 12/100 acc 87.6%
+11-27 10:06  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:06  memory normal 52% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:08  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 14/100 acc 91.1%
+11-27 10:08  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:08  memory normal 51% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:10  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 16/100 acc 92.0%
+11-27 10:10  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:10  memory normal 52% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:12  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 19/100 acc 89.5%
+11-27 10:12  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:12  memory normal 51% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:14  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 21/100 acc 89.7%
+11-27 10:14  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:14  memory normal 51% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:16  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 23/100 acc 89.7%
+11-27 10:16  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:16  memory normal 51% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:18  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 26/100 acc 89.0%
+11-27 10:18  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:18  memory normal 47% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:20  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 28/100 acc 89.9%
+11-27 10:20  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:20  memory normal 47% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:22  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 30/100 acc 91.3%
+11-27 10:22  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:22  memory normal 47% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:24  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 33/100 acc 91.3%
+11-27 10:24  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:24  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:26  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 35/100 acc 92.1%
+11-27 10:26  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:26  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:28  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 37/100 acc 91.7%
+11-27 10:28  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:28  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:30  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 40/100 acc 90.7%
+11-27 10:30  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:30  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:32  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 42/100 acc 91.8%
+11-27 10:32  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:32  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:34  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 44/100 acc 92.1%
+11-27 10:34  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:34  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:36  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 47/100 acc 91.8%
+11-27 10:36  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:36  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:38  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 49/100 acc 92.4%
+11-27 10:38  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:38  memory normal 49% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:40  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 51/100 acc 93.1%
+11-27 10:40  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:40  memory normal 49% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:42  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 54/100 acc 91.9%
+11-27 10:42  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:42  memory normal 49% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:44  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 56/100 acc 92.8%
+11-27 10:44  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:44  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:46  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 58/100 acc 93.8%
+11-27 10:46  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:46  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:48  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 61/100 acc 93.4%
+11-27 10:48  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:48  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:50  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 63/100 acc 94.1%
+11-27 10:50  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:50  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:52  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 65/100 acc 93.4%
+11-27 10:52  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:52  memory normal 47% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:54  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 68/100 acc 93.2%
+11-27 10:54  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:54  memory normal 47% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:56  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 70/100 acc 93.7%
+11-27 10:56  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:56  memory normal 47% free, swap 0.5 GB | disk 201 GB | power
+11-27 10:58  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 72/100 acc 93.0%
+11-27 10:58  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 10:58  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 11:00  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 75/100 acc 94.6%
+11-27 11:00  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:00  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 11:02  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 77/100 acc 93.9%
+11-27 11:02  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:02  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 11:04  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 79/100 acc 94.4%
+11-27 11:04  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:04  memory normal 49% free, swap 0.5 GB | disk 201 GB | power
+11-27 11:06  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 82/100 acc 93.7%
+11-27 11:06  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:06  memory normal 48% free, swap 0.5 GB | disk 201 GB | power
+11-27 11:08  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 82/100 acc 93.7%
+11-27 11:08  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:08  memory normal 81% free, swap 0.5 GB | disk 201 GB | power
+11-27 11:10  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 83/100 acc 94.4%
+11-27 11:10  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:10  memory normal 52% free, swap 0.5 GB | disk 201 GB | power
+11-27 11:12  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 86/100 acc 94.0%
+11-27 11:12  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:12  memory normal 42% free, swap 0.5 GB | disk 203 GB | power
+11-27 11:14  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 88/100 acc 94.2%
+11-27 11:14  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:14  memory normal 42% free, swap 0.5 GB | disk 203 GB | power
+11-27 11:16  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 90/100 acc 94.2%
+11-27 11:16  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:16  memory normal 42% free, swap 0.5 GB | disk 203 GB | power
+11-27 11:18  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 93/100 acc 94.2%
+11-27 11:18  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:18  memory normal 42% free, swap 0.5 GB | disk 203 GB | power
+11-27 11:20  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 95/100 acc 94.2%
+11-27 11:20  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:20  memory normal 42% free, swap 0.5 GB | disk 203 GB | power
+11-27 11:22  Imagenette [running] imagenette_round3/mobilenet_v3_large epoch 97/100 acc 94.2%
+11-27 11:22  ImageNet-1K [running] data ready, waiting for Imagenette
+11-27 11:22  memory normal 43% free, swap 0.5 GB | disk 203 GB | power
+11-27 11:24  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:24  ImageNet-1K [running] training, no checkpoint yet
+11-27 11:24  memory normal 76% free, swap 0.5 GB | disk 203 GB | power
+11-27 11:26  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:26  ImageNet-1K [idle, checking again] training, no checkpoint yet
+11-27 11:26  memory normal 79% free, swap 0.5 GB | disk 202 GB | power
+11-27 11:28  ALERT ImageNet-1K had stopped: restarted (1/5)
+11-27 11:28  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:28  ImageNet-1K [restarted] training, no checkpoint yet
+11-27 11:28  memory normal 79% free, swap 0.5 GB | disk 202 GB | power
+11-27 11:30  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:30  ImageNet-1K [idle, checking again] training, no checkpoint yet
+11-27 11:30  memory normal 72% free, swap 0.6 GB | disk 202 GB | power
+11-27 11:32  ALERT ImageNet-1K had stopped: restarted (2/5)
+11-27 11:32  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:32  ImageNet-1K [restarted] training, no checkpoint yet
+11-27 11:32  memory normal 77% free, swap 0.6 GB | disk 202 GB | power
+11-27 11:34  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:34  ImageNet-1K [running] training, no checkpoint yet
+11-27 11:34  memory normal 45% free, swap 0.6 GB | disk 202 GB | power
+11-27 11:35  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:35  ImageNet-1K [running] training, no checkpoint yet
+11-27 11:35  memory normal 40% free, swap 0.6 GB | disk 202 GB | power
+11-27 11:37  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:37  ImageNet-1K [running] training, no checkpoint yet
+11-27 11:37  ALERT memory is warning, 28% free: close Chrome, VS Code and other apps
+11-27 11:37  memory WARNING 28% free, swap 0.8 GB | disk 202 GB | power
+11-27 11:39  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:39  ImageNet-1K [running] training, no checkpoint yet
+11-27 11:39  memory WARNING 25% free, swap 1.8 GB | disk 201 GB | power
+11-27 11:41  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:41  ImageNet-1K [running] training, no checkpoint yet
+11-27 11:41  memory WARNING 26% free, swap 1.8 GB | disk 201 GB | power
+11-27 11:43  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:43  ImageNet-1K [running] epoch 0 step 1000 loss 6.983 sample top1 0.10%
+11-27 11:43  memory normal 33% free, swap 2.9 GB | disk 200 GB | power
+11-27 11:45  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:45  ImageNet-1K [running] epoch 0 step 1000 loss 6.983 sample top1 0.10%
+11-27 11:45  memory normal 28% free, swap 2.8 GB | disk 200 GB | power
+11-27 11:47  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:47  ImageNet-1K [running] epoch 0 step 1000 loss 6.983 sample top1 0.10%
+11-27 11:47  memory normal 35% free, swap 2.7 GB | disk 200 GB | power
+11-27 11:49  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:49  ImageNet-1K [running] epoch 0 step 1000 loss 6.983 sample top1 0.10%
+11-27 11:49  memory normal 51% free, swap 2.5 GB | disk 200 GB | power
+11-27 11:51  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:51  ImageNet-1K [running] epoch 0 step 2000 loss 6.984 sample top1 0.10%
+11-27 11:51  memory normal 46% free, swap 2.5 GB | disk 200 GB | power
+11-27 11:53  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:53  ImageNet-1K [running] epoch 0 step 2000 loss 6.984 sample top1 0.10%
+11-27 11:53  memory normal 50% free, swap 2.5 GB | disk 200 GB | power
+11-27 11:55  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:55  ImageNet-1K [running] epoch 0 step 2000 loss 6.984 sample top1 0.10%
+11-27 11:55  memory normal 50% free, swap 2.5 GB | disk 200 GB | power
+11-27 11:57  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:57  ImageNet-1K [running] epoch 0 step 2000 loss 6.984 sample top1 0.10%
+11-27 11:57  memory normal 50% free, swap 2.5 GB | disk 200 GB | power
+11-27 11:59  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 11:59  ImageNet-1K [running] epoch 0 step 3000 loss 6.983 sample top1 0.10%
+11-27 11:59  memory normal 48% free, swap 2.5 GB | disk 200 GB | power
+11-27 12:01  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:01  ImageNet-1K [running] epoch 0 step 3000 loss 6.983 sample top1 0.10%
+11-27 12:01  memory normal 49% free, swap 2.5 GB | disk 200 GB | power
+11-27 12:03  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:03  ImageNet-1K [running] epoch 0 step 3000 loss 6.983 sample top1 0.10%
+11-27 12:03  memory normal 49% free, swap 2.5 GB | disk 200 GB | power
+11-27 12:05  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:05  ImageNet-1K [running] epoch 0 step 3000 loss 6.983 sample top1 0.10%
+11-27 12:05  memory normal 49% free, swap 2.5 GB | disk 200 GB | power
+11-27 12:07  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:07  ImageNet-1K [running] epoch 0 step 4000 loss 6.982 sample top1 0.08%
+11-27 12:07  memory normal 48% free, swap 2.4 GB | disk 200 GB | power
+11-27 12:09  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:09  ImageNet-1K [running] epoch 0 step 4000 loss 6.982 sample top1 0.08%
+11-27 12:09  memory normal 48% free, swap 2.4 GB | disk 200 GB | power
+11-27 12:11  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:11  ImageNet-1K [running] epoch 0 step 4000 loss 6.982 sample top1 0.08%
+11-27 12:11  memory normal 48% free, swap 2.4 GB | disk 200 GB | power
+11-27 12:13  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:13  ImageNet-1K [running] epoch 0 step 4000 loss 6.982 sample top1 0.08%
+11-27 12:13  memory normal 48% free, swap 2.4 GB | disk 200 GB | power
+11-27 12:15  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:15  ImageNet-1K [running] epoch 0 step 5000 loss 6.980 sample top1 0.08%
+11-27 12:15  memory normal 48% free, swap 2.4 GB | disk 200 GB | power
+11-27 12:17  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:17  ImageNet-1K [running] epoch 0 step 5000 loss 6.980 sample top1 0.08%
+11-27 12:17  memory normal 48% free, swap 2.4 GB | disk 200 GB | power
+11-27 12:19  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:19  ImageNet-1K [running] epoch 0 step 5000 loss 6.980 sample top1 0.08%
+11-27 12:19  memory normal 48% free, swap 2.4 GB | disk 200 GB | power
+11-27 12:21  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:21  ImageNet-1K [running] epoch 0 step 5000 loss 6.980 sample top1 0.08%
+11-27 12:21  memory normal 48% free, swap 2.4 GB | disk 200 GB | power
+11-27 12:23  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:23  ImageNet-1K [running] epoch 0 step 6000 loss 6.978 sample top1 0.10%
+11-27 12:23  memory normal 43% free, swap 2.4 GB | disk 199 GB | power
+11-27 12:25  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:25  ImageNet-1K [running] epoch 0 step 6000 loss 6.978 sample top1 0.10%
+11-27 12:25  memory normal 45% free, swap 2.4 GB | disk 199 GB | power
+11-27 12:27  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:27  ImageNet-1K [running] epoch 0 step 6000 loss 6.978 sample top1 0.10%
+11-27 12:27  memory normal 45% free, swap 2.4 GB | disk 199 GB | power
+11-27 12:29  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:29  ImageNet-1K [running] epoch 0 step 6000 loss 6.978 sample top1 0.10%
+11-27 12:29  memory normal 46% free, swap 2.4 GB | disk 199 GB | power
+11-27 12:31  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:31  ImageNet-1K [running] epoch 0 step 7000 loss 6.976 sample top1 0.14%
+11-27 12:31  memory normal 44% free, swap 2.4 GB | disk 199 GB | power
+11-27 12:33  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:33  ImageNet-1K [running] epoch 0 step 7000 loss 6.976 sample top1 0.14%
+11-27 12:33  memory normal 45% free, swap 2.4 GB | disk 199 GB | power
+11-27 12:35  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:35  ImageNet-1K [running] epoch 0 step 7000 loss 6.976 sample top1 0.14%
+11-27 12:35  memory normal 45% free, swap 2.4 GB | disk 199 GB | power
+11-27 12:37  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:37  ImageNet-1K [running] epoch 0 step 7000 loss 6.976 sample top1 0.14%
+11-27 12:37  memory normal 47% free, swap 2.4 GB | disk 199 GB | power
+11-27 12:39  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:39  ImageNet-1K [running] epoch 0 step 8000 loss 6.973 sample top1 0.24%
+11-27 12:39  memory normal 44% free, swap 2.3 GB | disk 197 GB | power
+11-27 12:41  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:41  ImageNet-1K [running] epoch 0 step 8000 loss 6.973 sample top1 0.24%
+11-27 12:41  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 12:43  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:43  ImageNet-1K [running] epoch 0 step 8000 loss 6.973 sample top1 0.24%
+11-27 12:43  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 12:45  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:45  ImageNet-1K [running] epoch 0 step 8000 loss 6.973 sample top1 0.24%
+11-27 12:45  memory normal 46% free, swap 2.3 GB | disk 196 GB | power
+11-27 12:47  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:47  ImageNet-1K [running] epoch 0 step 8000 loss 6.973 sample top1 0.24%
+11-27 12:47  memory normal 60% free, swap 2.3 GB | disk 196 GB | power
+11-27 12:49  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:49  ImageNet-1K [running] epoch 0 step 9000 loss 6.969 sample top1 0.24%
+11-27 12:49  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 12:51  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:51  ImageNet-1K [running] epoch 0 step 9000 loss 6.969 sample top1 0.24%
+11-27 12:51  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 12:53  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:53  ImageNet-1K [running] epoch 0 step 9000 loss 6.969 sample top1 0.24%
+11-27 12:53  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 12:55  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:55  ImageNet-1K [running] epoch 0 step 9000 loss 6.969 sample top1 0.24%
+11-27 12:55  memory normal 59% free, swap 2.3 GB | disk 196 GB | power
+11-27 12:57  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:57  ImageNet-1K [running] epoch 0 step 10000 loss 6.964 sample top1 0.18%
+11-27 12:57  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 12:59  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 12:59  ImageNet-1K [running] epoch 0 step 10000 loss 6.964 sample top1 0.18%
+11-27 12:59  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 13:01  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:01  ImageNet-1K [running] epoch 0 step 10000 loss 6.964 sample top1 0.18%
+11-27 13:01  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 13:03  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:03  ImageNet-1K [running] epoch 0 step 10000 loss 6.964 sample top1 0.18%
+11-27 13:03  memory normal 61% free, swap 2.3 GB | disk 196 GB | power
+11-27 13:05  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:05  ImageNet-1K [running] epoch 0 step 11000 loss 6.958 sample top1 0.38%
+11-27 13:05  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 13:07  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:07  ImageNet-1K [running] epoch 0 step 11000 loss 6.958 sample top1 0.38%
+11-27 13:07  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 13:09  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:09  ImageNet-1K [running] epoch 0 step 11000 loss 6.958 sample top1 0.38%
+11-27 13:09  memory normal 45% free, swap 2.3 GB | disk 196 GB | power
+11-27 13:11  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:11  ImageNet-1K [running] epoch 0 step 11000 loss 6.958 sample top1 0.38%
+11-27 13:11  memory normal 58% free, swap 2.3 GB | disk 196 GB | power
+11-27 13:13  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:13  ImageNet-1K [running] epoch 0 step 12000 loss 6.952 sample top1 0.40%
+11-27 13:13  memory normal 44% free, swap 2.3 GB | disk 196 GB | power
+11-27 13:15  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:15  ImageNet-1K [running] epoch 0 step 12000 loss 6.952 sample top1 0.40%
+11-27 13:15  memory normal 44% free, swap 2.3 GB | disk 196 GB | power
+11-27 13:17  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:17  ImageNet-1K [running] epoch 0 step 12000 loss 6.952 sample top1 0.40%
+11-27 13:17  memory normal 27% free, swap 2.3 GB | disk 196 GB | power
+11-27 13:19  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:19  ImageNet-1K [running] epoch 0 step 12000 loss 6.952 sample top1 0.40%
+11-27 13:19  memory normal 53% free, swap 3.3 GB | disk 196 GB | power
+11-27 13:21  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:21  ImageNet-1K [running] epoch 0 step 13000 loss 6.946 sample top1 0.64%
+11-27 13:21  memory normal 44% free, swap 3.3 GB | disk 196 GB | power
+11-27 13:23  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:23  ImageNet-1K [running] epoch 0 step 13000 loss 6.946 sample top1 0.64%
+11-27 13:23  memory normal 45% free, swap 3.3 GB | disk 196 GB | power
+11-27 13:25  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:25  ImageNet-1K [running] epoch 0 step 13000 loss 6.946 sample top1 0.64%
+11-27 13:25  memory normal 45% free, swap 3.3 GB | disk 196 GB | power
+11-27 13:27  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:27  ImageNet-1K [running] epoch 0 step 13000 loss 6.946 sample top1 0.64%
+11-27 13:27  memory normal 81% free, swap 3.3 GB | disk 196 GB | power
+11-27 13:29  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:29  ImageNet-1K [running] epoch 0 step 14000 loss 6.939 sample top1 0.80%
+11-27 13:29  memory normal 49% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:31  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:31  ImageNet-1K [running] epoch 0 step 14000 loss 6.939 sample top1 0.80%
+11-27 13:31  memory normal 50% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:33  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:33  ImageNet-1K [running] epoch 0 step 14000 loss 6.939 sample top1 0.80%
+11-27 13:33  memory normal 50% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:35  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:35  ImageNet-1K [running] epoch 0 step 14000 loss 6.939 sample top1 0.80%
+11-27 13:35  memory normal 64% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:37  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:37  ImageNet-1K [running] epoch 0 step 15000 loss 6.933 sample top1 0.80%
+11-27 13:37  memory normal 49% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:39  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:39  ImageNet-1K [running] epoch 0 step 15000 loss 6.933 sample top1 0.80%
+11-27 13:39  memory normal 49% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:41  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:41  ImageNet-1K [running] epoch 0 step 15000 loss 6.933 sample top1 0.80%
+11-27 13:41  memory normal 49% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:43  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:43  ImageNet-1K [running] epoch 0 step 15000 loss 6.933 sample top1 0.80%
+11-27 13:43  memory normal 60% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:45  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:45  ImageNet-1K [running] epoch 0 step 16000 loss 6.927 sample top1 0.86%
+11-27 13:45  memory normal 49% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:47  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:47  ImageNet-1K [running] epoch 0 step 16000 loss 6.927 sample top1 0.86%
+11-27 13:47  memory normal 49% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:49  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:49  ImageNet-1K [running] epoch 0 step 16000 loss 6.927 sample top1 0.86%
+11-27 13:49  memory normal 49% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:51  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:51  ImageNet-1K [running] epoch 0 step 16000 loss 6.927 sample top1 0.86%
+11-27 13:51  memory normal 46% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:53  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:53  ImageNet-1K [running] epoch 0 step 17000 loss 6.920 sample top1 0.84%
+11-27 13:53  memory normal 49% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:55  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:55  ImageNet-1K [running] epoch 0 step 17000 loss 6.920 sample top1 0.84%
+11-27 13:55  memory normal 49% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:57  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:57  ImageNet-1K [running] epoch 0 step 17000 loss 6.920 sample top1 0.84%
+11-27 13:57  memory normal 49% free, swap 3.2 GB | disk 196 GB | power
+11-27 13:59  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 13:59  ImageNet-1K [running] epoch 0 step 17000 loss 6.920 sample top1 0.84%
+11-27 13:59  memory normal 40% free, swap 3.2 GB | disk 196 GB | power
+11-27 14:01  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:01  ImageNet-1K [running] epoch 0 step 18000 loss 6.914 sample top1 1.04%
+11-27 14:01  memory normal 48% free, swap 3.1 GB | disk 196 GB | power
+11-27 14:03  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:03  ImageNet-1K [running] epoch 0 step 18000 loss 6.914 sample top1 1.04%
+11-27 14:03  memory normal 48% free, swap 3.1 GB | disk 196 GB | power
+11-27 14:05  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:05  ImageNet-1K [running] epoch 0 step 18000 loss 6.914 sample top1 1.04%
+11-27 14:05  memory normal 48% free, swap 3.1 GB | disk 196 GB | power
+11-27 14:07  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:07  ImageNet-1K [running] epoch 0 step 18000 loss 6.914 sample top1 1.04%
+11-27 14:07  memory normal 40% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:09  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:09  ImageNet-1K [running] epoch 0 step 19000 loss 6.907 sample top1 1.10%
+11-27 14:09  memory normal 46% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:11  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:11  ImageNet-1K [running] epoch 0 step 19000 loss 6.907 sample top1 1.10%
+11-27 14:11  memory normal 46% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:13  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:13  ImageNet-1K [running] epoch 0 step 19000 loss 6.907 sample top1 1.10%
+11-27 14:13  memory normal 46% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:15  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:15  ImageNet-1K [running] epoch 0 step 19000 loss 6.907 sample top1 1.10%
+11-27 14:15  memory normal 53% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:17  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:17  ImageNet-1K [running] epoch 0 step 20000 loss 6.901 sample top1 1.88%
+11-27 14:17  memory normal 60% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:19  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:19  ImageNet-1K [running] epoch 0 step 20000 loss 6.901 sample top1 1.88%
+11-27 14:19  memory normal 45% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:21  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:21  ImageNet-1K [running] epoch 0 step 20000 loss 6.901 sample top1 1.88%
+11-27 14:21  memory normal 45% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:23  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:23  ImageNet-1K [running] epoch 0 step 20000 loss 6.901 sample top1 1.88%
+11-27 14:23  memory normal 45% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:25  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:25  ImageNet-1K [running] epoch 0 step 20000 loss 6.901 sample top1 1.88%
+11-27 14:25  memory normal 45% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:27  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:27  ImageNet-1K [running] epoch 1 step 1000 loss 6.763 sample top1 1.52%
+11-27 14:27  memory normal 44% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:29  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:29  ImageNet-1K [running] epoch 1 step 1000 loss 6.763 sample top1 1.52%
+11-27 14:29  memory normal 44% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:31  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:31  ImageNet-1K [running] epoch 1 step 1000 loss 6.763 sample top1 1.52%
+11-27 14:31  memory normal 45% free, swap 3.0 GB | disk 196 GB | power
+11-27 14:33  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:33  ImageNet-1K [running] epoch 1 step 1000 loss 6.763 sample top1 1.52%
+11-27 14:33  memory normal 45% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:35  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:35  ImageNet-1K [running] epoch 1 step 2000 loss 6.753 sample top1 2.00%
+11-27 14:35  memory normal 45% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:37  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:37  ImageNet-1K [running] epoch 1 step 2000 loss 6.753 sample top1 2.00%
+11-27 14:37  memory normal 45% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:39  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:39  ImageNet-1K [running] epoch 1 step 2000 loss 6.753 sample top1 2.00%
+11-27 14:39  memory normal 45% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:41  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:41  ImageNet-1K [running] epoch 1 step 2000 loss 6.753 sample top1 2.00%
+11-27 14:41  memory normal 45% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:43  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:43  ImageNet-1K [running] epoch 1 step 3000 loss 6.747 sample top1 1.92%
+11-27 14:43  memory normal 44% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:45  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:45  ImageNet-1K [running] epoch 1 step 3000 loss 6.747 sample top1 1.92%
+11-27 14:45  memory normal 44% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:47  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:47  ImageNet-1K [running] epoch 1 step 3000 loss 6.747 sample top1 1.92%
+11-27 14:47  memory normal 43% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:49  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:49  ImageNet-1K [running] epoch 1 step 3000 loss 6.747 sample top1 1.92%
+11-27 14:49  memory normal 44% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:51  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:51  ImageNet-1K [running] epoch 1 step 4000 loss 6.740 sample top1 2.00%
+11-27 14:51  memory normal 43% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:53  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:53  ImageNet-1K [running] epoch 1 step 4000 loss 6.740 sample top1 2.00%
+11-27 14:53  memory normal 43% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:55  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:55  ImageNet-1K [running] epoch 1 step 4000 loss 6.740 sample top1 2.00%
+11-27 14:55  memory normal 43% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:57  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:57  ImageNet-1K [running] epoch 1 step 4000 loss 6.740 sample top1 2.00%
+11-27 14:57  memory normal 43% free, swap 2.9 GB | disk 196 GB | power
+11-27 14:59  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 14:59  ImageNet-1K [running] epoch 1 step 5000 loss 6.734 sample top1 2.08%
+11-27 14:59  memory normal 43% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:01  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:01  ImageNet-1K [running] epoch 1 step 5000 loss 6.734 sample top1 2.08%
+11-27 15:01  memory normal 43% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:03  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:03  ImageNet-1K [running] epoch 1 step 5000 loss 6.734 sample top1 2.08%
+11-27 15:03  memory normal 43% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:05  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:05  ImageNet-1K [running] epoch 1 step 5000 loss 6.734 sample top1 2.08%
+11-27 15:05  memory normal 43% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:07  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:07  ImageNet-1K [running] epoch 1 step 6000 loss 6.728 sample top1 2.38%
+11-27 15:07  memory normal 42% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:09  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:09  ImageNet-1K [running] epoch 1 step 6000 loss 6.728 sample top1 2.38%
+11-27 15:09  memory normal 42% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:11  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:11  ImageNet-1K [running] epoch 1 step 6000 loss 6.728 sample top1 2.38%
+11-27 15:11  memory normal 42% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:13  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:13  ImageNet-1K [running] epoch 1 step 6000 loss 6.728 sample top1 2.38%
+11-27 15:13  memory normal 42% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:15  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:15  ImageNet-1K [running] epoch 1 step 7000 loss 6.722 sample top1 2.30%
+11-27 15:15  memory normal 42% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:17  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:17  ImageNet-1K [running] epoch 1 step 7000 loss 6.722 sample top1 2.30%
+11-27 15:17  memory normal 42% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:19  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:19  ImageNet-1K [running] epoch 1 step 7000 loss 6.722 sample top1 2.30%
+11-27 15:19  memory normal 42% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:21  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:21  ImageNet-1K [running] epoch 1 step 7000 loss 6.722 sample top1 2.30%
+11-27 15:21  memory normal 42% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:23  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:23  ImageNet-1K [running] epoch 1 step 8000 loss 6.716 sample top1 2.62%
+11-27 15:23  memory normal 41% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:25  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:25  ImageNet-1K [running] epoch 1 step 8000 loss 6.716 sample top1 2.62%
+11-27 15:25  memory normal 41% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:27  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:27  ImageNet-1K [running] epoch 1 step 8000 loss 6.716 sample top1 2.62%
+11-27 15:27  memory normal 42% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:29  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:29  ImageNet-1K [running] epoch 1 step 8000 loss 6.716 sample top1 2.62%
+11-27 15:29  memory normal 42% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:31  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:31  ImageNet-1K [running] epoch 1 step 9000 loss 6.711 sample top1 2.90%
+11-27 15:31  memory normal 41% free, swap 2.9 GB | disk 196 GB | power
+11-27 15:33  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:33  ImageNet-1K [running] epoch 1 step 9000 loss 6.711 sample top1 2.90%
+11-27 15:33  memory normal 41% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:35  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:35  ImageNet-1K [running] epoch 1 step 9000 loss 6.711 sample top1 2.90%
+11-27 15:35  memory normal 41% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:37  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:37  ImageNet-1K [running] epoch 1 step 9000 loss 6.711 sample top1 2.90%
+11-27 15:37  memory normal 42% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:39  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:39  ImageNet-1K [running] epoch 1 step 10000 loss 6.705 sample top1 2.78%
+11-27 15:39  memory normal 41% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:41  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:41  ImageNet-1K [running] epoch 1 step 10000 loss 6.705 sample top1 2.78%
+11-27 15:41  memory normal 41% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:43  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:43  ImageNet-1K [running] epoch 1 step 10000 loss 6.705 sample top1 2.78%
+11-27 15:43  memory normal 40% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:45  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:45  ImageNet-1K [running] epoch 1 step 10000 loss 6.705 sample top1 2.78%
+11-27 15:45  memory normal 40% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:47  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:47  ImageNet-1K [running] epoch 1 step 11000 loss 6.700 sample top1 3.20%
+11-27 15:47  memory normal 40% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:49  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:49  ImageNet-1K [running] epoch 1 step 11000 loss 6.700 sample top1 3.20%
+11-27 15:49  memory normal 40% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:51  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:51  ImageNet-1K [running] epoch 1 step 11000 loss 6.700 sample top1 3.20%
+11-27 15:51  memory normal 40% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:53  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:53  ImageNet-1K [running] epoch 1 step 11000 loss 6.700 sample top1 3.20%
+11-27 15:53  memory normal 40% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:55  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:55  ImageNet-1K [running] epoch 1 step 12000 loss 6.694 sample top1 3.42%
+11-27 15:55  memory normal 39% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:57  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:57  ImageNet-1K [running] epoch 1 step 12000 loss 6.694 sample top1 3.42%
+11-27 15:57  memory normal 39% free, swap 2.8 GB | disk 196 GB | power
+11-27 15:59  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 15:59  ImageNet-1K [running] epoch 1 step 12000 loss 6.694 sample top1 3.42%
+11-27 15:59  memory normal 39% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:01  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:01  ImageNet-1K [running] epoch 1 step 12000 loss 6.694 sample top1 3.42%
+11-27 16:01  memory normal 39% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:03  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:03  ImageNet-1K [running] epoch 1 step 13000 loss 6.689 sample top1 3.60%
+11-27 16:03  memory normal 39% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:05  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:05  ImageNet-1K [running] epoch 1 step 13000 loss 6.689 sample top1 3.60%
+11-27 16:05  memory normal 40% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:07  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:07  ImageNet-1K [running] epoch 1 step 13000 loss 6.689 sample top1 3.60%
+11-27 16:07  memory normal 40% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:09  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:09  ImageNet-1K [running] epoch 1 step 13000 loss 6.689 sample top1 3.60%
+11-27 16:09  memory normal 40% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:11  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:11  ImageNet-1K [running] epoch 1 step 14000 loss 6.684 sample top1 3.88%
+11-27 16:11  memory normal 39% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:13  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:13  ImageNet-1K [running] epoch 1 step 14000 loss 6.684 sample top1 3.88%
+11-27 16:13  memory normal 39% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:15  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:15  ImageNet-1K [running] epoch 1 step 14000 loss 6.684 sample top1 3.88%
+11-27 16:15  memory normal 39% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:17  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:17  ImageNet-1K [running] epoch 1 step 14000 loss 6.684 sample top1 3.88%
+11-27 16:17  memory normal 39% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:19  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:19  ImageNet-1K [running] epoch 1 step 15000 loss 6.678 sample top1 4.06%
+11-27 16:19  memory normal 38% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:21  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:21  ImageNet-1K [running] epoch 1 step 15000 loss 6.678 sample top1 4.06%
+11-27 16:21  memory normal 38% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:23  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:23  ImageNet-1K [running] epoch 1 step 15000 loss 6.678 sample top1 4.06%
+11-27 16:23  memory normal 38% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:25  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:25  ImageNet-1K [running] epoch 1 step 15000 loss 6.678 sample top1 4.06%
+11-27 16:25  memory normal 38% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:27  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:27  ImageNet-1K [running] epoch 1 step 16000 loss 6.672 sample top1 3.72%
+11-27 16:27  memory normal 38% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:29  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:29  ImageNet-1K [running] epoch 1 step 16000 loss 6.672 sample top1 3.72%
+11-27 16:29  memory normal 38% free, swap 2.8 GB | disk 196 GB | power
+11-27 16:31  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:31  ImageNet-1K [running] epoch 1 step 16000 loss 6.672 sample top1 3.72%
+11-27 16:31  memory normal 37% free, swap 2.0 GB | disk 197 GB | power
+11-27 16:33  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:33  ImageNet-1K [running] epoch 1 step 16000 loss 6.672 sample top1 3.72%
+11-27 16:33  memory normal 37% free, swap 2.0 GB | disk 197 GB | power
+11-27 16:35  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:35  ImageNet-1K [running] epoch 1 step 17000 loss 6.667 sample top1 4.24%
+11-27 16:35  memory normal 36% free, swap 2.1 GB | disk 197 GB | power
+11-27 16:37  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:37  ImageNet-1K [running] epoch 1 step 17000 loss 6.667 sample top1 4.24%
+11-27 16:37  memory normal 37% free, swap 2.1 GB | disk 197 GB | power
+11-27 16:39  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:39  ImageNet-1K [running] epoch 1 step 17000 loss 6.667 sample top1 4.24%
+11-27 16:39  memory normal 37% free, swap 2.1 GB | disk 197 GB | power
+11-27 16:41  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:41  ImageNet-1K [running] epoch 1 step 17000 loss 6.667 sample top1 4.24%
+11-27 16:41  memory normal 31% free, swap 2.0 GB | disk 197 GB | power
+11-27 16:43  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:43  ImageNet-1K [running] epoch 1 step 18000 loss 6.662 sample top1 4.42%
+11-27 16:43  memory normal 41% free, swap 2.7 GB | disk 197 GB | power
+11-27 16:45  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:45  ImageNet-1K [running] epoch 1 step 18000 loss 6.662 sample top1 4.42%
+11-27 16:45  memory normal 41% free, swap 2.7 GB | disk 197 GB | power
+11-27 16:47  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:47  ImageNet-1K [running] epoch 1 step 18000 loss 6.662 sample top1 4.42%
+11-27 16:47  memory normal 39% free, swap 2.6 GB | disk 197 GB | power
+11-27 16:49  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:49  ImageNet-1K [running] epoch 1 step 18000 loss 6.662 sample top1 4.42%
+11-27 16:49  memory normal 40% free, swap 2.6 GB | disk 197 GB | power
+11-27 16:51  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:51  ImageNet-1K [running] epoch 1 step 19000 loss 6.656 sample top1 4.48%
+11-27 16:51  memory normal 39% free, swap 2.6 GB | disk 197 GB | power
+11-27 16:53  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:53  ImageNet-1K [running] epoch 1 step 19000 loss 6.656 sample top1 4.48%
+11-27 16:53  memory normal 40% free, swap 2.6 GB | disk 197 GB | power
+11-27 16:55  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:55  ImageNet-1K [running] epoch 1 step 19000 loss 6.656 sample top1 4.48%
+11-27 16:55  memory normal 40% free, swap 2.6 GB | disk 197 GB | power
+11-27 16:57  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:57  ImageNet-1K [running] epoch 1 step 19000 loss 6.656 sample top1 4.48%
+11-27 16:57  memory normal 40% free, swap 2.6 GB | disk 197 GB | power
+11-27 16:59  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 16:59  ImageNet-1K [running] epoch 1 step 20000 loss 6.651 sample top1 4.98%
+11-27 16:59  memory normal 56% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:01  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:01  ImageNet-1K [running] epoch 1 step 20000 loss 6.651 sample top1 4.98%
+11-27 17:01  memory normal 39% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:03  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:03  ImageNet-1K [running] epoch 1 step 20000 loss 6.651 sample top1 4.98%
+11-27 17:03  memory normal 40% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:05  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:05  ImageNet-1K [running] epoch 1 step 20000 loss 6.651 sample top1 4.98%
+11-27 17:05  memory normal 40% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:07  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:07  ImageNet-1K [running] epoch 1 step 20000 loss 6.651 sample top1 4.98%
+11-27 17:07  memory normal 40% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:09  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:09  ImageNet-1K [running] epoch 2 step 1000 loss 6.542 sample top1 5.22%
+11-27 17:09  memory normal 38% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:11  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:11  ImageNet-1K [running] epoch 2 step 1000 loss 6.542 sample top1 5.22%
+11-27 17:11  memory normal 39% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:13  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:13  ImageNet-1K [running] epoch 2 step 1000 loss 6.542 sample top1 5.22%
+11-27 17:13  memory normal 39% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:15  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:15  ImageNet-1K [running] epoch 2 step 1000 loss 6.542 sample top1 5.22%
+11-27 17:15  memory normal 39% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:17  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:17  ImageNet-1K [running] epoch 2 step 1000 loss 6.542 sample top1 5.22%
+11-27 17:17  memory normal 56% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:19  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:19  ImageNet-1K [running] epoch 2 step 2000 loss 6.531 sample top1 5.58%
+11-27 17:19  memory normal 38% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:21  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:21  ImageNet-1K [running] epoch 2 step 2000 loss 6.531 sample top1 5.58%
+11-27 17:21  memory normal 38% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:23  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:23  ImageNet-1K [running] epoch 2 step 2000 loss 6.531 sample top1 5.58%
+11-27 17:23  memory normal 38% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:25  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:25  ImageNet-1K [running] epoch 2 step 2000 loss 6.531 sample top1 5.58%
+11-27 17:25  memory normal 55% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:27  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:27  ImageNet-1K [running] epoch 2 step 3000 loss 6.525 sample top1 5.86%
+11-27 17:27  memory normal 38% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:29  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:29  ImageNet-1K [running] epoch 2 step 3000 loss 6.525 sample top1 5.86%
+11-27 17:29  memory normal 38% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:31  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:31  ImageNet-1K [running] epoch 2 step 3000 loss 6.525 sample top1 5.86%
+11-27 17:31  memory normal 39% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:33  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:33  ImageNet-1K [running] epoch 2 step 3000 loss 6.525 sample top1 5.86%
+11-27 17:33  memory normal 54% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:35  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:35  ImageNet-1K [running] epoch 2 step 4000 loss 6.522 sample top1 5.66%
+11-27 17:35  memory normal 37% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:37  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:37  ImageNet-1K [running] epoch 2 step 4000 loss 6.522 sample top1 5.66%
+11-27 17:37  memory normal 38% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:39  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:39  ImageNet-1K [running] epoch 2 step 4000 loss 6.522 sample top1 5.66%
+11-27 17:39  memory normal 38% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:41  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:41  ImageNet-1K [running] epoch 2 step 4000 loss 6.522 sample top1 5.66%
+11-27 17:41  memory normal 55% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:43  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:43  ImageNet-1K [running] epoch 2 step 5000 loss 6.515 sample top1 5.88%
+11-27 17:43  memory normal 37% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:45  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:45  ImageNet-1K [running] epoch 2 step 5000 loss 6.515 sample top1 5.88%
+11-27 17:45  memory normal 37% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:47  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:47  ImageNet-1K [running] epoch 2 step 5000 loss 6.515 sample top1 5.88%
+11-27 17:47  memory normal 38% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:49  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:49  ImageNet-1K [running] epoch 2 step 5000 loss 6.515 sample top1 5.88%
+11-27 17:49  memory normal 54% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:51  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:51  ImageNet-1K [running] epoch 2 step 6000 loss 6.509 sample top1 6.56%
+11-27 17:51  memory normal 37% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:53  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:53  ImageNet-1K [running] epoch 2 step 6000 loss 6.509 sample top1 6.56%
+11-27 17:53  memory normal 37% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:55  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:55  ImageNet-1K [running] epoch 2 step 6000 loss 6.509 sample top1 6.56%
+11-27 17:55  memory normal 37% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:57  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:57  ImageNet-1K [running] epoch 2 step 6000 loss 6.509 sample top1 6.56%
+11-27 17:57  ALERT memory is warning, 33% free: close Chrome, VS Code and other apps
+11-27 17:57  memory WARNING 33% free, swap 2.6 GB | disk 197 GB | power
+11-27 17:59  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 17:59  ImageNet-1K [running] epoch 2 step 7000 loss 6.503 sample top1 6.48%
+11-27 17:59  memory normal 36% free, swap 2.6 GB | disk 197 GB | power
+11-27 18:01  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:01  ImageNet-1K [running] epoch 2 step 7000 loss 6.503 sample top1 6.48%
+11-27 18:01  memory normal 36% free, swap 2.6 GB | disk 197 GB | power
+11-27 18:03  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:03  ImageNet-1K [running] epoch 2 step 7000 loss 6.503 sample top1 6.48%
+11-27 18:03  memory normal 36% free, swap 2.6 GB | disk 197 GB | power
+11-27 18:05  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:05  ImageNet-1K [running] epoch 2 step 7000 loss 6.503 sample top1 6.48%
+11-27 18:05  memory WARNING 32% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:07  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:07  ImageNet-1K [running] epoch 2 step 8000 loss 6.498 sample top1 6.72%
+11-27 18:07  memory normal 36% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:09  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:09  ImageNet-1K [running] epoch 2 step 8000 loss 6.498 sample top1 6.72%
+11-27 18:09  memory normal 37% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:11  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:11  ImageNet-1K [running] epoch 2 step 8000 loss 6.498 sample top1 6.72%
+11-27 18:11  memory normal 37% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:13  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:13  ImageNet-1K [running] epoch 2 step 8000 loss 6.498 sample top1 6.72%
+11-27 18:13  memory WARNING 30% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:15  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:15  ImageNet-1K [running] epoch 2 step 9000 loss 6.493 sample top1 6.70%
+11-27 18:15  memory normal 36% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:17  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:17  ImageNet-1K [running] epoch 2 step 9000 loss 6.493 sample top1 6.70%
+11-27 18:17  memory normal 36% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:19  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:19  ImageNet-1K [running] epoch 2 step 9000 loss 6.493 sample top1 6.70%
+11-27 18:19  memory normal 37% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:21  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:21  ImageNet-1K [running] epoch 2 step 9000 loss 6.493 sample top1 6.70%
+11-27 18:21  memory WARNING 29% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:23  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:23  ImageNet-1K [running] epoch 2 step 10000 loss 6.487 sample top1 7.46%
+11-27 18:23  memory normal 36% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:25  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:25  ImageNet-1K [running] epoch 2 step 10000 loss 6.487 sample top1 7.46%
+11-27 18:25  memory normal 36% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:27  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:27  ImageNet-1K [running] epoch 2 step 10000 loss 6.487 sample top1 7.46%
+11-27 18:27  memory normal 36% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:29  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:29  ImageNet-1K [running] epoch 2 step 10000 loss 6.487 sample top1 7.46%
+11-27 18:29  memory normal 68% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:31  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:31  ImageNet-1K [running] epoch 2 step 11000 loss 6.481 sample top1 7.32%
+11-27 18:31  memory normal 35% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:33  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:33  ImageNet-1K [running] epoch 2 step 11000 loss 6.481 sample top1 7.32%
+11-27 18:33  memory normal 36% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:35  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:35  ImageNet-1K [running] epoch 2 step 11000 loss 6.481 sample top1 7.32%
+11-27 18:35  memory normal 36% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:37  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:37  ImageNet-1K [running] epoch 2 step 11000 loss 6.481 sample top1 7.32%
+11-27 18:37  memory normal 67% free, swap 2.7 GB | disk 197 GB | power
+11-27 18:39  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:39  ImageNet-1K [running] epoch 2 step 12000 loss 6.475 sample top1 8.04%
+11-27 18:39  memory normal 36% free, swap 2.8 GB | disk 196 GB | power
+11-27 18:41  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:41  ImageNet-1K [running] epoch 2 step 12000 loss 6.475 sample top1 8.04%
+11-27 18:41  memory normal 36% free, swap 2.8 GB | disk 196 GB | power
+11-27 18:43  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:43  ImageNet-1K [running] epoch 2 step 12000 loss 6.475 sample top1 8.04%
+11-27 18:43  memory normal 36% free, swap 2.8 GB | disk 196 GB | power
+11-27 18:45  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:45  ImageNet-1K [running] epoch 2 step 12000 loss 6.475 sample top1 8.04%
+11-27 18:45  memory normal 36% free, swap 2.8 GB | disk 196 GB | power
+11-27 18:47  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:47  ImageNet-1K [running] epoch 2 step 13000 loss 6.469 sample top1 7.94%
+11-27 18:47  memory normal 36% free, swap 3.0 GB | disk 196 GB | power
+11-27 18:49  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:49  ImageNet-1K [running] epoch 2 step 13000 loss 6.469 sample top1 7.94%
+11-27 18:49  memory normal 37% free, swap 3.0 GB | disk 196 GB | power
+11-27 18:51  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:51  ImageNet-1K [running] epoch 2 step 13000 loss 6.469 sample top1 7.94%
+11-27 18:51  memory normal 37% free, swap 3.0 GB | disk 196 GB | power
+11-27 18:53  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:53  ImageNet-1K [running] epoch 2 step 13000 loss 6.469 sample top1 7.94%
+11-27 18:53  memory normal 37% free, swap 3.0 GB | disk 196 GB | power
+11-27 18:55  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:55  ImageNet-1K [running] epoch 2 step 14000 loss 6.463 sample top1 8.68%
+11-27 18:55  memory normal 36% free, swap 3.1 GB | disk 196 GB | power
+11-27 18:57  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:57  ImageNet-1K [running] epoch 2 step 14000 loss 6.463 sample top1 8.68%
+11-27 18:57  memory normal 37% free, swap 3.1 GB | disk 196 GB | power
+11-27 18:59  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 18:59  ImageNet-1K [running] epoch 2 step 14000 loss 6.463 sample top1 8.68%
+11-27 18:59  memory normal 37% free, swap 3.1 GB | disk 196 GB | power
+11-27 19:01  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:01  ImageNet-1K [running] epoch 2 step 14000 loss 6.463 sample top1 8.68%
+11-27 19:01  memory normal 37% free, swap 3.1 GB | disk 196 GB | power
+11-27 19:03  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:03  ImageNet-1K [running] epoch 2 step 15000 loss 6.457 sample top1 8.96%
+11-27 19:03  memory normal 36% free, swap 3.1 GB | disk 196 GB | power
+11-27 19:05  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:05  ImageNet-1K [running] epoch 2 step 15000 loss 6.457 sample top1 8.96%
+11-27 19:05  memory normal 36% free, swap 3.1 GB | disk 196 GB | power
+11-27 19:07  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:07  ImageNet-1K [running] epoch 2 step 15000 loss 6.457 sample top1 8.96%
+11-27 19:07  memory normal 36% free, swap 3.1 GB | disk 196 GB | power
+11-27 19:09  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:09  ImageNet-1K [running] epoch 2 step 15000 loss 6.457 sample top1 8.96%
+11-27 19:09  memory normal 30% free, swap 3.1 GB | disk 196 GB | power
+11-27 19:11  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:11  ImageNet-1K [running] epoch 2 step 16000 loss 6.450 sample top1 9.32%
+11-27 19:11  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:13  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:13  ImageNet-1K [running] epoch 2 step 16000 loss 6.450 sample top1 9.32%
+11-27 19:13  memory normal 42% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:15  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:15  ImageNet-1K [running] epoch 2 step 16000 loss 6.450 sample top1 9.32%
+11-27 19:15  memory normal 42% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:17  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:17  ImageNet-1K [running] epoch 2 step 16000 loss 6.450 sample top1 9.32%
+11-27 19:17  memory normal 42% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:19  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:19  ImageNet-1K [running] epoch 2 step 17000 loss 6.444 sample top1 9.94%
+11-27 19:19  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:21  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:21  ImageNet-1K [running] epoch 2 step 17000 loss 6.444 sample top1 9.94%
+11-27 19:21  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:23  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:23  ImageNet-1K [running] epoch 2 step 17000 loss 6.444 sample top1 9.94%
+11-27 19:23  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:25  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:25  ImageNet-1K [running] epoch 2 step 17000 loss 6.444 sample top1 9.94%
+11-27 19:25  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:27  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:27  ImageNet-1K [running] epoch 2 step 18000 loss 6.438 sample top1 10.06%
+11-27 19:27  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:29  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:29  ImageNet-1K [running] epoch 2 step 18000 loss 6.438 sample top1 10.06%
+11-27 19:29  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:31  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:31  ImageNet-1K [running] epoch 2 step 18000 loss 6.438 sample top1 10.06%
+11-27 19:31  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:33  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:33  ImageNet-1K [running] epoch 2 step 18000 loss 6.438 sample top1 10.06%
+11-27 19:33  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:35  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:35  ImageNet-1K [running] epoch 2 step 19000 loss 6.432 sample top1 10.54%
+11-27 19:35  memory normal 40% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:37  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:37  ImageNet-1K [running] epoch 2 step 19000 loss 6.432 sample top1 10.54%
+11-27 19:37  memory normal 40% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:39  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:39  ImageNet-1K [running] epoch 2 step 19000 loss 6.432 sample top1 10.54%
+11-27 19:39  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:41  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:41  ImageNet-1K [running] epoch 2 step 19000 loss 6.432 sample top1 10.54%
+11-27 19:41  memory normal 41% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:43  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:43  ImageNet-1K [running] epoch 2 step 20000 loss 6.425 sample top1 10.66%
+11-27 19:43  memory normal 54% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:45  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:45  ImageNet-1K [running] epoch 2 step 20000 loss 6.425 sample top1 10.66%
+11-27 19:45  memory normal 40% free, swap 4.0 GB | disk 195 GB | power
+11-27 19:47  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:47  ImageNet-1K [running] epoch 2 step 20000 loss 6.425 sample top1 10.66%
+11-27 19:47  memory normal 40% free, swap 3.9 GB | disk 195 GB | power
+11-27 19:49  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:49  ImageNet-1K [running] epoch 2 step 20000 loss 6.425 sample top1 10.66%
+11-27 19:49  memory normal 40% free, swap 3.9 GB | disk 195 GB | power
+11-27 19:51  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:51  ImageNet-1K [running] epoch 2 step 20000 loss 6.425 sample top1 10.66%
+11-27 19:51  memory normal 40% free, swap 3.9 GB | disk 195 GB | power
+11-27 19:53  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:53  ImageNet-1K [running] epoch 3 step 1000 loss 6.278 sample top1 10.68%
+11-27 19:53  memory normal 38% free, swap 3.9 GB | disk 195 GB | power
+11-27 19:55  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:55  ImageNet-1K [running] epoch 3 step 1000 loss 6.278 sample top1 10.68%
+11-27 19:55  memory normal 36% free, swap 3.9 GB | disk 195 GB | power
+11-27 19:57  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:57  ImageNet-1K [running] epoch 3 step 1000 loss 6.278 sample top1 10.68%
+11-27 19:57  memory normal 36% free, swap 3.9 GB | disk 195 GB | power
+11-27 19:59  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 19:59  ImageNet-1K [running] epoch 3 step 1000 loss 6.278 sample top1 10.68%
+11-27 19:59  memory normal 36% free, swap 3.9 GB | disk 195 GB | power
+11-27 20:01  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:01  ImageNet-1K [running] epoch 3 step 2000 loss 6.286 sample top1 10.80%
+11-27 20:01  memory normal 35% free, swap 3.9 GB | disk 195 GB | power
+11-27 20:03  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:03  ImageNet-1K [running] epoch 3 step 2000 loss 6.286 sample top1 10.80%
+11-27 20:03  ALERT memory is warning, 27% free: close Chrome, VS Code and other apps
+11-27 20:03  memory WARNING 27% free, swap 5.3 GB | disk 194 GB | power
+11-27 20:05  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:05  ImageNet-1K [running] epoch 3 step 2000 loss 6.286 sample top1 10.80%
+11-27 20:05  memory WARNING 28% free, swap 5.3 GB | disk 194 GB | power
+11-27 20:07  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:07  ImageNet-1K [running] epoch 3 step 2000 loss 6.286 sample top1 10.80%
+11-27 20:07  memory WARNING 20% free, swap 5.9 GB | disk 193 GB | power
+11-27 20:09  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:09  ImageNet-1K [running] epoch 3 step 2000 loss 6.286 sample top1 10.80%
+11-27 20:09  memory WARNING 40% free, swap 6.8 GB | disk 192 GB | power
+11-27 20:11  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:11  ImageNet-1K [running] epoch 3 step 3000 loss 6.279 sample top1 11.52%
+11-27 20:11  memory normal 29% free, swap 6.7 GB | disk 192 GB | power
+11-27 20:13  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:13  ImageNet-1K [running] epoch 3 step 3000 loss 6.279 sample top1 11.52%
+11-27 20:13  memory WARNING 27% free, swap 6.6 GB | disk 192 GB | power
+11-27 20:15  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:15  ImageNet-1K [running] epoch 3 step 3000 loss 6.279 sample top1 11.52%
+11-27 20:15  memory WARNING 28% free, swap 6.6 GB | disk 192 GB | power
+11-27 20:17  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:17  ImageNet-1K [running] epoch 3 step 3000 loss 6.279 sample top1 11.52%
+11-27 20:17  memory WARNING 21% free, swap 6.5 GB | disk 192 GB | power
+11-27 20:19  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:19  ImageNet-1K [running] epoch 3 step 4000 loss 6.272 sample top1 11.82%
+11-27 20:19  memory normal 32% free, swap 7.2 GB | disk 192 GB | power
+11-27 20:21  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:21  ImageNet-1K [running] epoch 3 step 4000 loss 6.272 sample top1 11.82%
+11-27 20:21  memory normal 30% free, swap 7.2 GB | disk 192 GB | power
+11-27 20:23  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:23  ImageNet-1K [running] epoch 3 step 4000 loss 6.272 sample top1 11.82%
+11-27 20:23  memory normal 33% free, swap 7.1 GB | disk 192 GB | power
+11-27 20:25  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:25  ImageNet-1K [running] epoch 3 step 4000 loss 6.272 sample top1 11.82%
+11-27 20:25  memory normal 33% free, swap 7.1 GB | disk 192 GB | power
+11-27 20:27  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:27  ImageNet-1K [running] epoch 3 step 5000 loss 6.265 sample top1 12.02%
+11-27 20:27  memory normal 34% free, swap 7.6 GB | disk 192 GB | power
+11-27 20:29  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:29  ImageNet-1K [running] epoch 3 step 5000 loss 6.265 sample top1 12.02%
+11-27 20:29  memory WARNING 25% free, swap 7.5 GB | disk 192 GB | power
+11-27 20:31  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:31  ImageNet-1K [running] epoch 3 step 5000 loss 6.265 sample top1 12.02%
+11-27 20:31  memory WARNING 27% free, swap 8.2 GB | disk 191 GB | power
+11-27 20:33  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:33  ImageNet-1K [running] epoch 3 step 5000 loss 6.265 sample top1 12.02%
+11-27 20:33  ALERT memory is warning, 27% free: close Chrome, VS Code and other apps
+11-27 20:33  memory WARNING 27% free, swap 8.3 GB | disk 191 GB | power
+11-27 20:35  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:35  ImageNet-1K [running] epoch 3 step 5000 loss 6.265 sample top1 12.02%
+11-27 20:35  memory normal 52% free, swap 9.4 GB | disk 190 GB | power
+11-27 20:37  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:37  ImageNet-1K [running] epoch 3 step 6000 loss 6.259 sample top1 12.46%
+11-27 20:37  memory normal 32% free, swap 9.3 GB | disk 190 GB | power
+11-27 20:39  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:39  ImageNet-1K [running] epoch 3 step 6000 loss 6.259 sample top1 12.46%
+11-27 20:39  memory normal 30% free, swap 9.3 GB | disk 190 GB | power
+11-27 20:41  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:41  ImageNet-1K [running] epoch 3 step 6000 loss 6.259 sample top1 12.46%
+11-27 20:41  memory normal 25% free, swap 9.2 GB | disk 190 GB | power
+11-27 20:43  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:43  ImageNet-1K [running] epoch 3 step 6000 loss 6.259 sample top1 12.46%
+11-27 20:43  memory normal 31% free, swap 9.1 GB | disk 189 GB | power
+11-27 20:45  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:45  ImageNet-1K [running] epoch 3 step 7000 loss 6.250 sample top1 12.50%
+11-27 20:45  memory normal 31% free, swap 9.4 GB | disk 188 GB | power
+11-27 20:47  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:47  ImageNet-1K [running] epoch 3 step 7000 loss 6.250 sample top1 12.50%
+11-27 20:47  memory WARNING 25% free, swap 11.0 GB | disk 187 GB | power
+11-27 20:49  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:49  ImageNet-1K [running] epoch 3 step 7000 loss 6.250 sample top1 12.50%
+11-27 20:49  memory WARNING 20% free, swap 10.7 GB | disk 187 GB | power
+11-27 20:51  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:51  ImageNet-1K [running] epoch 3 step 7000 loss 6.250 sample top1 12.50%
+11-27 20:51  memory WARNING 23% free, swap 11.0 GB | disk 187 GB | power
+11-27 20:53  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:53  ImageNet-1K [running] epoch 3 step 8000 loss 6.243 sample top1 13.48%
+11-27 20:53  memory normal 27% free, swap 10.4 GB | disk 187 GB | power
+11-27 20:55  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:55  ImageNet-1K [running] epoch 3 step 8000 loss 6.243 sample top1 13.48%
+11-27 20:55  memory WARNING 20% free, swap 9.2 GB | disk 189 GB | power
+11-27 20:57  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:57  ImageNet-1K [running] epoch 3 step 8000 loss 6.243 sample top1 13.48%
+11-27 20:57  memory WARNING 23% free, swap 9.2 GB | disk 189 GB | power
+11-27 20:59  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 20:59  ImageNet-1K [running] epoch 3 step 8000 loss 6.243 sample top1 13.48%
+11-27 20:59  memory WARNING 22% free, swap 9.1 GB | disk 189 GB | power
+11-27 21:01  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 21:01  ImageNet-1K [running] epoch 3 step 8000 loss 6.243 sample top1 13.48%
+11-27 21:01  memory WARNING 27% free, swap 10.5 GB | disk 188 GB | power
+11-27 21:03  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 21:03  ImageNet-1K [running] epoch 3 step 9000 loss 6.237 sample top1 14.12%
+11-27 21:03  memory normal 27% free, swap 10.1 GB | disk 188 GB | power
+11-27 21:05  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 21:05  ImageNet-1K [running] epoch 3 step 9000 loss 6.237 sample top1 14.12%
+11-27 21:05  ALERT memory is warning, 25% free: close Chrome, VS Code and other apps
+11-27 21:05  memory WARNING 25% free, swap 9.8 GB | disk 188 GB | power
+11-27 21:07  Imagenette [finished] imagenette_round3/mobilenet_v3_large epoch 100/100 acc 94.2%
+11-27 21:07  ImageNet-1K [idle, checking again] epoch 3 step 9000 loss 6.237 sample top1 14.12%
+11-27 21:07  memory normal 68% free, swap 3.6 GB | disk 195 GB | power

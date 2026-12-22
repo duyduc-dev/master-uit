@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExcelFormer – GLU, Head, Hid-Mix, Feat-Mix</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1d2330;--mut:#5d6677;--line:#dde1e8;--acc:#2f6fed;--good:#16875a;--bad:#c23b3b;--warn:#b7791f;--pos:47,111,237;--neg:214,90,60}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b202b;--ink:#e6e9ef;--mut:#9aa3b5;--line:#2c3340;--acc:#6b9bff;--good:#4cc790;--bad:#ff7d7d;--warn:#e5b44f;--pos:107,155,255;--neg:255,125,100}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:1000px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px} header p{margin:0;color:var(--mut)}
+nav{display:flex;gap:6px;flex-wrap:wrap;max-width:1000px;margin:12px auto 0;padding:0 16px}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+nav button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1000px;margin:12px auto 40px;padding:0 16px}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+section.on{display:block}
+h2{font-size:18px;margin:0 0 4px} h3{font-size:15px;margin:18px 0 6px}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:pre}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;min-width:260px;flex:1}
+.ctl label{color:var(--mut);font-size:13px} .ctl output{font-variant-numeric:tabular-nums;font-size:13px;min-width:44px;text-align:right}
+input[type=range]{width:100%}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit}
+.btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+table.m{border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums;font-size:13px}
+table.m td,table.m th{padding:5px 8px;text-align:center;border-radius:5px;min-width:46px}
+table.m th{color:var(--mut);font-weight:500;font-size:12px}
+.cap{font-size:12px;color:var(--mut);margin:2px 0 4px}
+.note{border-left:3px solid var(--acc);background:var(--bg);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+.note.warn{border-color:var(--warn)} .note.bad{border-color:var(--bad)}
+.good{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
+svg text{fill:var(--mut);font-size:11px}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:13px}.bar i{display:block;height:14px;border-radius:3px}
+.sel td.s1{outline:2px solid var(--acc)}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line)}
+@media (max-width:600px){.ctl{grid-template-columns:auto 1fr auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ExcelFormer: GLU · Prediction Head · Hid-Mix · Feat-Mix</h1>
+  <p>Trực quan hoá theo báo cáo tái hiện "ExcelFormer: Semi-Permeable Attention and Data Augmentation for Tabular Deep Learning" (§3.3–3.5, §4). Số trong hình là số ví dụ, không phải trọng số đã huấn luyện.</p>
+</header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+
+<!-- ===================== GLU ===================== -->
+<section id="glu">
+  <h2>§3.3 Gated Linear Unit (GLU)</h2>
+  <div class="eq">z′ = tanh( Linear₁(z) ) ⊙ Linear₂(z)                 (5)
+z_i = tanh( f_i·W_i,1 + b_i,1 ) ⊙ ( f_i·W_i,2 + b_i,2 )   (6)  ← cũng dùng để embed từng cột</div>
+  <p>Nhánh <b>tanh</b> là cổng trong (−1, 1): gần 0 thì chặn, gần ±1 thì cho qua. Khi cổng dốc, đầu ra đổi hành vi đột ngột quanh một ngưỡng, giống một nhát cắt của cây quyết định. FFN thông thường (tuyến tính + ReLU) chỉ cho đường gấp khúc trơn hơn.</p>
+
+  <h3>1) Một cột đầu vào x → đầu ra theo x</h3>
+  <div class="row">
+    <div class="ctl" id="gluCtl"></div>
+    <div><svg id="gluPlot" width="440" height="240" viewBox="0 0 440 240"></svg>
+      <div class="cap"><span style="color:var(--acc)">■</span> GLU = tanh(w₁x+b₁)·(w₂x+b₂) &nbsp; <span style="color:var(--warn)">■</span> FFN-kiểu ReLU(w₂x+b₂) &nbsp; <span style="color:var(--mut)">┄</span> cổng tanh(w₁x+b₁)</div></div>
+  </div>
+  <div class="note" id="gluNote"></div>
+
+  <h3>2) Eq. 6: nhúng một giá trị thành token d = 4 chiều</h3>
+  <div id="gluEmbed"></div>
+
+  <div class="note warn"><b>Kết quả tái hiện (Table 3):</b> thêm riêng GLU cho hạng trung bình <span class="bad">xấu hơn</span> baseline: 4.06 vs 3.55 (48 bộ nhỏ), 5.80 vs 4.20 (5 bộ lớn); paper báo 3.71 vs 4.31. Mô hình đầy đủ SPA+IAI+GLU xếp 2 (nhỏ) và 3 (lớn), paper xếp 1. Tức là <b>lợi ích của GLU không được tái hiện</b>.</div>
+</section>
+
+<!-- ===================== HEAD ===================== -->
+<section id="head">
+  <h2>§3.5 Prediction Head</h2>
+  <div class="eq">p = φ( Linear_d( P-ReLU( Linear_f( z^(L) ) ) ) )          (10)</div>
+  <p>Sau L = 3 cặp SPA+GLU, ta có ma trận z<sup>(L)</sup> ∈ ℝ<sup>f×d</sup>. Head phải ra <b>một dự đoán</b>: Linear<sub>f</sub> trộn f đặc trưng, Linear<sub>d</sub> thu gọn chiều embedding, φ là softmax (đa lớp) hoặc sigmoid (còn lại).</p>
+  <div class="row">
+    <div class="ctl" id="headCtl"></div>
+    <div id="headTask" style="min-width:200px"></div>
+  </div>
+  <div id="headFlow"></div>
+  <div class="note warn">Hình trên tính Linear<sub>f</sub> theo hướng f→1 rồi Linear<sub>d</sub> theo d→C (như code công bố của tác giả, có thêm LayerNorm giữa hai lớp). Câu chữ của Eq. 10 chỉ nói "Linear<sub>f</sub> trộn f đặc trưng, Linear<sub>d</sub> giảm chiều embedding", không nêu kích thước trung gian. Code trả về logit thô; sigmoid/softmax nằm trong hàm loss.</div>
+</section>
+
+<!-- ===================== HID-MIX ===================== -->
+<section id="hid">
+  <h2>§3.4 Hid-Mix: trộn ở mức chiều embedding</h2>
+  <div class="eq">z_m^(0) = S_H ⊙ z₁^(0) + (1_H − S_H) ⊙ z₂^(0),    y_m = λ_H·y₁ + (1−λ_H)·y₂      (7)
+S_H: vector nhị phân lặp trên cả f hàng, có ⌊λ_H·d⌋ số 1;   λ_H ~ Beta(α_H, α_H)</div>
+  <p>Sau lớp embedding, mỗi mẫu là ma trận f×d. Hid-Mix lấy một số <b>cột chiều</b> từ mẫu 1 và phần còn lại từ mẫu 2, cho <b>mọi</b> đặc trưng cùng lúc. Chỉ dùng khi huấn luyện.</p>
+  <div class="row">
+    <div class="ctl" id="hidCtl"></div>
+    <div id="hidInfo" style="min-width:230px"></div>
+  </div>
+  <div class="row" id="hidViz"></div>
+  <div class="note" id="hidNote"></div>
+</section>
+
+<!-- ===================== FEAT-MIX ===================== -->
+<section id="feat">
+  <h2>§3.4 Feat-Mix: trộn ở mức đặc trưng đầu vào</h2>
+  <div class="eq">x_m = s_F ⊙ x₁ + (1_F − s_F) ⊙ x₂,    y_m = Λ·y₁ + (1−Λ)·y₂          (8)
+Λ = Σ_{i: s_F(i)=1} I(f_i) / Σ_{i=1..f} I(f_i)                  (9)
+s_F chọn ⌊λ_F·f⌋ đặc trưng;  I(·) = thông tin tương hỗ với nhãn</div>
+  <p>Khác CutMix (nhãn chia theo <b>số</b> cột), Feat-Mix chia nhãn theo <b>độ quan trọng</b> của các cột lấy từ mẫu 1. Bấm vào cột để chọn lấy từ mẫu 1 hay mẫu 2.</p>
+  <div class="row"><div id="featViz" style="flex:2;min-width:320px"></div><div id="featInfo" style="flex:1;min-width:240px"></div></div>
+  <div class="note" id="featNote"></div>
+
+  <h3>Kết quả tái hiện (Table 4, hạng trung bình, thấp hơn là tốt hơn)</h3>
+  <table class="m" id="augTable"></table>
+  <div class="note warn">Feat-Mix và Hid-Mix xếp cao trên 48 bộ nhỏ, khớp paper. Điểm lệch: Mixup trên FTT <span class="good">tốt hơn</span> không dùng DA trong thí nghiệm của nhóm (2.91 vs 3.35), trong khi paper báo ngược lại (3.80 vs 3.28).</div>
+</section>
+
+</main>
+
+<script>
+// ---------- helpers ----------
+const $ = (s, r = document) => r.querySelector(s);
+const f2 = (x) => (Math.round(x * 100) / 100).toFixed(2);
+const tanh = Math.tanh;
+function cellColor(v, scale = 1) { // diverging heat from value
+  const t = Math.min(1, Math.abs(v) / scale), c = v >= 0 ? 'var(--pos)' : 'var(--neg)';
+  return `rgba(${c.replace('var(--pos)', getComputedStyle(document.documentElement).getPropertyValue('--pos')).replace('var(--neg)', getComputedStyle(document.documentElement).getPropertyValue('--neg'))},${0.12 + 0.55 * t})`;
+}
+function matrix(data, o = {}) { // data: 2D array or 1D (row)
+  const M = Array.isArray(data[0]) ? data : [data];
+  const rl = o.rows || [], cl = o.cols || [];
+  let h = '<table class="m">';
+  if (cl.length) h += '<tr><th></th>' + cl.map(c => `<th>${c}</th>`).join('') + '</tr>';
+  M.forEach((r, i) => {
+    h += '<tr>' + (cl.length ? `<th>${rl[i] ?? ''}</th>` : '') + r.map((v, j) => {
+      const bg = o.bg ? o.bg(i, j, v) : cellColor(v, o.scale || 1.5);
+      return `<td style="background:${bg}">${typeof v === 'number' ? f2(v) : v}</td>`;
+    }).join('') + '</tr>';
+  });
+  return h + '</table>';
+}
+function slider(host, id, label, min, max, step, val, on) {
+  host.insertAdjacentHTML('beforeend', `<label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}o">${f2(val)}</output>`);
+  const el = $('#' + id);
+  el.addEventListener('input', () => { $('#' + id + 'o').textContent = f2(+el.value); on(); });
+  return () => +el.value;
+}
+// mulberry32 seeded rng so a "resample" button is reproducible
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gammaS(k, r) { // Marsaglia-Tsang, k>0
+  if (k < 1) return gammaS(k + 1, r) * Math.pow(r(), 1 / k);
+  const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d);
+  for (;;) { let x, v; do { const u1 = r(), u2 = r(); x = Math.sqrt(-2 * Math.log(u1 + 1e-12)) * Math.cos(2 * Math.PI * u2); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = r(); if (Math.log(u + 1e-12) < 0.5 * x * x + d - d * v + d * Math.log(v)) return d * v; }
+}
+const betaS = (a, r) => { const x = gammaS(a, r), y = gammaS(a, r); return x / (x + y); };
+
+// ---------- tabs ----------
+const TABS = [['glu', 'GLU'], ['head', 'Prediction Head'], ['hid', 'Hid-Mix'], ['feat', 'Feat-Mix']];
+const tabsEl = $('#tabs');
+TABS.forEach(([id, t], i) => {
+  const b = document.createElement('button'); b.textContent = t; b.setAttribute('role', 'tab'); b.dataset.id = id;
+  b.onclick = () => show(id); tabsEl.appendChild(b);
+});
+function show(id) {
+  TABS.forEach(([k]) => $('#' + k).classList.toggle('on', k === id));
+  [...tabsEl.children].forEach(b => b.setAttribute('aria-selected', b.dataset.id === id));
+  history.replaceState(null, '', '#' + id);
+}
+
+// ---------- GLU ----------
+(function () {
+  const host = $('#gluCtl');
+  const g = {};
+  const upd = () => { draw(); embed(); };
+  g.w1 = slider(host, 'gw1', 'w₁ (độ dốc cổng)', -6, 6, 0.1, 4, upd);
+  g.b1 = slider(host, 'gb1', 'b₁ (dịch cổng)', -4, 4, 0.1, -2, upd);
+  g.w2 = slider(host, 'gw2', 'w₂ (nhánh giá trị)', -3, 3, 0.1, 1.5, upd);
+  g.b2 = slider(host, 'gb2', 'b₂', -3, 3, 0.1, 1.0, upd);
+  g.x = slider(host, 'gx', 'x (giá trị cột)', -3, 3, 0.05, 1.0, upd);
+  const W = 440, H = 240, px = (x) => 20 + (x + 3) / 6 * (W - 30), py = (y) => H - 20 - (y + 5) / 10 * (H - 30);
+  function draw() {
+    const w1 = g.w1(), b1 = g.b1(), w2 = g.w2(), b2 = g.b2(), x0 = g.x();
+    const glu = x => tanh(w1 * x + b1) * (w2 * x + b2), ffn = x => Math.max(0, w2 * x + b2), gate = x => tanh(w1 * x + b1);
+    const path = (fn, sc = 1) => { let d = ''; for (let i = 0; i <= 200; i++) { const x = -3 + i * 0.03; const y = Math.max(-5, Math.min(5, fn(x) * sc)); d += (i ? 'L' : 'M') + px(x).toFixed(1) + ',' + py(y).toFixed(1); } return d; };
+    $('#gluPlot').innerHTML = `
+      <line x1="20" x2="${W - 10}" y1="${py(0)}" y2="${py(0)}" stroke="var(--line)"/><line x1="${px(0)}" x2="${px(0)}" y1="10" y2="${H - 20}" stroke="var(--line)"/>
+      <path d="${path(gate, 3)}" fill="none" stroke="var(--mut)" stroke-dasharray="4 3"/>
+      <path d="${path(ffn)}" fill="none" stroke="var(--warn)" stroke-width="2"/>
+      <path d="${path(glu)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>
+      <line x1="${px(x0)}" x2="${px(x0)}" y1="10" y2="${H - 20}" stroke="var(--acc)" stroke-opacity=".35"/>
+      <circle cx="${px(x0)}" cy="${py(Math.max(-5, Math.min(5, glu(x0))))}" r="5" fill="var(--acc)"/>
+      <text x="${W - 40}" y="${py(0) - 4}">x</text><text x="24" y="20">đầu ra (cổng nhân 3 để dễ nhìn)</text>`;
+    const gv = gate(x0), vv = w2 * x0 + b2, thr = Math.abs(w1) > 0.05 ? -b1 / w1 : NaN;
+    $('#gluNote').innerHTML = `Tại x = ${f2(x0)}: cổng = tanh(${f2(w1 * x0 + b1)}) = <b>${f2(gv)}</b> (${Math.abs(gv) > .7 ? 'mở' : Math.abs(gv) < .3 ? 'gần như đóng' : 'mở một phần'}), giá trị = <b>${f2(vv)}</b>, GLU = <b>${f2(gv * vv)}</b>, ReLU = <b>${f2(Math.max(0, vv))}</b>.` +
+      (isNaN(thr) ? '' : ` Ngưỡng của cổng ≈ x = ${f2(thr)}; tăng |w₁| để thấy đầu ra đổi hành vi đột ngột quanh điểm này.`);
+  }
+  // Eq. 6 with per-feature, per-dim parameters (fixed example weights)
+  const W1 = [1.4, -2.0, 0.6, 3.0], B1 = [0.0, 0.5, -0.4, -1.0], W2 = [0.9, 0.7, -1.1, 0.5], B2 = [0.1, -0.2, 0.3, 0.0];
+  function embed() {
+    const x = g.x();
+    const gt = W1.map((w, k) => tanh(x * w + B1[k])), v = W2.map((w, k) => x * w + B2[k]), z = gt.map((a, k) => a * v[k]);
+    const cols = ['d1', 'd2', 'd3', 'd4'];
+    $('#gluEmbed').innerHTML = `<div class="cap">Mỗi cột có bộ W, b riêng (ở đây là số ví dụ). Kéo thanh x ở trên để đổi giá trị cột f_i = ${f2(x)}.</div><div class="row">` +
+      [['cổng tanh(f·W₁+b₁)', gt], ['giá trị f·W₂+b₂', v], ['token z_i = cổng ⊙ giá trị', z]].map(([t, a]) => `<div><div class="cap">${t}</div>${matrix(a, { cols, rows: [''], scale: 2 })}</div>`).join('') + '</div>';
+  }
+  upd();
+})();
+
+// ---------- HEAD ----------
+(function () {
+  const Z = [[0.8, -0.4, 0.6, 0.2], [-0.3, 0.9, 0.1, -0.7], [0.5, 0.3, -0.8, 0.4], [0.1, -0.6, 0.7, 0.9]]; // z^(L), f=4,d=4
+  const feats = ['thu nhập', 'tuổi', 'trễ hạn', 'nợ'], dims = ['d1', 'd2', 'd3', 'd4'];
+  const Wd2 = [[0.9, -0.5, 0.6, 0.3], [-0.4, 0.8, 0.2, -0.6], [0.3, 0.1, -0.9, 0.7]]; // multiclass d->3
+  const Wd1 = [[0.7, -0.4, 0.5, 0.6]]; // d->1
+  let multi = false;
+  const host = $('#headCtl'), upd = () => draw();
+  const wf = [0, 1, 2, 3].map(i => slider(host, 'wf' + i, `w_f (${feats[i]})`, -2, 2, 0.1, [1.2, 0.2, -0.9, 0.6][i], upd));
+  const pa = slider(host, 'pa', 'P-ReLU: độ dốc phần âm a', 0, 1, 0.05, 0.25, upd);
+  $('#headTask').innerHTML = `<div class="cap">Loại bài toán (quyết định C và φ)</div><button class="btn on" id="tBin">Nhị phân (C=1, sigmoid)</button> <button class="btn" id="tMul">Đa lớp (C=3, softmax)</button>`;
+  $('#tBin').onclick = () => { multi = false; draw(); }; $('#tMul').onclick = () => { multi = true; draw(); };
+  function draw() {
+    $('#tBin').classList.toggle('on', !multi); $('#tMul').classList.toggle('on', multi);
+    const w = wf.map(f => f()), a = pa();
+    const h = dims.map((_, j) => Z.reduce((s, r, i) => s + w[i] * r[j], 0));
+    const pr = h.map(v => v >= 0 ? v : a * v);
+    const Wd = multi ? Wd2 : Wd1, C = Wd.length;
+    const logit = Wd.map(r => r.reduce((s, x, j) => s + x * pr[j], 0));
+    let p; if (multi) { const m = Math.max(...logit), e = logit.map(x => Math.exp(x - m)), s = e.reduce((x, y) => x + y); p = e.map(x => x / s); } else p = [1 / (1 + Math.exp(-logit[0]))];
+    const arith = dims.map((_, i) => `${f2(w[i])}×${f2(Z[i][0])}`).join(' + ');
+    $('#headFlow').innerHTML = `
+      <div class="row">
+        <div><div class="cap">z⁽ᴸ⁾ ∈ ℝ^(f×d) = 4×4</div>${matrix(Z, { rows: feats, cols: dims, scale: 1 })}</div>
+        <div><div class="cap">① Linear_f (trộn f hàng) → 1×d</div>${matrix(h, { cols: dims, rows: ['h'], scale: 1.5 })}<div class="cap">d1: ${arith} = ${f2(h[0])}</div></div>
+        <div><div class="cap">② P-ReLU (âm × ${f2(a)})</div>${matrix(pr, { cols: dims, rows: ['h′'], scale: 1.5 })}</div>
+        <div><div class="cap">③ Linear_d (d → C=${C}) = logit</div>${matrix(logit, { cols: multi ? ['lớp 1', 'lớp 2', 'lớp 3'] : ['logit'], rows: [''], scale: 2 })}</div>
+        <div><div class="cap">④ φ = ${multi ? 'softmax' : 'sigmoid'}</div>${matrix(p, { cols: multi ? ['lớp 1', 'lớp 2', 'lớp 3'] : ['p'], rows: [''], bg: (i, j, v) => `rgba(22,135,90,${0.1 + 0.6 * v})` })}</div>
+      </div>
+      <div class="note">${multi ? `Dự đoán: <b>lớp ${p.indexOf(Math.max(...p)) + 1}</b> với xác suất ${f2(Math.max(...p))}; tổng xác suất = ${f2(p.reduce((x, y) => x + y))}.` : `Xác suất lớp dương p = <b>${f2(p[0])}</b> → dự đoán <b>${p[0] >= .5 ? 'duyệt (1)' : 'từ chối (0)'}</b>. Hồi quy: bỏ φ, lấy logit làm giá trị dự đoán.`}</div>`;
+  }
+  draw();
+})();
+
+// ---------- HID-MIX ----------
+(function () {
+  const f = 4, d = 4, alpha0 = 1;
+  const Z1 = [[1.0, 0.8, 0.9, 1.1], [0.2, 0.3, 0.1, 0.4], [0.7, 0.6, 0.8, 0.5], [0.4, 0.5, 0.3, 0.6]];
+  const Z2 = [[-0.9, -1.0, -0.8, -1.1], [0.9, 0.8, 1.0, 0.7], [-0.2, -0.4, -0.3, -0.1], [-0.7, -0.6, -0.5, -0.8]];
+  const y1 = 1, y2 = 0; const dims = ['d1', 'd2', 'd3', 'd4'], feats = ['f1', 'f2', 'f3', 'f4'];
+  let sel = [true, true, false, false], seed = 7, r = rng(seed);
+  const host = $('#hidCtl');
+  const lam = slider(host, 'hl', 'λ_H', 0, 1, 0.05, 0.5, () => { fit(); draw(); });
+  host.insertAdjacentHTML('beforeend', `<label>α_H</label><input type="range" id="ha" min="0.2" max="3" step="0.1" value="${alpha0}"><output id="hao">${f2(alpha0)}</output>`);
+  $('#ha').oninput = e => $('#hao').textContent = f2(+e.target.value);
+  host.insertAdjacentHTML('beforeend', `<span></span><span><button class="btn" id="hDraw">Lấy λ_H ~ Beta(α,α)</button> <button class="btn" id="hShuf">Chọn lại chiều ngẫu nhiên</button></span><span></span>`);
+  function fit() { const k = Math.floor(lam() * d + 1e-9); const cur = sel.filter(Boolean).length; if (cur === k) return; const idx = [...Array(d).keys()].sort(() => r() - .5); sel = Array(d).fill(false); idx.slice(0, k).forEach(i => sel[i] = true); }
+  $('#hDraw').onclick = () => { const v = betaS(+$('#ha').value, r); const el = $('#hl'); el.value = Math.round(v * 100) / 100; $('#hlo').textContent = f2(+el.value); fit(); draw(); };
+  $('#hShuf').onclick = () => { const k = sel.filter(Boolean).length; const idx = [...Array(d).keys()].sort(() => r() - .5); sel = Array(d).fill(false); idx.slice(0, k).forEach(i => sel[i] = true); draw(); };
+  function draw() {
+    const k = sel.filter(Boolean).length, l = lam();
+    const Zm = Z1.map((row, i) => row.map((v, j) => sel[j] ? v : Z2[i][j]));
+    const tint = (src) => (i, j, v) => `rgba(${src === 1 ? '47,111,237' : '214,90,60'},${0.12 + 0.28 * Math.abs(v)})`;
+    const mixBg = (i, j) => sel[j] ? tint(1)(i, j, Z1[i][j]) : tint(2)(i, j, Z2[i][j]);
+    $('#hidViz').innerHTML = `
+      <div><div class="cap">mẫu 1 (nhãn y₁=${y1}) – xanh</div>${matrix(Z1, { rows: feats, cols: dims, bg: tint(1) })}</div>
+      <div><div class="cap">mẫu 2 (nhãn y₂=${y2}) – cam</div>${matrix(Z2, { rows: feats, cols: dims, bg: tint(2) })}</div>
+      <div><div class="cap">S_H (1 = lấy từ mẫu 1)</div>${matrix([sel.map(Number)], { cols: dims, rows: [''], bg: (i, j, v) => v ? 'rgba(47,111,237,.45)' : 'rgba(214,90,60,.45)' })}
+      <div class="cap" style="margin-top:8px">z_m (mẫu trộn)</div>${matrix(Zm, { rows: feats, cols: dims, bg: mixBg })}</div>`;
+    const ym = l * y1 + (1 - l) * y2;
+    $('#hidInfo').innerHTML = `<div class="cap">⌊λ_H·d⌋ = ⌊${f2(l)}×${d}⌋ = <b>${k}</b> chiều lấy từ mẫu 1</div><div class="bar"><span>y_m</span><i style="width:${ym * 160}px;background:var(--acc)"></i><b>${f2(ym)}</b></div><div class="cap">y_m = ${f2(l)}×${y1} + ${f2(1 - l)}×${y2}</div>`;
+    $('#hidNote').innerHTML = `Nhãn dùng <b>λ_H</b> (tỉ lệ chiều), không dùng độ quan trọng. Mọi hàng (đặc trưng) bị cắt cùng một bộ cột chiều, nên một token trộn gồm phần embedding của hai mẫu. Ghi chú: code công bố bốc từng chiều độc lập (Bernoulli), nên số chiều lấy từ mẫu 1 chỉ xấp xỉ ⌊λ_H·d⌋.`;
+  }
+  fit(); draw();
+})();
+
+// ---------- FEAT-MIX ----------
+(function () {
+  const feats = ['thu nhập', 'tuổi', 'trễ hạn', 'nợ'], I = [0.60, 0.05, 0.20, 0.15];
+  const x1 = [8.0, 35, 0, 2.0], x2 = [3.0, 52, 4, 9.0], y1 = 1, y2 = 0;
+  let sel = [true, true, false, false];
+  function draw() {
+    const k = sel.filter(Boolean).length, f = 4, sI = I.reduce((a, b) => a + b);
+    const L = I.reduce((s, v, i) => s + (sel[i] ? v : 0), 0) / sI, cut = k / f;
+    const xm = x1.map((v, i) => sel[i] ? v : x2[i]);
+    const row = (name, arr, cls) => `<tr><th>${name}</th>${arr.map((v, i) => `<td class="${cls}" style="background:${cls === 'mx' ? (sel[i] ? 'rgba(47,111,237,.35)' : 'rgba(214,90,60,.35)') : cls === 'a' ? 'rgba(47,111,237,.15)' : 'rgba(214,90,60,.15)'}">${v}</td>`).join('')}</tr>`;
+    $('#featViz').innerHTML = `<table class="m"><tr><th></th>${feats.map((c, i) => `<th><button class="btn ${sel[i] ? 'on' : ''}" data-i="${i}">${c}</button></th>`).join('')}</tr>
+      <tr><th>I(f_i)</th>${I.map(v => `<td style="background:rgba(120,120,120,.15)">${f2(v)}</td>`).join('')}</tr>
+      ${row('x₁ (y₁=1)', x1, 'a')}${row('x₂ (y₂=0)', x2, 'b')}${row('x_m', xm, 'mx')}</table>
+      <div class="cap">Nút sáng = lấy cột đó từ x₁; tối = lấy từ x₂. Chọn bất kỳ tập nào; paper chọn ⌊λ_F·f⌋ cột ngẫu nhiên (λ_F ~ Beta).</div>`;
+    $('#featViz').querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const i = +b.dataset.i; sel[i] = !sel[i]; draw(); });
+    const bar = (n, v, c) => `<div class="bar"><span style="width:62px">${n}</span><i style="width:${v * 150}px;background:${c}"></i><b>${f2(v)}</b></div>`;
+    $('#featInfo').innerHTML = `<div class="cap">Nhãn mềm: trọng số của y₁</div>${bar('Feat-Mix Λ', L, 'var(--acc)')}${bar('CutMix', cut, 'var(--warn)')}<div class="cap">Λ = (${I.filter((_, i) => sel[i]).map(f2).join(' + ') || '0'}) / ${f2(sI)} = ${f2(L)}<br>CutMix = ${k}/${f} = ${f2(cut)}</div>`;
+    const isEx = sel[0] && sel[1] && !sel[2] && !sel[3];
+    $('#featNote').innerHTML = (isEx ? `Đây là ví dụ trong báo cáo: lấy 2 cột đầu thì <b>Λ = 0.65</b>, còn CutMix cho 0.50. ` : '') +
+      `Cột "thu nhập" (I=0.60) quyết định nhãn nhiều nhất, nên mẫu trộn mang nhãn của x₁ nhiều hay ít tuỳ <b>có giữ cột đó hay không</b>, chứ không phải cứ lấy đủ số cột. Thử bỏ "thu nhập" ra: Λ giảm mạnh dù vẫn lấy 3/4 cột.`;
+  }
+  draw();
+  const T = [['Backbone / DA', '48 nhỏ (ta)', '5 lớn (ta)', 'Paper'],
+    ['FTT – None', '3.35', '3.40', '3.28'], ['FTT – Mixup', '2.91', '3.00', '3.80'], ['FTT – CutMix', '3.00', '3.20', '2.91'], ['FTT – Feat-Mix', '2.86', '3.00', '2.50'], ['FTT – Hid-Mix', '2.88', '2.40', '2.24'],
+    ['ExcelFormer – None', '3.25', '3.00', '3.68'], ['ExcelFormer – Mixup', '3.00', '3.00', '3.46'], ['ExcelFormer – CutMix', '3.11', '3.60', '2.88'], ['ExcelFormer – Feat-Mix', '2.71', '3.40', '2.38'], ['ExcelFormer – Hid-Mix', '2.93', '2.00', '2.36']];
+  $('#augTable').innerHTML = T.map((r, i) => `<tr>${r.map((c, j) => i === 0 ? `<th>${c}</th>` : j === 0 ? `<th style="text-align:left">${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('');
+})();
+
+show(location.hash.slice(1) && TABS.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'glu');
+</script>
+</body>
+</html>
