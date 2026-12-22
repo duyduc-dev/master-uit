@@ -1,0 +1,70 @@
+% Included from main.tex with \input{exp_ablation}
+\subsection{Ablation Study}
+\label{sec:ablation}
+
+\begin{table}[!t]
+\centering
+\caption{Architecture ablation, average rank $\pm$ std of the six
+variants. Bold: best; underlined: second best in each column.}
+\label{tab:arch}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{0.8\columnwidth}{!}{\begin{tabular}{ccccccc}
+\toprule
+SPA & IAI & GLU & \shortstack{Ours:\\48 small} & \shortstack{Ours:\\5 large} & Paper\\
+\midrule
+--       & --       & --       & 3.55 $\pm$ 1.76 & 4.20 $\pm$ 1.30 & 4.31 $\pm$ 0.94\\
+--       & $\checkmark$ & --   & 3.56 $\pm$ 1.46 & 3.60 $\pm$ 0.55 & 3.87 $\pm$ 1.58\\
+$\checkmark$ & --   & --       & \textbf{2.92 $\pm$ 1.48} & \underline{2.40 $\pm$ 1.34} & 3.73 $\pm$ 2.04\\
+--       & --       & $\checkmark$ & 4.06 $\pm$ 1.93 & 5.80 $\pm$ 0.45 & 3.71 $\pm$ 1.52\\
+$\checkmark$ & $\checkmark$ & -- & 3.46 $\pm$ 1.66 & \textbf{1.60 $\pm$ 0.55} & \underline{2.45 $\pm$ 1.60}\\
+$\checkmark$ & $\checkmark$ & $\checkmark$ & \underline{3.45 $\pm$ 1.80} & 3.40 $\pm$ 2.07 & \textbf{2.31 $\pm$ 1.46}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\textbf{Architecture.} Table~\ref{tab:arch} shows that SPA yields the largest improvement on small datasets
+(wins over the baseline on 31/48 datasets, $p=0.053$, just above the 0.05
+threshold), while SPA + IAI achieves the best rank on large datasets,
+consistent with the trend reported in the paper. In contrast, the benefit
+of GLU is not reproduced: +GLU ranks last in both groups. The full model
+ranks second on small datasets and third on large datasets, whereas the
+paper ranks it first.
+
+\begin{table*}[t]
+\centering
+\caption{Data augmentation ablation, average rank $\pm$ std of the five
+methods on each backbone. Bold: best; underlined: second best in each
+column.}
+\label{tab:da}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{FT-Transformer} & \multicolumn{3}{c}{ExcelFormer}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Augmentation & 48 small & 5 large & Paper & 48 small & 5 large & Paper\\
+\midrule
+None    & 3.35 $\pm$ 1.45 & 3.40 $\pm$ 1.14 & 3.28 $\pm$ 1.66
+        & 3.25 $\pm$ 1.59 & \underline{3.00 $\pm$ 1.41} & 3.68 $\pm$ 1.43\\
+Mixup   & 2.91 $\pm$ 1.41 & \underline{3.00 $\pm$ 1.87} & 3.80 $\pm$ 1.39
+        & 3.00 $\pm$ 1.40 & \underline{3.00 $\pm$ 1.87} & 3.46 $\pm$ 1.63\\
+CutMix  & 3.00 $\pm$ 1.48 & 3.20 $\pm$ 1.30 & 2.91 $\pm$ 1.37
+        & 3.11 $\pm$ 1.40 & 3.60 $\pm$ 1.14 & 2.88 $\pm$ 1.21\\
+Feat-Mix & \textbf{2.86 $\pm$ 1.21} & \underline{3.00 $\pm$ 1.87}
+        & \underline{2.50 $\pm$ 1.03}
+        & \textbf{2.71 $\pm$ 1.39} & 3.40 $\pm$ 1.52 & \underline{2.38 $\pm$ 1.25}\\
+Hid-Mix & \underline{2.88 $\pm$ 1.49} & \textbf{2.40 $\pm$ 1.34}
+        & \textbf{2.24 $\pm$ 1.00}
+        & \underline{2.93 $\pm$ 1.25} & \textbf{2.00 $\pm$ 1.22}
+        & \textbf{2.36 $\pm$ 1.03}\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\textbf{Data augmentation.} According to Table~\ref{tab:da}, Feat-Mix and Hid-Mix rank highest on small
+datasets for both backbones, consistent with the paper; on large datasets,
+Hid-Mix performs best for both backbones. A notable discrepancy concerns
+Mixup on FTT: the paper reports that Mixup underperforms training without
+augmentation, whereas in our experiments Mixup performs better.

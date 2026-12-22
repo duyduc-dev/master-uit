@@ -1,0 +1,26 @@
+.DS_Store
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+# model weights / checkpoints
+*.pt
+*.pth
+*.mlmodel
+*.ckpt
+*.safetensors
+# datasets
+*.parquet
+*.tgz
+*.tar.gz
+hk1/computer_vision/demo_project/training/data/
+hk1/computer_vision/demo_project/training/runs/
+# nested git repos
+hk1/computer_vision/demo_project/RepViT/
+hk1/machine_learning/final_project/VL_Debiasing/
+hk1/data_mining/demo/excelformer/
+# files over GitHub 100MB limit
+hk1/computer_vision/report/CS2203.26.1.CH.01-20261219T084657Z-1-001.zip
+hk1/computer_vision/report/CS2203.26.1.CH.01/*/Thực nghiệm code/Demo.zip

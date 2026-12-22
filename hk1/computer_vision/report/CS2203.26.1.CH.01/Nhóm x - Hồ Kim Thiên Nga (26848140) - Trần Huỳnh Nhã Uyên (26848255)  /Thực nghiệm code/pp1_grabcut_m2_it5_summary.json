@@ -1,0 +1,20 @@
+{
+  "miou_mean": 0.6655691584905616,
+  "miou_std": 0.18952657364186365,
+  "iou_fg_mean": 0.6060608820929124,
+  "iou_fg_std": 0.23591381721148266,
+  "dice_mean": 0.7201224701616223,
+  "dice_std": 0.2396362522066601,
+  "pixel_acc_mean": 0.8071277875204343,
+  "pixel_acc_std": 0.14758272976802736,
+  "precision_mean": 0.8319266911353707,
+  "precision_std": 0.2503679091082673,
+  "recall_mean": 0.701954265330011,
+  "recall_std": 0.2425661935073469,
+  "method": "PP1: GrabCut (m=2%, it=5)",
+  "cpu_ms_mean": 1050.5946853866649,
+  "cpu_ms_std": 529.1954917986844,
+  "gpu_ms_mean": NaN,
+  "gpu_ms_std": NaN,
+  "error_count": 0
+}

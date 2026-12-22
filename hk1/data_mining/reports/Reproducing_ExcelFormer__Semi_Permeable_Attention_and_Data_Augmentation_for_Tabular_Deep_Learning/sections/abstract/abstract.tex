@@ -1,0 +1,17 @@
+% Included from main.tex with \input{abstract}
+\begin{abstract}
+ExcelFormer is a Transformer-based model for tabular prediction that aims to
+be a ``sure bet'' across datasets without heavy hyperparameter tuning. It
+targets three weaknesses of deep neural networks (DNNs) on tabular data with
+semi-permeable attention plus interaction attenuated initialization, two data
+augmentation methods (Feat-Mix, Hid-Mix), and gated linear units. We
+reproduce its main experiments on 48 small and up to six large datasets. On
+small datasets, ExcelFormer with Feat-Mix and default hyperparameters ranks
+first, ahead of tuned GBDTs and DNNs, and the rank ordering matches the paper
+closely (Spearman's $\rho = 0.84$--$0.91$). Ablations confirm the gains of
+SPA, IAI, Feat-Mix and Hid-Mix, but not of GLU; on large datasets, CatBoost
+ranks first.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Tabular Data; Deep Learning; Transformer; Data
+Augmentation

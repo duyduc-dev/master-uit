@@ -1,0 +1,94 @@
+% Reproducibility study of ExcelFormer -- SIGKDD Explorations format
+% Draft: Method + Experiments only. Abstract / Introduction / Problem Setup /
+% Conclusion are left as placeholders (see TODO comments).
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.5in]{geometry}
+\newcommand{\affaddr}[1]{{\small #1}}
+\newcommand{\email}[1]{{\small\texttt{#1}}}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.2ex plus .3ex minus .2ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{1ex plus .3ex minus .2ex}{0.4ex}
+\titlespacing*{\subsubsection}{0pt}{0.8ex plus .2ex}{0.3ex}
+\usepackage{enumitem}
+\setlist{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
+\begin{document}
+
+\title{ExcelFormer: Semi-Permeable Attention and Data Augmentation for Tabular Deep Learning}
+
+\author{\begin{tabular}[t]{@{}c@{}}
+Le Trong Dao - 26848032, Le Ba Dac - 26848023,\\
+Ho Si Duc - 250101010, Dang Duy Duc - 26848039\\
+{\small University of Information Technology, VNU-HCM, Vietnam}
+\end{tabular}}
+\date{\footnotesize Reproduction study of: J. Chen, J. Yan, Q. Chen, D. Z. Chen, J. Wu, J. Sun.
+KDD~'24 \textperiodcentered{} arXiv:2301.02819v4}
+\maketitle
+
+\input{sections/abstract/abstract}
+
+\input{sections/introduction/introduction}
+
+\input{sections/problem_setup/problem_setup}
+%==========================================================================
+\section{Method}
+\label{sec:method}
+
+\input{sections/method/method_overview_spa}
+
+% DANG DUY DUC
+\input{sections/method/method_glu}
+\input{sections/method/method_da}
+\input{sections/method/method_prediction_head}
+%==========================================================================
+\section{Experiments}
+\label{sec:exp}
+\input{sections/experiments/exp_setup}
+\input{sections/experiments/exp_performance}
+\input{sections/experiments/exp_ablation}
+\input{sections/experiments/exp_summary}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The paper proposes ExcelFormer, which aims to be a sure bet for tabular
+prediction across diverse datasets, without heavy hyperparameter tuning.
+ It is designed to overcome three limitations of DNNs on tabular data: lack
+of rotational variance (P1), high demand for training data (P2), and a
+tendency toward overly smooth solutions (P3). These are addressed by SPA
+combined with IAI, two data augmentation methods (Hid-Mix and Feat-Mix),
+and GLU, respectively. According to the paper's conclusions, while keeping
+a size comparable to previous tabular Transformers, ExcelFormer
+outperforms existing GBDT and DNN models without hyperparameter tuning.
+Stratified experiments further show stable performance across feature
+count, dataset scale, and task type. On large datasets, the default
+configuration is competitive with tuned models, and the tuned version
+performs well on a wide range of tasks.
+
+\section*{Task Assignment}
+All members contributed equally to this work and jointly discussed,
+reviewed and revised the whole manuscript. Each author additionally led
+the following parts, and each prepared the corresponding portions of the
+report and written content.
+\begin{itemize}
+\item \textbf{Le Trong Dao} (26848032): Abstract, Introduction and Problem
+  Setup.
+\item \textbf{Le Ba Dac} (26848023): overview of the method,
+  pre-processing, and SPA and IAI for problem P1.
+\item \textbf{Ho Si Duc} (250101010): experiments, code and re-running the
+  original authors' experiments, discussion and conclusion.
+\item \textbf{Dang Duy Duc} (26848039): details of the GLU module for
+  problem P3, data augmentation for problem P2, and the prediction head.
+\end{itemize}
+
+
+\end{document}

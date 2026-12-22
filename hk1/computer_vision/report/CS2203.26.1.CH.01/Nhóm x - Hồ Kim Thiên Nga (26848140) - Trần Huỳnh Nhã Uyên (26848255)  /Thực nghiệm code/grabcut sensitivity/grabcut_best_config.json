@@ -1,0 +1,12 @@
+{
+  "best_margin_pct": 2,
+  "best_margin": 0.02,
+  "best_iter_count": 5,
+  "img_size": 256,
+  "color_space": "BGR",
+  "tuned_on": "Full Validation Set (736 images)",
+  "val736_miou": 0.6695,
+  "val736_dice": 0.7139,
+  "val736_cpu_ms": 937.67,
+  "delta_dice_vs_baseline_10_5": 0.051
+}

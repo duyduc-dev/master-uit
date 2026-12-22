@@ -1,0 +1,336 @@
+% Biên dịch: tectonic main.tex   (hoặc xelatex main.tex, chạy 2 lần)
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\graphicspath{{figures/}}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\renewcommand{\refname}{Tài liệu tham khảo}
+% Tiếng Việt cần khoảng cách dòng rộng hơn một chút vì có dấu chồng
+\linespread{1.04}
+\emergencystretch=1em
+
+\begin{document}
+
+\title{Phân loại ảnh chó, mèo, chim bằng RepViT:\\
+một mạng tích chập nhẹ theo hướng thiết kế của ViT}
+
+\author{\IEEEauthorblockN{Đặng Duy Đức (26848039)}
+\IEEEauthorblockA{Trường Đại học Công nghệ Thông tin, ĐHQG-HCM\\
+Đồ án môn CS2203.26.1.CH.01 -- Xử lý ảnh và Thị giác máy tính\\
+Giảng viên: TS. Mai Tiến Dũng}}
+
+\maketitle
+
+\begin{abstract}
+Đồ án áp dụng RepViT, một mạng tích chập thuần học cách thiết kế của Vision Transformer (ViT), cho bài toán phân loại ảnh vào ba lớp chim, mèo và chó. RepViT-M0.9 được tinh chỉnh 10 epoch từ trọng số ImageNet-1K của tác giả trên ba lớp của CIFAR-10 và được so sánh với MobileNetV3-L. Trên 3.000 ảnh test, RepViT-M0.9 đạt độ chính xác 96,27\%, so với 94,60\% của MobileNetV3-L. Sau khi tái tham số hóa, độ trễ của RepViT giảm từ 14,30~ms còn 5,74~ms mỗi ảnh mà độ chính xác không đổi, so với 6,63~ms của MobileNetV3-L, đo trên MacBook M3 Pro. Đồ án còn có chương trình demo trên web và trên iPhone.
+\end{abstract}
+
+\begin{IEEEkeywords}
+phân loại ảnh, mạng tích chập nhẹ, RepViT, tái tham số hóa cấu trúc, thiết bị di động
+\end{IEEEkeywords}
+
+\section{Giới thiệu}
+Phân loại ảnh là bài toán nền tảng của thị giác máy tính: phát hiện đối tượng, phân đoạn hay truy vấn ảnh đều dùng lại mạng trích đặc trưng được huấn luyện cho phân loại. Nhận dạng chó, mèo, chim có thể dùng trong quản lý ảnh trên điện thoại, camera theo dõi thú nuôi hoặc bẫy ảnh quan sát động vật.
+
+Khi mô hình chạy ngay trên điện thoại, ảnh không phải gửi lên máy chủ, nên riêng tư hơn và dùng được khi không có mạng. Đổi lại, mô hình phải vừa chính xác vừa nhanh vì phần cứng di động hạn chế. ViT cho độ chính xác cao nhưng phép self-attention tốn tính toán. RepViT~\cite{repvit} đặt câu hỏi: đưa các ý tưởng thiết kế của ViT vào một mạng tích chập thuần có cho cả độ chính xác lẫn tốc độ hay không.
+
+Đóng góp của đồ án, ở mức áp dụng phương pháp, gồm: (i) tinh chỉnh RepViT-M0.9 và MobileNetV3-L trong cùng điều kiện trên ba lớp của CIFAR-10; (ii) đo tác dụng của tái tham số hóa lên độ trễ; (iii) đánh giá lại trọng số của tác giả trên tập validation ImageNet-1K; (iv) xây dựng demo trên web và iPhone. Kiến trúc và trọng số huấn luyện sẵn là của tác giả~\cite{code}.
+
+\section{Công trình liên quan}
+MobileNetV3~\cite{mbv3} là mạng tích chập nhẹ được thiết kế cho thiết bị di động và là điểm xuất phát của RepViT. MetaFormer~\cite{metaformer} cho rằng hiệu quả của ViT đến nhiều từ kiến trúc tổng quát, gồm token mixer và channel mixer tách biệt, hơn là từ một token mixer cụ thể. RepVGG~\cite{repvgg} đề xuất tái tham số hóa cấu trúc: huấn luyện với nhiều nhánh rồi gộp thành một tích chập khi suy luận. Lớp Squeeze-and-Excitation (SE)~\cite{se} bổ sung cơ chế chú ý theo kênh. Chưng cất tri thức theo DeiT~\cite{deit} được RepViT dùng khi huấn luyện trên ImageNet~\cite{imagenet}.
+
+\section{Phát biểu bài toán}
+\textbf{Đầu vào:} một ảnh màu chứa một con vật; sau tiền xử lý là tensor $x \in \mathbb{R}^{3\times224\times224}$.
+
+\textbf{Đầu ra:} vectơ xác suất $p \in [0,1]^3$, $\sum_i p_i = 1$, ứng với ba lớp chim, mèo, chó. Phần mềm demo lấy lớp có xác suất cao nhất làm nhãn; nếu dưới 50\% thì trả lời ``không chắc chắn''.
+
+\textbf{Ví dụ:} ảnh ở Hình~\ref{fig:vidu} được dự đoán là chó với xác suất 99,98\%, đúng nhãn.
+
+\textbf{Giới hạn:} mỗi ảnh một nhãn, không xác định vị trí con vật; mô hình ba lớp luôn gán một ảnh bất kỳ vào một trong ba lớp.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.28\columnwidth]{image1.png}
+\caption{Một ảnh test $32\times32$ của CIFAR-10 được nhận đúng là chó.}
+\label{fig:vidu}
+\end{figure}
+
+\section{Phương pháp}
+\subsection{Quy trình và tiền xử lý}
+Quy trình gồm bốn bước: tiền xử lý, trích đặc trưng bằng RepViT, tính xác suất và quyết định nhãn (Hình~\ref{fig:pipeline}). Khi huấn luyện, ảnh $32\times32$ được lật ngang ngẫu nhiên, dịch ngẫu nhiên tối đa 4 điểm ảnh, phóng lên $224\times224$ bằng nội suy song tuyến và chuẩn hóa theo thống kê của ImageNet. Trong demo, ảnh có kích thước bất kỳ được đổi cỡ để cạnh ngắn bằng 256 (bicubic, giữ tỉ lệ) rồi cắt giữa $224\times224$.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{pipeline.png}
+\caption{Sơ đồ xử lý từ ảnh vào đến nhãn.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Kiến trúc RepViT-M0.9}
+Mạng gồm phần đầu (stem) với hai tích chập $3\times3$, bốn giai đoạn (stage) gồm các khối RepViT xen các lớp giảm mẫu, gộp trung bình toàn cục và một lớp phân loại (Bảng~\ref{tab:arch}). Hình~\ref{fig:feat} là đầu ra thật của mô hình: càng sâu, bản đồ đặc trưng càng nhỏ còn số kênh càng nhiều.
+
+\begin{table}[!t]
+\caption{Kích thước đặc trưng với ảnh vào $3\times224\times224$}
+\label{tab:arch}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Tầng & Số khối & Đầu ra (C$\times$H$\times$W)\\
+\midrule
+Stem & -- & $48\times56\times56$\\
+Stage 1 & 3 & $48\times56\times56$\\
+Stage 2 & 3 & $96\times28\times28$\\
+Stage 3 & 15 & $192\times14\times14$\\
+Stage 4 & 2 & $384\times7\times7$\\
+Gộp trung bình & -- & 384\\
+Phân loại & -- & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{features.png}
+\caption{Bản đồ đặc trưng qua stem và bốn stage, mỗi tầng hiển thị 4 kênh.}
+\label{fig:feat}
+\end{figure*}
+
+\subsection{Tách token mixer và channel mixer}
+Trong khối MobileNetV3, việc trộn thông tin theo không gian và giữa các kênh gắn với nhau. Khối RepViT đưa tích chập theo chiều sâu $3\times3$ và lớp SE lên trước làm token mixer; hai tích chập $1\times1$ phía sau làm channel mixer (Hình~\ref{fig:block}). Mạng vẫn là CNN thuần, không dùng self-attention.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\columnwidth]{image9.png}
+\caption{Khối MobileNetV3 (trái) và khối RepViT khi huấn luyện, khi suy luận (phải). Nguồn:~\cite{repvit}.}
+\label{fig:block}
+\end{figure}
+
+\subsection{Tái tham số hóa cấu trúc}
+Khi huấn luyện, token mixer có ba nhánh: tích chập $3\times3$, tích chập $1\times1$ và đường nối tắt:
+\begin{equation}
+y = \mathrm{BN}_2\big(\mathrm{BN}_1(W_3 * x) + (W_1 * x + b_1) + x\big).
+\end{equation}
+Do tích chập là tuyến tính, sau khi huấn luyện ba nhánh được gộp thành một kernel $3\times3$:
+\begin{equation}
+W = W_3' + \mathrm{pad}(W_1) + \mathrm{pad}(1), \qquad b = b_3' + b_1,
+\end{equation}
+với $W_3', b_3'$ là nhánh $3\times3$ sau khi gộp $\mathrm{BN}_1$. Gộp tiếp $\mathrm{BN}_2$, có hệ số $\gamma_2,\beta_2$, trung bình $\mu_2$ và độ lệch chuẩn $\sigma_2$:
+\begin{equation}
+W^* = \frac{\gamma_2}{\sigma_2}W, \quad b^* = \beta_2 + \frac{\gamma_2}{\sigma_2}(b-\mu_2), \quad y = W^* * x + b^*.
+\end{equation}
+Kết quả giống nhau về toán học nhưng ít phép truy cập bộ nhớ hơn (Hình~\ref{fig:rep}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\textwidth]{reparam.png}
+\caption{Gộp ba nhánh thành một tích chập $3\times3$.}
+\label{fig:rep}
+\end{figure*}
+
+\subsection{Từ MobileNetV3-L đến RepViT}
+Tác giả thay đổi lần lượt tám điểm, mỗi bước đo top-1 trên ImageNet-1K và độ trễ trên iPhone~12 (Bảng~\ref{tab:steps}). Một số bước giảm độ chính xác tạm thời để đổi lấy tốc độ.
+
+\begin{table}[!t]
+\caption{Tám bước cải tiến (số liệu của~\cite{repvit}, không distillation)}
+\label{tab:steps}
+\centering
+\begin{tabular}{clcc}
+\toprule
+Bước & Thay đổi & Top-1 (\%) & Trễ (ms)\\
+\midrule
+0 & MobileNetV3-L & 71,5 & 1,01\\
+1 & Tách token/channel mixer & 68,3 & 0,81\\
+2 & Tỉ lệ mở rộng 2, tăng số kênh & 73,5 & 0,89\\
+3 & Stem hai tích chập $3\times3$ & 73,9 & 0,86\\
+4 & Lớp giảm mẫu sâu hơn & 75,4 & 0,96\\
+5 & Đơn giản bộ phân loại & 74,8 & 0,77\\
+6 & Dồn khối vào stage 3 & 76,9 & 0,91\\
+7 & Chỉ dùng kernel $3\times3$ & 76,9 & 0,89\\
+8 & Đặt SE xen kẽ & 77,4 & 0,87\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Phân loại và hàm mất mát}
+Gộp trung bình toàn cục biến $384$ kênh $7\times7$ thành vectơ 384 số. Lớp BatchNorm và lớp tuyến tính cho điểm $z_i$; xác suất và hàm mất mát cross-entropy là
+\begin{equation}
+p_i = \frac{e^{z_i}}{\sum_j e^{z_j}}, \qquad \mathcal{L} = -\log p_y .
+\end{equation}
+
+\section{Thực nghiệm}
+\subsection{Dữ liệu}
+Bài báo dùng ImageNet-1K. Đồ án dùng ba lớp chim, mèo, chó của CIFAR-10~\cite{cifar}, ảnh màu $32\times32$, ba lớp cân bằng: 13.500 ảnh huấn luyện, 1.500 ảnh validation (tách 10\% từ tập huấn luyện, phân tầng, seed 42) và 3.000 ảnh test.
+
+\subsection{Độ đo}
+\begin{equation}
+\text{Accuracy} = \frac{\text{số ảnh đoán đúng}}{\text{tổng số ảnh}},
+\end{equation}
+\begin{equation}
+P = \frac{TP}{TP+FP}, \quad R = \frac{TP}{TP+FN}, \quad F_1 = \frac{2PR}{P+R}.
+\end{equation}
+$P$, $R$, $F_1$ được lấy trung bình đều ba lớp (macro). Chi phí được đo bằng số tham số, thời gian huấn luyện và độ trễ cho một ảnh (trung vị của 100 lần chạy, sau 10 lần khởi động).
+
+\subsection{Lập trình và cấu hình}
+Mã viết bằng Python với PyTorch 2.15.0, chạy trên GPU của MacBook M3 Pro (MPS). RepViT khởi đầu từ \texttt{repvit\_m0\_9\_distill\_300e} của tác giả, MobileNetV3-L từ \texttt{IMAGENET1K\_V2} của torchvision; cả hai được thay lớp phân loại. Cấu hình chung: AdamW, learning rate $2\cdot10^{-4}$, weight decay 0,025, lịch cosine, batch size 64, 10 epoch, chọn epoch có accuracy validation cao nhất.
+
+\subsection{Kết quả chính}
+Bảng~\ref{tab:main} cho thấy RepViT-M0.9 cao hơn 1,67 điểm phần trăm về accuracy, đổi lại nhiều tham số hơn và huấn luyện lâu hơn. Hình~\ref{fig:curves} là quá trình huấn luyện.
+
+\begin{table}[!t]
+\caption{Kết quả trên 3.000 ảnh test}
+\label{tab:main}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Chỉ số & RepViT-M0.9 & MobileNetV3-L\\
+\midrule
+Accuracy (\%) & \textbf{96,27} & 94,60\\
+Precision (\%) & \textbf{96,28} & 94,63\\
+Recall (\%) & \textbf{96,27} & 94,60\\
+$F_1$ (\%) & \textbf{96,27} & 94,61\\
+Số tham số (triệu) & 4,72 & \textbf{4,21}\\
+Huấn luyện (phút) & 18,6 & \textbf{12,0}\\
+Độ trễ, chưa gộp (ms) & 14,30 & \textbf{6,63}\\
+Độ trễ, đã gộp (ms) & \textbf{5,74} & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{curves.png}
+\caption{Loss và accuracy trên tập validation qua 10 epoch.}
+\label{fig:curves}
+\end{figure*}
+
+\subsection{Phân tích lỗi}
+Lỗi chủ yếu là nhầm giữa mèo và chó: 78 trên 112 lỗi của RepViT (Bảng~\ref{tab:cm}). Chim được nhận tốt nhất. Hình~\ref{fig:examples} là các ví dụ được chọn tự động.
+
+\begin{table}[!t]
+\caption{Ma trận nhầm lẫn (hàng: nhãn thật, cột: dự đoán)}
+\label{tab:cm}
+\centering
+\begin{tabular}{l ccc c ccc}
+\toprule
+& \multicolumn{3}{c}{RepViT-M0.9} && \multicolumn{3}{c}{MobileNetV3-L}\\
+\cmidrule{2-4}\cmidrule{6-8}
+& Chim & Mèo & Chó && Chim & Mèo & Chó\\
+\midrule
+Chim & 980 & 12 & 8 && 972 & 21 & 7\\
+Mèo & 11 & 958 & 31 && 14 & 940 & 46\\
+Chó & 3 & 47 & 950 && 8 & 66 & 926\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.28\columnwidth]{image15.png}\hfill
+\includegraphics[width=0.28\columnwidth]{image16.png}\hfill
+\includegraphics[width=0.28\columnwidth]{image17.png}\\[3pt]
+\includegraphics[width=0.28\columnwidth]{image18.png}\hfill
+\includegraphics[width=0.28\columnwidth]{image19.png}\hfill
+\includegraphics[width=0.28\columnwidth]{image20.png}
+\caption{Hàng trên: đoán đúng chim, mèo, chó. Hàng dưới: chim $\to$ mèo, mèo $\to$ chó, chó $\to$ mèo.}
+\label{fig:examples}
+\end{figure}
+
+\subsection{Tái tham số hóa và các thành phần}
+Gộp nhánh giữ nguyên accuracy 96,27\% và giảm độ trễ khoảng 2,5 lần (Hình~\ref{fig:latency}). Đồ án không huấn luyện lại các cấu hình bỏ SE hay bỏ nhánh; Bảng~\ref{tab:ablation} dẫn số liệu của bài báo.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{latency.png}
+\caption{Độ trễ cho một ảnh trên MacBook M3 Pro.}
+\label{fig:latency}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Vai trò thành phần của RepViT-M0.9 (số liệu của~\cite{repvit}, ImageNet-1K, có distillation)}
+\label{tab:ablation}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Cấu hình & Top-1 (\%) & Trễ (ms)\\
+\midrule
+Không tái tham số hóa & 78,47 & --\\
+Bỏ hết SE & 77,92 & 0,83\\
+SE ở mọi khối & 78,75 & 0,92\\
+Đầy đủ (SE xen kẽ) & 78,74 & 0,87\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Trọng số gốc và mô hình tinh chỉnh}
+Trọng số gốc của tác giả (1.000 lớp, chưa tinh chỉnh) được chạy trên cùng 3.000 ảnh test. Điểm mỗi nhóm là tổng xác suất các lớp ImageNet tương ứng, cách gộp do đồ án đặt. Tinh chỉnh tăng khoảng 27 điểm phần trăm (Bảng~\ref{tab:zero}); mô hình gốc nhận 683--737 trên 1.000 ảnh mèo thành chó. Ảnh $32\times32$ là điều kiện bất lợi cho mô hình huấn luyện trên ảnh lớn.
+
+\begin{table}[!t]
+\caption{Trọng số gốc và mô hình tinh chỉnh trên cùng tập test}
+\label{tab:zero}
+\centering
+\begin{tabular}{lcc}
+\toprule
+RepViT-M0.9 & Acc. (\%) & $F_1$ (\%)\\
+\midrule
+Gốc, phóng lên 224 & 67,70 & 64,58\\
+Gốc, đổi cỡ 256, cắt giữa 224 & 69,50 & 67,53\\
+Tinh chỉnh 10 epoch & \textbf{96,27} & \textbf{96,27}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Đối chiếu với bài báo}
+Không distillation, bài báo báo cáo RepViT-M0.9 đạt top-1 77,4\% với 0,87~ms, so với 71,5\% và 1,01~ms của MobileNetV3-L trên ImageNet-1K. Đồ án thu được cùng xu hướng, nhưng mức chênh accuracy nhỏ hơn (1,7 so với 5,9 điểm); có thể do bài toán ba lớp dễ hơn, giả thuyết này chưa được kiểm chứng. Hai bộ số không so trực tiếp được vì khác dữ liệu, cách huấn luyện và thiết bị. Ngoài ra, đồ án đánh giá trọng số của tác giả trên 50.000 ảnh validation ImageNet-1K được top-1 78,73\% (top-5 94,00\%), khớp con số công bố 78,7\%~\cite{code}.
+
+\section{Chương trình demo}
+Demo web gồm giao diện React và máy chủ FastAPI, hiển thị bốn bước xử lý, nhãn và xác suất (Hình~\ref{fig:web}). Ứng dụng iPhone (Expo/React Native) chạy mô hình ngay trên máy bằng TensorFlow Lite, đã thử trên iPhone 11 Pro Max (Hình~\ref{fig:phone}). Cả hai demo hiện dùng mô hình 1.000 lớp của tác giả và cộng xác suất theo nhóm, chưa dùng mô hình ba lớp đã đánh giá ở trên.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.75\columnwidth]{image21.png}
+\caption{Demo web: ảnh mèo được nhận là mèo (96,2\%).}
+\label{fig:web}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.42\columnwidth]{image26.png}\hspace{8pt}
+\includegraphics[width=0.42\columnwidth]{image27.png}
+\caption{Ứng dụng iPhone chụp lại một màn hình đang hiện ảnh mèo: mèo 58,3\%.}
+\label{fig:phone}
+\end{figure}
+
+\section{Đánh giá và nhận xét}
+\textbf{Ưu điểm.} Đạt 96,27\% sau 18,6 phút tinh chỉnh trên máy cá nhân; sau khi gộp nhánh nhanh hơn MobileNetV3-L trên máy đo mà vẫn chính xác hơn; là CNN thuần nên dễ đưa lên điện thoại; hai mô hình được so sánh trên cùng dữ liệu, quy trình và thiết bị.
+
+\textbf{Hạn chế.} Đây là áp dụng, không tái hiện quá trình huấn luyện của bài báo. Mỗi cấu hình chỉ chạy một lần. Hai mô hình khởi đầu từ trọng số được huấn luyện theo cách khác nhau (RepViT có distillation), nên mức chênh chưa chắc hoàn toàn do kiến trúc. Chỉ đánh giá trên một bộ dữ liệu ảnh nhỏ. Độ trễ đo trên Mac, chưa đo trên điện thoại. Demo chưa xử lý ảnh có nhiều con vật.
+
+\section{Kết luận}
+RepViT-M0.9 tinh chỉnh cho ba lớp chim, mèo, chó đạt kết quả cao hơn MobileNetV3-L và nhanh hơn sau khi tái tham số hóa, cùng xu hướng với bài báo. Hướng tiếp theo là chạy nhiều lần với các seed khác nhau, đánh giá trên ảnh thực tế độ phân giải cao, đo độ trễ trên điện thoại, đưa mô hình ba lớp vào demo và tự kiểm chứng vai trò của SE và các nhánh.
+
+\section*{Thông tin thành viên và mức độ hoàn thành}
+Đặng Duy Đức (MSHV 26848039) thực hiện toàn bộ đồ án: đọc bài báo, chuẩn bị dữ liệu, huấn luyện, đánh giá, làm demo web và iPhone, viết báo cáo và slide. Mức độ hoàn thành: 100\%.
+
+\begin{thebibliography}{10}
+\bibitem{repvit} A.~Wang, H.~Chen, Z.~Lin, J.~Han, and G.~Ding, ``RepViT: Revisiting mobile CNN from ViT perspective,'' in \emph{Proc. CVPR}, 2024. arXiv:2307.09283.
+\bibitem{code} THU-MIG, ``RepViT: mã nguồn và trọng số.'' \url{https://github.com/THU-MIG/RepViT} (commit 298f420).
+\bibitem{mbv3} A.~Howard \emph{et al.}, ``Searching for MobileNetV3,'' in \emph{Proc. ICCV}, 2019.
+\bibitem{metaformer} W.~Yu \emph{et al.}, ``MetaFormer is actually what you need for vision,'' in \emph{Proc. CVPR}, 2022.
+\bibitem{repvgg} X.~Ding \emph{et al.}, ``RepVGG: Making VGG-style ConvNets great again,'' in \emph{Proc. CVPR}, 2021.
+\bibitem{se} J.~Hu, L.~Shen, and G.~Sun, ``Squeeze-and-excitation networks,'' in \emph{Proc. CVPR}, 2018.
+\bibitem{deit} H.~Touvron \emph{et al.}, ``Training data-efficient image transformers \& distillation through attention,'' in \emph{Proc. ICML}, 2021.
+\bibitem{imagenet} J.~Deng \emph{et al.}, ``ImageNet: A large-scale hierarchical image database,'' in \emph{Proc. CVPR}, 2009.
+\bibitem{cifar} A.~Krizhevsky, ``Learning multiple layers of features from tiny images,'' Tech. Rep., 2009.
+\end{thebibliography}
+
+\end{document}

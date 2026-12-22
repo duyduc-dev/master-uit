@@ -1,0 +1,8 @@
+\subsection{Prediction Head}
+\label{sec:head}
+The head maps the final tokens $z^{(L)}\in\mathbb R^{f\times d}$ to $C$ outputs:
+\begin{equation}
+p=\phi\Big(\mathrm{Linear}_d\big(\text{P-ReLU}(\mathrm{Linear}_f(z^{(L)}))\big)\Big),
+\label{eq:head}
+\end{equation}
+where $\mathrm{Linear}_f$ mixes the $f$ features, $\mathrm{Linear}_d$ reduces the embedding dimension, and $\phi$ is the softmax for multi-class tasks and the sigmoid otherwise.
